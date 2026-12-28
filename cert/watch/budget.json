@@ -1,0 +1,69 @@
+[
+ {
+  "what": "with the value",
+  "path": "/v1/chat/completions",
+  "times": 100,
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": "Explain in detail, step by step, how a bicycle stays upright while it is moving."
+    }
+   ],
+   "max_tokens": 120,
+   "thinking_token_budget": 16
+  }
+ },
+ {
+  "what": "with the value",
+  "path": "/v1/completions",
+  "times": 100,
+  "body": {
+   "prompt": "<|im_start|>user\nExplain in detail, step by step, how a bicycle stays upright while it is moving.<|im_end|>\n<|im_start|>assistant\n",
+   "max_tokens": 120,
+   "thinking_token_budget": 16
+  }
+ },
+ {
+  "what": "with the value",
+  "path": "/v1/responses",
+  "times": 100,
+  "body": {
+   "input": "Explain in detail, step by step, how a bicycle stays upright while it is moving.",
+   "max_output_tokens": 120,
+   "thinking_token_budget": 16
+  }
+ },
+ {
+  "what": "without the value",
+  "path": "/v1/chat/completions",
+  "times": 100,
+  "body": {
+   "messages": [
+    {
+     "role": "user",
+     "content": "Explain in detail, step by step, how a bicycle stays upright while it is moving."
+    }
+   ],
+   "max_tokens": 120
+  }
+ },
+ {
+  "what": "without the value",
+  "path": "/v1/completions",
+  "times": 100,
+  "body": {
+   "prompt": "<|im_start|>user\nExplain in detail, step by step, how a bicycle stays upright while it is moving.<|im_end|>\n<|im_start|>assistant\n",
+   "max_tokens": 120
+  }
+ },
+ {
+  "what": "without the value",
+  "path": "/v1/responses",
+  "times": 100,
+  "body": {
+   "input": "Explain in detail, step by step, how a bicycle stays upright while it is moving.",
+   "max_output_tokens": 120
+  }
+ }
+]

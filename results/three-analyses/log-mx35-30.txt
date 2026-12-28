@@ -1,0 +1,22 @@
+
+WRONG: saved answers of vllm; 7 kinds of requests, 1,718 answers, 300,113 tokens judged in 18 s; nothing was sent
+
+WRONG: 2 of 7 kinds of requests did not get the values they asked for: completions with temperature 0.7, top_p 0.95, min_p 0.05; completions with temperature 0.2, top_p 0.8.
+- temperature 0.2, top_p 0.8: 31 tokens in 23 answers cannot come with these values; the values you sent are ruled out; no value fits: the filter itself is wrong; seen after 9,809 tokens
+- temperature 0.7, top_p 0.95, min_p 0.05: the values you sent are ruled out; what explains the tokens best: the last allowed token comes about 0.5 times as often as it should where min_p made the cut (known from vLLM: when top_p drops nothing that ...
+
+```
+endpoint     asked                                             applied                                               forbidden  evidence  answers  tokens  seconds
+completions  T 0.2, top_p 0.8                                  WRONG                                                 31         10^-0.4   267      45,401  37
+completions  T 0.7, top_p 0.95, min_p 0.05                     WRONG                                                 0          10^106.1  172      30,457  33
+completions  T 0.7, top_p 0.8, top_k 20                        top_p 0.7998 to 0.8008, top_k 20, T 0.6996 to 0.7028  0          10^-0.8   440      75,726  37
+completions  T 0                                               the best token, always                                0          -         419      74,791  36
+completions  T 0, presence_penalty 0.9, frequency_penalty 0.3  the best token, always                                0          -         163      28,913  35
+completions  T 1, top_p 0.95                                   top_p 0.95 to 0.9514, T 0.999 to 1.02                 0          10^-0.8   167      28,290  33
+completions  T 0.7, top_p 0.9                                  top_p 0.8994 to 0.9036, T 0.6986 to 0.7105            0          10^-0.4   90       16,535  28
+```
+
+This run could not judge:
+- whether the log-probabilities themselves are right
+
+T: temperature. Applied: the values that the tokens still allow, among those tried. Forbidden: tokens that cannot come. Evidence against the values sent; accused from 10^3. A right server gets WRONG here with a chance of at most 0.55%, 1.1 in 1,000 for each sampled kind.

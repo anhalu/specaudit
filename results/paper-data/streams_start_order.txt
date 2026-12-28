@@ -1,0 +1,118 @@
+
+== raw/mixed-traffic/vllm-0.35.0-part-asks/share-0.01 150 rows 0.35.0: ACCUSED after 43.4 s, 857,263 tokens served, by token of 'T 0.2, top_p 0.8'
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 4203, 'forbidden': 0, 'end': -0.4, 'top': 0.4}
+   {'client': 'T 1, top_p 0.95', 'tokens': 2402, 'forbidden': 0, 'end': -0.5, 'top': 0.9}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 2244, 'forbidden': 5, 'end': -0.2, 'top': 0.2, 'token': (723, 857263, 43.4)}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 1459, 'forbidden': 0, 'end': 9.9, 'top': 9.9, 'place': ('last, min_p cut', 0.2), 'ruled': (403, 936942, np.float64(46.1))}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 753, 'forbidden': 0, 'end': -0.3, 'top': 0.0}
+
+== raw/mixed-traffic/vllm-0.35.0-part-asks/share-0.1 150 rows 0.35.0: ACCUSED after 6.7 s, 99,619 tokens served, by ruled of 'T 0.7, min_p 0.05, top_p 0.95'
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 16512, 'forbidden': 0, 'end': -0.7, 'top': 0.2}
+   {'client': 'T 1, top_p 0.95', 'tokens': 6769, 'forbidden': 0, 'end': -0.9, 'top': 0.0}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 8948, 'forbidden': 17, 'end': -0.3, 'top': 0.2, 'token': (2058, 154333, 13.1)}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 4884, 'forbidden': 0, 'end': 97.9, 'top': 97.9, 'place': ('last, min_p cut', 0.02), 'ruled': (149, 99619, np.float64(6.7))}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 3102, 'forbidden': 0, 'end': -0.3, 'top': 0.0}
+
+== raw/mixed-traffic/build-19-dec-part-asks/share-0.01 150 rows 0.36.0rc1.dev408+g28813522c: nobody accused
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 3725, 'forbidden': 0, 'end': -0.5, 'top': 0.0}
+   {'client': 'T 1, top_p 0.95', 'tokens': 2402, 'forbidden': 0, 'end': -0.4, 'top': 0.8}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 2244, 'forbidden': 0, 'end': -0.1, 'top': 0.0}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 1202, 'forbidden': 0, 'end': -0.3, 'top': 0.0}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 753, 'forbidden': 0, 'end': -0.3, 'top': 0.0}
+
+== raw/mixed-traffic/build-19-dec-part-asks/share-0.1 150 rows 0.36.0rc1.dev408+g28813522c: nobody accused
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 15762, 'forbidden': 0, 'end': -0.6, 'top': -0.0}
+   {'client': 'T 1, top_p 0.95', 'tokens': 6395, 'forbidden': 0, 'end': -0.7, 'top': 0.0}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 8917, 'forbidden': 0, 'end': -0.2, 'top': 0.0}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 4903, 'forbidden': 0, 'end': -0.4, 'top': 0.1}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 3640, 'forbidden': 0, 'end': -0.3, 'top': 0.0}
+
+== run-gm35/share-0.1a 150 rows 0.35.0: ACCUSED after 7.8 s, 31,186 tokens served, by ruled of 'T 0.7, min_p 0.05, top_p 0.95'
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 10399, 'forbidden': 0, 'end': -0.5, 'top': 0.7}
+   {'client': 'T 1, top_p 0.95', 'tokens': 3286, 'forbidden': 0, 'end': -0.6, 'top': 0.4}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 3875, 'forbidden': 0, 'end': -0.2, 'top': 0.4}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 5281, 'forbidden': 0, 'end': 42.7, 'top': 42.7, 'place': ('last, min_p cut', 0.2), 'ruled': (1170, 31186, np.float64(7.8))}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 2384, 'forbidden': 0, 'end': -0.0, 'top': 0.0}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95, top_k 40', 'tokens': 4495, 'forbidden': 0, 'end': 44.3, 'top': 44.3, 'place': ('last, min_p cut', 0.02), 'ruled': (368, 68400, np.float64(12.4))}
+
+== run-gm35/share-0.1b 150 rows 0.35.0: ACCUSED after 8.4 s, 36,388 tokens served, by ruled of 'T 0.7, min_p 0.05, top_p 0.95, top_k 40'
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 10730, 'forbidden': 0, 'end': -0.4, 'top': 0.6}
+   {'client': 'T 1, top_p 0.95', 'tokens': 2369, 'forbidden': 0, 'end': -0.6, 'top': -0.0}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 5318, 'forbidden': 5, 'end': -0.2, 'top': 0.0, 'token': (2001, 121928, 20.1)}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 2575, 'forbidden': 0, 'end': 15.2, 'top': 15.2, 'place': ('last, min_p cut', 0.2), 'ruled': (904, 119002, np.float64(19.7))}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 1242, 'forbidden': 0, 'end': -0.3, 'top': 0.2}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95, top_k 40', 'tokens': 5162, 'forbidden': 0, 'end': 55.8, 'top': 55.8, 'place': ('last, min_p cut', 0.02), 'ruled': (419, 36388, np.float64(8.4))}
+
+== run-gm35/share-0.1c 150 rows 0.35.0: ACCUSED after 14.2 s, 88,210 tokens served, by ruled of 'T 0.7, min_p 0.05, top_p 0.95'
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 7499, 'forbidden': 0, 'end': -0.3, 'top': 0.3}
+   {'client': 'T 1, top_p 0.95', 'tokens': 4788, 'forbidden': 0, 'end': -0.5, 'top': -0.0}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 4869, 'forbidden': 1, 'end': -0.2, 'top': 0.0, 'token': (4483, 380803, 54.7)}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 2651, 'forbidden': 0, 'end': 29.4, 'top': 29.4, 'place': ('last, min_p cut', 0.02), 'ruled': (314, 88210, np.float64(14.2))}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 1449, 'forbidden': 0, 'end': -0.3, 'top': 0.0}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95, top_k 40', 'tokens': 3025, 'forbidden': 0, 'end': 30.5, 'top': 30.5, 'place': ('last, min_p cut', 0.02), 'ruled': (561, 106549, np.float64(18.5))}
+
+== run-gmcl/share-0.1a 150 rows 0.36.0rc1.dev408+g28813522c: nobody accused
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 10399, 'forbidden': 0, 'end': -0.5, 'top': 0.0}
+   {'client': 'T 1, top_p 0.95', 'tokens': 3286, 'forbidden': 0, 'end': -0.7, 'top': 0.0}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 3875, 'forbidden': 0, 'end': -0.2, 'top': 0.4}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 5281, 'forbidden': 0, 'end': -0.3, 'top': 0.1}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 2384, 'forbidden': 0, 'end': -0.3, 'top': 0.0}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95, top_k 40', 'tokens': 4495, 'forbidden': 0, 'end': -0.3, 'top': 0.0}
+
+== run-gmcl/share-0.1b 150 rows 0.36.0rc1.dev408+g28813522c: nobody accused
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 10832, 'forbidden': 0, 'end': -0.4, 'top': 0.7}
+   {'client': 'T 1, top_p 0.95', 'tokens': 2369, 'forbidden': 0, 'end': -0.6, 'top': 0.2}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 5560, 'forbidden': 0, 'end': -0.2, 'top': 0.0}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 2575, 'forbidden': 0, 'end': -0.3, 'top': 0.1}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 1242, 'forbidden': 0, 'end': -0.3, 'top': 0.2}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95, top_k 40', 'tokens': 5162, 'forbidden': 0, 'end': -0.4, 'top': 0.2}
+
+== run-gmcl/share-0.1c 150 rows 0.36.0rc1.dev408+g28813522c: nobody accused
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 7499, 'forbidden': 0, 'end': -0.3, 'top': 0.1}
+   {'client': 'T 1, top_p 0.95', 'tokens': 4599, 'forbidden': 0, 'end': -0.5, 'top': 0.2}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 4612, 'forbidden': 0, 'end': -0.1, 'top': 0.0}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 2651, 'forbidden': 0, 'end': -0.2, 'top': 0.0}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 1449, 'forbidden': 0, 'end': -0.3, 'top': 0.0}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95, top_k 40', 'tokens': 3025, 'forbidden': 0, 'end': -0.3, 'top': 0.1}
+
+== raw/mixed-traffic/build-19-dec 30 rows 0.36.0rc1.dev408+g28813522c: nobody accused
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 76888, 'forbidden': 0, 'end': -0.8, 'top': 1.2}
+   {'client': 'T 1, top_p 0.95', 'tokens': 26932, 'forbidden': 0, 'end': -1.0, 'top': 0.1}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 44845, 'forbidden': 0, 'end': -0.5, 'top': 0.0}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 30827, 'forbidden': 0, 'end': -0.6, 'top': 0.0}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 16558, 'forbidden': 0, 'end': -0.6, 'top': 0.0}
+
+== raw/mixed-traffic/build-19-dec 150 rows 0.36.0rc1.dev408+g28813522c: nobody accused
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 77905, 'forbidden': 0, 'end': -0.9, 'top': 0.1}
+   {'client': 'T 1, top_p 0.95', 'tokens': 29284, 'forbidden': 0, 'end': -0.7, 'top': 0.0}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 44527, 'forbidden': 0, 'end': -0.4, 'top': 0.7}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 28039, 'forbidden': 0, 'end': -0.6, 'top': 0.1}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 15492, 'forbidden': 0, 'end': -0.5, 'top': 0.3}
+
+== raw/mixed-traffic/vllm-0.35.0 30 rows 0.35.0: ACCUSED after 8.3 s, 6,671 tokens served, by token of 'T 0.2, top_p 0.8'
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 75726, 'forbidden': 0, 'end': -0.7, 'top': 1.2}
+   {'client': 'T 1, top_p 0.95', 'tokens': 28290, 'forbidden': 0, 'end': -0.8, 'top': 0.0}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 45401, 'forbidden': 31, 'end': -0.4, 'top': 0.3, 'token': (9809, 6671, 8.3)}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 30457, 'forbidden': 0, 'end': 106.3, 'top': 231.0, 'place': ('last, min_p cut', 0.5), 'ruled': (253, 49823, np.float64(9.7))}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 16535, 'forbidden': 0, 'end': -0.3, 'top': 0.0}
+
+== raw/mixed-traffic/vllm-0.35.0 150 rows 0.35.0: ACCUSED after 1.1 s, 2,843 tokens served, by token of 'T 0.2, top_p 0.8'
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 77936, 'forbidden': 0, 'end': -0.8, 'top': 0.0}
+   {'client': 'T 1, top_p 0.95', 'tokens': 29990, 'forbidden': 0, 'end': -0.8, 'top': -0.0}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 44397, 'forbidden': 66, 'end': -0.3, 'top': -0.0, 'token': (2651, 2843, 1.1)}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 27539, 'forbidden': 0, 'end': 299.7, 'top': 299.7, 'place': ('last, min_p cut', 0.02), 'ruled': (834, 20705, np.float64(2.2))}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 15738, 'forbidden': 0, 'end': -0.5, 'top': 0.2}
+
+== raw/mixed-traffic/vllm-0.26.0 30 rows 0.26.0: ACCUSED after 11.8 s, 5,225 tokens served, by token of 'T 0.7, top_p 0.8, top_k 20'
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 75256, 'forbidden': 84, 'end': -0.8, 'top': 0.1, 'token': (25963, 5225, 11.8)}
+   {'client': 'T 1, top_p 0.95', 'tokens': 30007, 'forbidden': 0, 'end': -0.8, 'top': 0.0}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 45436, 'forbidden': 73, 'end': 8.1, 'top': 8.6, 'place': ('lowest 30%', 0.5), 'ruled': (24924, 249297, np.float64(30.3)), 'token': (12750, 16282, 12.6)}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 31203, 'forbidden': 0, 'end': 299.7, 'top': 299.7, 'place': ('last, min_p cut', 0.02), 'ruled': (191, 58445, np.float64(15.2))}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 14971, 'forbidden': 1, 'end': -0.5, 'top': 0.7, 'token': (10525, 267226, 30.5)}
+
+== raw/mixed-traffic/vllm-0.26.0 150 rows 0.26.0: ACCUSED after 1.1 s, 2,606 tokens served, by token of 'T 0.2, top_p 0.8'
+   {'client': 'T 0.7, top_p 0.8, top_k 20', 'tokens': 77879, 'forbidden': 84, 'end': 0.0, 'top': 0.0, 'token': (9092, 10163, 2.0)}
+   {'client': 'T 1, top_p 0.95', 'tokens': 29475, 'forbidden': 0, 'end': -0.9, 'top': 0.2}
+   {'client': 'T 0.2, top_p 0.8', 'tokens': 44409, 'forbidden': 89, 'end': 6.2, 'top': 7.5, 'place': ('lowest 30%', 0.5), 'ruled': (29082, 205336, np.float64(10.6)), 'token': (2172, 2606, 1.1)}
+   {'client': 'T 0.7, min_p 0.05, top_p 0.95', 'tokens': 27783, 'forbidden': 0, 'end': 299.7, 'top': 299.7, 'place': ('last, min_p cut', 0.02), 'ruled': (326, 10104, np.float64(2.0))}
+   {'client': 'seed, T 0.7, top_p 0.9', 'tokens': 15492, 'forbidden': 4, 'end': -0.4, 'top': 0.0, 'token': (1416, 31187, 2.9)}

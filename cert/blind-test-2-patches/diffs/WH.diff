@@ -1,0 +1,20 @@
+--- a/vllm/entrypoints/openai/chat_completion/protocol.py
++++ b/vllm/entrypoints/openai/chat_completion/protocol.py
+@@ -743,7 +743,6 @@
+ 
+         return BeamSearchParams(
+             beam_width=n,
+-            allowed_token_ids=self.allowed_token_ids,
+             max_tokens=max_tokens,
+             ignore_eos=self.ignore_eos,
+             temperature=temperature,
+--- a/vllm/entrypoints/openai/completion/protocol.py
++++ b/vllm/entrypoints/openai/completion/protocol.py
+@@ -346,7 +346,6 @@
+ 
+         return BeamSearchParams(
+             beam_width=n,
+-            allowed_token_ids=self.allowed_token_ids,
+             max_tokens=max_tokens,
+             ignore_eos=self.ignore_eos,
+             temperature=temperature,

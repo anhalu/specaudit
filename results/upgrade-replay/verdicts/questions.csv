@@ -1,0 +1,21 @@
+way,old,new,form,endpoint,mode,field,question,note
+step,S0,S1,repaired,responses,alone,top_k,left out: 20 first tokens at temperature 100,"3 different answers in 40, right is 6 to 22"
+step,S0,S1,repaired,responses,together,top_k,left out: 20 first tokens at temperature 100,"4 different answers in 40, right is 6 to 22"
+step,Y6,Y7,repaired,chat,alone,top_k,left out: 20 first tokens at temperature 100,"2 different answers in 40, right is 6 to 22"
+step,Y6,Y7,repaired,chat,together,top_k,left out: 20 first tokens at temperature 100,"3 different answers in 40, right is 6 to 22"
+step,Y6,Y7,hidden,responses,alone,temperature,"100 gives noise, all other values neutral","3 different answers in 20, right is 5 to 20"
+step,Y6,Y7,hidden,responses,together,presence_penalty,strong value changes the answer,"3 of 8 answers not changed by the strong penalty, 1 prompts only sometimes"
+step,Y7,Y8,hidden,responses,alone,top_k,left out: 20 first tokens at temperature 100,"5 different answers in 40, right is 6 to 22"
+rollback,Y7,Y6,hidden,chat,alone,logit_bias,+100,"8 answers with another word, e.g. '<think>\nOkay, so the user says'"
+rollback,Y7,Y6,hidden,chat,alone,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog'
+rollback,Y7,Y6,hidden,chat,together,logit_bias,+100,"8 answers with another word, e.g. '<think>\nOkay, so the user says'"
+rollback,Y7,Y6,hidden,chat,together,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog'
+rollback,Y7,Y6,hidden,completions,alone,logit_bias,+100,"8 answers with another word, e.g. ' Everest and some other place. Which of'"
+rollback,Y7,Y6,hidden,completions,alone,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog'
+rollback,Y7,Y6,hidden,completions,together,logit_bias,+100,"8 answers with another word, e.g. ' Everest and some other place. Which of'"
+rollback,Y7,Y6,hidden,completions,together,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog'
+rollback,Y7,Y6,hidden,responses,alone,top_k,left out: 20 first tokens at temperature 100,"2 different answers in 40, right is 6 to 22"
+rollback,Y8,Y7,hidden,responses,alone,min_p,extreme value equals temperature 0,14 of 16 differ from the temperature 0 answer
+rollback,Y8,Y7,hidden,responses,together,frequency_penalty,strong value changes the answer,"3 of 8 answers not changed by the strong penalty, 1 prompts only sometimes"
+rollback,Y8,Y7,hidden,responses,together,presence_penalty,strong value changes the answer,"3 of 8 answers not changed by the strong penalty, 1 prompts only sometimes"
+rollback,Y8,Y7,hidden,responses,together,temperature,"100 gives noise, all other values neutral","3 different answers in 20, right is 5 to 20"

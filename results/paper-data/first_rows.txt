@@ -1,0 +1,15 @@
+vllm 0.35.0, target 30, raw/mixed-traffic/vllm-0.35.0: more than 5 rows first at 7.2 s; largest 524 at 7.41 s; first accusation 8.0 s: generated 64,503, finished 3,568, begun 96,816
+vllm 0.35.0, target 150, raw/mixed-traffic/vllm-0.35.0: more than 5 rows first at 0.13 s; largest 542 at 13.18 s; first accusation 1.1 s: generated 13,095, finished 2,697, begun 28,680
+sglang 1.0.1, target 30, raw/mixed-traffic/sglang-1.0.1: more than 5 rows first at 9.06 s; largest 239 at 9.06 s
+sglang 1.0.1, target 150, raw/mixed-traffic/sglang-1.0.1: more than 5 rows first at 0.57 s; largest 740 at 6.33 s
+sglang 1.0.0, target 30, raw/mixed-traffic/sglang-1.0.0: more than 5 rows first at 3.86 s; largest 245 at 40.31 s; first accusation 4.0 s: generated 11,568, finished 172, begun 18,602
+sglang 1.0.0, target 150, raw/mixed-traffic/sglang-1.0.0: more than 5 rows first at 0.21 s; largest 911 at 8.39 s; first accusation 5.1 s: generated 29,586, finished 477, begun 136,670
+vllm 0.26.0, target 30, raw/mixed-traffic/vllm-0.26.0: more than 5 rows first at 5.0 s; largest 754 at 25.9 s; first accusation 11.3 s: generated 64,217, finished 1,558, begun 91,430
+vllm 0.26.0, target 150, raw/mixed-traffic/vllm-0.26.0: more than 5 rows first at 0.13 s; largest 228 at 2.87 s; first accusation 0.8 s: generated 7,186, finished 893, begun 21,414
+vllm 0.36.0rc1.dev408+g28813522c, target 30, raw/mixed-traffic/build-19-dec: more than 5 rows first at 0.46 s; largest 66 at 11.29 s
+vllm 0.36.0rc1.dev408+g28813522c, target 150, raw/mixed-traffic/build-19-dec: more than 5 rows first at 0.14 s; largest 308 at 10.88 s
+vllm 0.35.0, target 150, raw/mixed-traffic/vllm-0.35.0-part-asks/share-0.01: more than 5 rows first at 0.13 s; largest 721 at 26.06 s; first accusation 39.2 s: generated 822,025, finished 791,411, begun 830,671
+vllm 0.35.0, target 150, raw/mixed-traffic/vllm-0.35.0-part-asks/share-0.1: more than 5 rows first at 1.63 s; largest 658 at 4.36 s; first accusation 5.8 s: generated 121,935, finished 40,794, begun 153,009
+vllm 0.36.0rc1.dev408+g28813522c, target 150, raw/mixed-traffic/build-19-dec-part-asks/share-0.01: more than 5 rows first at 0.14 s; largest 636 at 19.89 s
+vllm 0.36.0rc1.dev408+g28813522c, target 150, raw/mixed-traffic/build-19-dec-part-asks/share-0.1: more than 5 rows first at 0.3 s; largest 628 at 13.41 s
+vllm 0.35.0, target 150, run-gmsmk/share-0.1a: more than 5 rows first at 0.08 s; largest 253 at 2.24 s; first accusation 1.1 s: generated 13,912, finished 2,994, begun 35,090

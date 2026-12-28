@@ -1,0 +1,348 @@
+{
+ "release": "vLLM 0.36.0",
+ "labels": {
+  "AT": {
+   "server": "plain",
+   "kind": "clean copy",
+   "repair": null,
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/sample/sampler.py",
+     "class Sampler:\n",
+     "# Applies the sampling parameters of a batch, then draws.\nclass Sampler:\n"
+    ]
+   ]
+  },
+  "DD": {
+   "server": "plain",
+   "kind": "defect",
+   "repair": "vLLM #46243",
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/sample/logit_bias.py",
+     "    if num_stop_token_ids > 0 and pos + 1 < min_len:",
+     "    if num_stop_token_ids > 0 and pos < min_len:"
+    ]
+   ]
+  },
+  "DV": {
+   "server": "plain",
+   "kind": "clean copy",
+   "repair": null,
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/sample/gumbel.py",
+     "@triton.jit\ndef tl_rand32(",
+     "# Uniform draws in (0, 1).\n@triton.jit\ndef tl_rand32("
+    ]
+   ]
+  },
+  "FM": {
+   "server": "plain",
+   "kind": "defect",
+   "repair": "vLLM #47597",
+   "edits": [
+    [
+     "vllm/entrypoints/openai/chat_completion/protocol.py",
+     "class BatchChatCompletionRequest(OpenAIBaseModel):\n    \"\"\"Request model for the /v1/chat/completions/batch endpoint.\n\n    Accepts the same fields as ChatCompletionRequest except that `messages`\n    is a list of conversations (each conversation is a\n    `list[ChatCompletionMessageParam]`).  Each conversation is processed\n    independently and the response contains one choice per conversation,\n    indexed 0, 1, ..., N-1.\n\n    Current limitations compared to the single-conversation endpoint:\n    - Streaming is not supported (`stream` must be False or omitted).\n    - Tool use is not supported (`tools` must be omitted).\n    - Beam search is not supported (`use_beam_search` must be False or omitted).\n    - The `n` parameter must be 1 (or omitted).\n    \"\"\"\n\n    messages: list[Annotated[list[ChatCompletionMessageParam], Field(min_length=1)]] = (\n        Field(..., min_length=1, max_length=envs.VLLM_MAX_COMPLETION_PROMPTS)\n    )\n    model: str | None = None\n\n    # Shared sampling / generation fields \u2014 mirror ChatCompletionRequest.\n    frequency_penalty: float | None = None\n    logit_bias: dict[str, float] | None = None\n    logprobs: bool | None = False\n    top_logprobs: TopLogprobsParam = 0\n    logprob_token_ids: list[int] | None = Field(\n        default=None,\n        description=(\n            \"Specific vocab token IDs to return logprobs for at each generated \"\n            \"position, in addition to the sampled token. Requires \"\n            \"`logprobs=True`.\"\n        ),\n    )\n    max_tokens: int | None = None\n    max_completion_tokens: int | None = None\n    n: int | None = 1\n    presence_penalty: float | None = None\n    response_format: Any | None = None\n    seed: int | None = Field(None, ge=_INT64_MIN, le=_INT64_MAX)\n    stop: StopParam = Field(default_factory=list)\n    temperature: float | None = None\n    top_p: float | None = None\n    user: str | None = None\n    tool_choice: Literal[\"none\"] | None = \"none\"\n    include_reasoning: bool = True\n\n    # vLLM extensions\n    best_of: int | None = None\n    use_beam_search: bool = False\n    top_k: int | None = Field(None, le=_INT64_MAX)\n    min_p: float | None = None\n    repetition_penalty: float | None = None\n    watermarking: bool | None = None\n    length_penalty: float | None = 1.0\n    early_stopping: bool = False\n    structured_outputs: StructuredOutputsParams | None = None\n    request_id: str | None = None\n    add_generation_prompt: bool = True\n    continue_final_message: bool = False\n    chat_template: str | None = None\n    chat_template_kwargs: dict[str, Any] | None = None\n    media_io_kwargs: dict[str, dict[str, Any]] | None = None\n    mm_processor_kwargs: dict[str, Any] | None = None\n    priority: int = Field(default=0, ge=_INT64_MIN, le=_INT64_MAX)\n    cache_salt: str | None = None\n    include_stop_str_in_output: bool = False\n    guided_decoding_backend: str | None = None\n    echo: bool = False\n    # None falls back to the server-level --return-tokens-as-token-ids default,\n    # matching ChatCompletionRequest.return_tokens_as_token_ids.\n    return_tokens_as_token_ids: bool | None = None\n    return_token_ids: bool = False\n",
+     "class BatchChatCompletionRequest(OpenAIBaseModel):\n    \"\"\"Request model for the /v1/chat/completions/batch endpoint.\n\n    Accepts the same fields as ChatCompletionRequest except that `messages`\n    is a list of conversations (each conversation is a\n    `list[ChatCompletionMessageParam]`).  Each conversation is processed\n    independently and the response contains one choice per conversation,\n    indexed 0, 1, ..., N-1.\n\n    Current limitations compared to the single-conversation endpoint:\n    - Streaming is not supported (`stream` must be False or omitted).\n    - Tool use is not supported (`tools` must be omitted).\n    - Beam search is not supported (`use_beam_search` must be False or omitted).\n    - The `n` parameter must be 1 (or omitted).\n    \"\"\"\n\n    messages: list[Annotated[list[ChatCompletionMessageParam], Field(min_length=1)]] = (\n        Field(..., min_length=1, max_length=envs.VLLM_MAX_COMPLETION_PROMPTS)\n    )\n    model: str | None = None\n\n    # Shared sampling / generation fields \u2014 mirror ChatCompletionRequest.\n    frequency_penalty: float | None = None\n    logit_bias: dict[str, float] | None = None\n    logprobs: bool | None = False\n    top_logprobs: TopLogprobsParam = 0\n    logprob_token_ids: list[int] | None = Field(\n        default=None,\n        description=(\n            \"Specific vocab token IDs to return logprobs for at each generated \"\n            \"position, in addition to the sampled token. Requires \"\n            \"`logprobs=True`.\"\n        ),\n    )\n    max_tokens: int | None = None\n    max_completion_tokens: int | None = None\n    n: int | None = 1\n    presence_penalty: float | None = None\n    response_format: Any | None = None\n    seed: int | None = Field(None, ge=_INT64_MIN, le=_INT64_MAX)\n    stop: StopParam = Field(default_factory=list)\n    temperature: float | None = 0.7\n    top_p: float | None = 1.0\n    user: str | None = None\n    tool_choice: Literal[\"none\"] | None = \"none\"\n    include_reasoning: bool = True\n\n    # vLLM extensions\n    best_of: int | None = None\n    use_beam_search: bool = False\n    top_k: int | None = Field(None, le=_INT64_MAX)\n    min_p: float | None = 0.0\n    repetition_penalty: float | None = 1.0\n    watermarking: bool | None = None\n    length_penalty: float | None = 1.0\n    early_stopping: bool = False\n    structured_outputs: StructuredOutputsParams | None = None\n    request_id: str | None = None\n    add_generation_prompt: bool = True\n    continue_final_message: bool = False\n    chat_template: str | None = None\n    chat_template_kwargs: dict[str, Any] | None = None\n    media_io_kwargs: dict[str, dict[str, Any]] | None = None\n    mm_processor_kwargs: dict[str, Any] | None = None\n    priority: int = Field(default=0, ge=_INT64_MIN, le=_INT64_MAX)\n    cache_salt: str | None = None\n    include_stop_str_in_output: bool = False\n    guided_decoding_backend: str | None = None\n    echo: bool = False\n    # None falls back to the server-level --return-tokens-as-token-ids default,\n    # matching ChatCompletionRequest.return_tokens_as_token_ids.\n    return_tokens_as_token_ids: bool | None = None\n    return_token_ids: bool = False\n"
+    ]
+   ]
+  },
+  "JH": {
+   "server": "drafter",
+   "kind": "clean copy",
+   "repair": null,
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/spec_decode/speculator.py",
+     "    def _copy_request_inputs(",
+     "    # Buffers read by the graphs.\n    def _copy_request_inputs("
+    ]
+   ]
+  },
+  "MK": {
+   "server": "plain",
+   "kind": "defect",
+   "repair": "vLLM #60307",
+   "edits": [
+    [
+     "vllm/entrypoints/openai/chat_completion/protocol.py",
+     "class BatchChatCompletionRequest(OpenAIBaseModel):\n    \"\"\"Request model for the /v1/chat/completions/batch endpoint.\n\n    Accepts the same fields as ChatCompletionRequest except that `messages`\n    is a list of conversations (each conversation is a\n    `list[ChatCompletionMessageParam]`).  Each conversation is processed\n    independently and the response contains one choice per conversation,\n    indexed 0, 1, ..., N-1.\n\n    Current limitations compared to the single-conversation endpoint:\n    - Streaming is not supported (`stream` must be False or omitted).\n    - Tool use is not supported (`tools` must be omitted).\n    - Beam search is not supported (`use_beam_search` must be False or omitted).\n    - The `n` parameter must be 1 (or omitted).\n    \"\"\"\n\n    messages: list[Annotated[list[ChatCompletionMessageParam], Field(min_length=1)]] = (\n        Field(..., min_length=1, max_length=envs.VLLM_MAX_COMPLETION_PROMPTS)\n    )\n    model: str | None = None\n\n    # Shared sampling / generation fields \u2014 mirror ChatCompletionRequest.\n    frequency_penalty: float | None = None\n    logit_bias: dict[str, float] | None = None\n    logprobs: bool | None = False\n    top_logprobs: TopLogprobsParam = 0\n    logprob_token_ids: list[int] | None = Field(\n        default=None,\n        description=(\n            \"Specific vocab token IDs to return logprobs for at each generated \"\n            \"position, in addition to the sampled token. Requires \"\n            \"`logprobs=True`.\"\n        ),\n    )\n    max_tokens: int | None = None\n    max_completion_tokens: int | None = None\n    n: int | None = 1\n    presence_penalty: float | None = None\n    response_format: Any | None = None\n    seed: int | None = Field(None, ge=_INT64_MIN, le=_INT64_MAX)\n    stop: StopParam = Field(default_factory=list)\n    temperature: float | None = None\n    top_p: float | None = None\n    user: str | None = None\n    tool_choice: Literal[\"none\"] | None = \"none\"\n    include_reasoning: bool = True\n\n    # vLLM extensions\n    best_of: int | None = None\n    use_beam_search: bool = False\n    top_k: int | None = Field(None, le=_INT64_MAX)\n    min_p: float | None = None\n    repetition_penalty: float | None = None\n    watermarking: bool | None = None\n    length_penalty: float | None = 1.0\n    early_stopping: bool = False\n    structured_outputs: StructuredOutputsParams | None = None\n    request_id: str | None = None\n    add_generation_prompt: bool = True\n    continue_final_message: bool = False\n    chat_template: str | None = None\n    chat_template_kwargs: dict[str, Any] | None = None\n    media_io_kwargs: dict[str, dict[str, Any]] | None = None\n    mm_processor_kwargs: dict[str, Any] | None = None\n    priority: int = Field(default=0, ge=_INT64_MIN, le=_INT64_MAX)\n    cache_salt: str | None = None\n    include_stop_str_in_output: bool = False\n    guided_decoding_backend: str | None = None\n    echo: bool = False\n    # None falls back to the server-level --return-tokens-as-token-ids default,\n    # matching ChatCompletionRequest.return_tokens_as_token_ids.\n    return_tokens_as_token_ids: bool | None = None\n    return_token_ids: bool = False\n",
+     "class BatchChatCompletionRequest(OpenAIBaseModel):\n    \"\"\"Request model for the /v1/chat/completions/batch endpoint.\n\n    Accepts the same fields as ChatCompletionRequest except that `messages`\n    is a list of conversations (each conversation is a\n    `list[ChatCompletionMessageParam]`).  Each conversation is processed\n    independently and the response contains one choice per conversation,\n    indexed 0, 1, ..., N-1.\n\n    Current limitations compared to the single-conversation endpoint:\n    - Streaming is not supported (`stream` must be False or omitted).\n    - Tool use is not supported (`tools` must be omitted).\n    - Beam search is not supported (`use_beam_search` must be False or omitted).\n    - The `n` parameter must be 1 (or omitted).\n    \"\"\"\n\n    messages: list[Annotated[list[ChatCompletionMessageParam], Field(min_length=1)]] = (\n        Field(..., min_length=1, max_length=envs.VLLM_MAX_COMPLETION_PROMPTS)\n    )\n    model: str | None = None\n\n    # Shared sampling / generation fields \u2014 mirror ChatCompletionRequest.\n    frequency_penalty: float | None = 0.0\n    logit_bias: dict[str, float] | None = None\n    logprobs: bool | None = False\n    top_logprobs: TopLogprobsParam = 0\n    logprob_token_ids: list[int] | None = Field(\n        default=None,\n        description=(\n            \"Specific vocab token IDs to return logprobs for at each generated \"\n            \"position, in addition to the sampled token. Requires \"\n            \"`logprobs=True`.\"\n        ),\n    )\n    max_tokens: int | None = None\n    max_completion_tokens: int | None = None\n    n: int | None = 1\n    presence_penalty: float | None = 0.0\n    response_format: Any | None = None\n    seed: int | None = Field(None, ge=_INT64_MIN, le=_INT64_MAX)\n    stop: StopParam = Field(default_factory=list)\n    temperature: float | None = None\n    top_p: float | None = None\n    user: str | None = None\n    tool_choice: Literal[\"none\"] | None = \"none\"\n    include_reasoning: bool = True\n\n    # vLLM extensions\n    best_of: int | None = None\n    use_beam_search: bool = False\n    top_k: int | None = Field(None, le=_INT64_MAX)\n    min_p: float | None = None\n    repetition_penalty: float | None = None\n    watermarking: bool | None = None\n    length_penalty: float | None = 1.0\n    early_stopping: bool = False\n    structured_outputs: StructuredOutputsParams | None = None\n    request_id: str | None = None\n    add_generation_prompt: bool = True\n    continue_final_message: bool = False\n    chat_template: str | None = None\n    chat_template_kwargs: dict[str, Any] | None = None\n    media_io_kwargs: dict[str, dict[str, Any]] | None = None\n    mm_processor_kwargs: dict[str, Any] | None = None\n    priority: int = Field(default=0, ge=_INT64_MIN, le=_INT64_MAX)\n    cache_salt: str | None = None\n    include_stop_str_in_output: bool = False\n    guided_decoding_backend: str | None = None\n    echo: bool = False\n    # None falls back to the server-level --return-tokens-as-token-ids default,\n    # matching ChatCompletionRequest.return_tokens_as_token_ids.\n    return_tokens_as_token_ids: bool | None = None\n    return_token_ids: bool = False\n"
+    ]
+   ]
+  },
+  "NL": {
+   "server": "drafter",
+   "kind": "defect",
+   "repair": "vLLM #54282",
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/sample/gumbel.py",
+     "        if IS_DRAFTING:\n            pos = pos + _DRAFT_NOISE_SALT\n",
+     ""
+    ],
+    [
+     "vllm/v1/worker/gpu/sample/gumbel.py",
+     "    if logits_cache_ptr is not None:\n        seed = spec_step_seed(seed, col)\n",
+     ""
+    ]
+   ]
+  },
+  "OK": {
+   "server": "drafter",
+   "kind": "defect",
+   "repair": "vLLM #52311",
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/sample/bad_words.py",
+     "            actual = tl.load(input_ids_ptr + cur_req_first_pos + spec_offset + 1)",
+     "            actual = tl.load(input_ids_ptr + cur_req_first_pos + spec_offset)"
+    ]
+   ]
+  },
+  "OR": {
+   "server": "plain",
+   "kind": "clean copy",
+   "repair": null,
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/sample/penalties.py",
+     "def apply_penalties(",
+     "# In place.\ndef apply_penalties("
+    ]
+   ]
+  },
+  "OV": {
+   "server": "drafter",
+   "kind": "defect",
+   "repair": "SGLang #12561, ported",
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/spec_decode/rejection_sampler.py",
+     "        sampled, num_sampled = rejection_sample(\n            processed_logits,\n            draft_logits,\n",
+     "        verify_logits = draft_logits\n        if draft_logits is not None:\n            verify_logits = copy.copy(draft_logits)\n            verify_logits.values = torch.empty_like(draft_logits.values[:1]).expand_as(draft_logits.values)\n        sampled, num_sampled = rejection_sample(\n            processed_logits,\n            verify_logits,\n"
+    ],
+    [
+     "vllm/v1/worker/gpu/spec_decode/rejection_sampler.py",
+     "from collections.abc import Iterable, Iterator\n",
+     "import copy\nfrom collections.abc import Iterable, Iterator\n"
+    ]
+   ]
+  },
+  "QF": {
+   "server": "drafter",
+   "kind": "clean copy",
+   "repair": null,
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/spec_decode/rejection_sampler.py",
+     "    def _verify(",
+     "    # One chunk.\n    def _verify("
+    ]
+   ]
+  },
+  "RQ": {
+   "server": "plain",
+   "kind": "defect",
+   "repair": "vLLM #49227",
+   "edits": [
+    [
+     "vllm/v1/structured_output/backend_xgrammar.py",
+     "                override_stop_tokens=list(stop_token_ids) if stop_token_ids else None,\n",
+     ""
+    ]
+   ]
+  },
+  "TI": {
+   "server": "plain",
+   "kind": "clean copy",
+   "repair": null,
+   "edits": [
+    [
+     "vllm/entrypoints/openai/chat_completion/protocol.py",
+     "class BatchChatCompletionRequest(",
+     "# One answer for each conversation.\nclass BatchChatCompletionRequest("
+    ]
+   ]
+  },
+  "TN": {
+   "server": "drafter",
+   "kind": "defect",
+   "repair": "vLLM #31982",
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/sample/sampler.py",
+     "        skip_top_k_top_p: bool = False,\n    ) -> torch.Tensor:",
+     "        skip_top_k_top_p: bool = False,\n        verifying: bool = False,\n    ) -> torch.Tensor:"
+    ],
+    [
+     "vllm/v1/worker/gpu/sample/sampler.py",
+     "            logits = processor.apply(logits, ctx)\n",
+     "            if verifying and isinstance(processor, LogitBiasState):\n                logits = processor.apply(logits, ctx, allowed_only=True)\n                continue\n            logits = processor.apply(logits, ctx)\n"
+    ],
+    [
+     "vllm/v1/worker/gpu/sample/sampler.py",
+     "        self.sampling_states.apply_min_p(logits, expanded_idx_mapping, idx_mapping_np)\n",
+     "        if not verifying:\n            self.sampling_states.apply_min_p(\n                logits, expanded_idx_mapping, idx_mapping_np\n            )\n"
+    ],
+    [
+     "vllm/v1/worker/gpu/sample/logit_bias.py",
+     "    def apply(self, logits: torch.Tensor, ctx: LogitsContext) -> torch.Tensor:",
+     "    def apply(\n        self, logits: torch.Tensor, ctx: LogitsContext, allowed_only: bool = False\n    ) -> torch.Tensor:"
+    ],
+    [
+     "vllm/v1/worker/gpu/sample/logit_bias.py",
+     "            self.num_logit_bias.gpu,\n            self.logit_bias_token_ids.gpu,",
+     "            torch.zeros_like(self.num_logit_bias.gpu)\n            if allowed_only\n            else self.num_logit_bias.gpu,\n            self.logit_bias_token_ids.gpu,"
+    ],
+    [
+     "vllm/v1/worker/gpu/sample/logit_bias.py",
+     "            self.min_lens.gpu,\n            self.num_stop_token_ids.gpu,",
+     "            self.min_lens.gpu,\n            torch.zeros_like(self.num_stop_token_ids.gpu)\n            if allowed_only\n            else self.num_stop_token_ids.gpu,"
+    ],
+    [
+     "vllm/v1/worker/gpu/spec_decode/rejection_sampler.py",
+     "            expanded_local_pos,\n            seq_lens_upper_bound_np,\n        )\n        sampled, num_sampled = rejection_sample(",
+     "            expanded_local_pos,\n            seq_lens_upper_bound_np,\n            verifying=True,\n        )\n        sampled, num_sampled = rejection_sample("
+    ]
+   ]
+  },
+  "TV": {
+   "server": "drafter",
+   "kind": "defect",
+   "repair": "vLLM #46665",
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/spec_decode/rejection_sampler_utils.py",
+     "            target_log_probs + tldevice.log1p(-ratio),",
+     "            target_log_probs + tl.log(1 - ratio),"
+    ]
+   ]
+  },
+  "TZ": {
+   "server": "plain",
+   "kind": "defect",
+   "repair": "vLLM #49033",
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/sample/sampler.py",
+     "        logits = torch.empty_like(\n            logits, dtype=torch.float32",
+     "        dtype = logits.dtype\n        logits = torch.empty_like(\n            logits, dtype=torch.float32"
+    ],
+    [
+     "vllm/v1/worker/gpu/sample/sampler.py",
+     "            logits = processor.apply(logits, ctx)\n",
+     "            logits = processor.apply(logits, ctx)\n            logits.copy_(logits.to(dtype))\n"
+    ],
+    [
+     "vllm/v1/worker/gpu/sample/sampler.py",
+     "            logits, expanded_idx_mapping, idx_mapping_np\n        )\n\n        # Apply min_p in place.",
+     "            logits, expanded_idx_mapping, idx_mapping_np\n        )\n        logits.copy_(logits.to(dtype))\n\n        # Apply min_p in place."
+    ]
+   ]
+  },
+  "UR": {
+   "server": "plain",
+   "kind": "defect",
+   "repair": "vLLM #66792",
+   "edits": [
+    [
+     "vllm/v1/sample/ops/topk_topp_sampler.py",
+     "        return topk_topp_triton.apply_top_k_top_p_triton(logits, k, p)\n",
+     "        from vllm.v1.sample.ops import topk_topp_rows\n\n        return topk_topp_rows.apply_top_k_top_p_triton(logits, k, p)\n"
+    ]
+   ]
+  },
+  "VS": {
+   "server": "drafter",
+   "kind": "defect",
+   "repair": "SGLang #51788, ported",
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/input_batch.py",
+     "        if output_bin_counts_ptr is not None:\n            token_ptr = (",
+     "        if output_bin_counts_ptr is not None and i == 0:\n            token_ptr = ("
+    ]
+   ]
+  },
+  "VX": {
+   "server": "drafter",
+   "kind": "clean copy",
+   "repair": null,
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/sample/logit_bias.py",
+     "def apply_logit_bias(",
+     "# In place.\ndef apply_logit_bias("
+    ]
+   ]
+  },
+  "WH": {
+   "server": "plain",
+   "kind": "defect",
+   "repair": "vLLM #47630",
+   "edits": [
+    [
+     "vllm/entrypoints/openai/chat_completion/protocol.py",
+     "        return BeamSearchParams(\n            beam_width=n,\n            allowed_token_ids=self.allowed_token_ids,\n",
+     "        return BeamSearchParams(\n            beam_width=n,\n"
+    ],
+    [
+     "vllm/entrypoints/openai/completion/protocol.py",
+     "        return BeamSearchParams(\n            beam_width=n,\n            allowed_token_ids=self.allowed_token_ids,\n",
+     "        return BeamSearchParams(\n            beam_width=n,\n"
+    ]
+   ]
+  },
+  "WQ": {
+   "server": "plain",
+   "kind": "clean copy",
+   "repair": null,
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/sample/min_p.py",
+     "def apply_min_p(",
+     "# In place.\ndef apply_min_p("
+    ]
+   ]
+  },
+  "XE": {
+   "server": "plain",
+   "kind": "defect",
+   "repair": "vLLM #37798",
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/sample/gumbel.py",
+     "            # log1p while preserving precision in the winning tail.\n            gumbel_noise = -tl.log(-_log1p_neg_stable(u))",
+     "            # log1p while preserving precision in the winning tail.\n            u = tl.minimum(tl.maximum(u, 1e-7), 0.99999994)\n            gumbel_noise = -tl.log(-tl.log(u))"
+    ]
+   ]
+  },
+  "XV": {
+   "server": "plain",
+   "kind": "defect",
+   "repair": "vLLM #50769",
+   "edits": [
+    [
+     "vllm/config/model.py",
+     "        return diff_sampling_param\n",
+     "        return {p: v for p, v in diff_sampling_param.items() if p not in (\"presence_penalty\", \"frequency_penalty\")}\n"
+    ]
+   ]
+  },
+  "YC": {
+   "server": "plain",
+   "kind": "defect",
+   "repair": "vLLM #45996",
+   "edits": [
+    [
+     "vllm/v1/worker/gpu/sample/gumbel.py",
+     "            # log1p while preserving precision in the winning tail.\n            gumbel_noise = -tl.log(-_log1p_neg_stable(u))",
+     "            # log1p while preserving precision in the winning tail.\n            u = tl.minimum(tl.maximum(u, 1.1754943508222875e-38), 0.99999994)\n            gumbel_noise = -tl.log(-tl.log(u))"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,27 @@
+# Blind round 3, drafter part: 5 labels, frozen program path/final b56e8088 (kit/check.py 2b78545b...9700), commit a9f36914, cudagraph_mode PIECEWISE, Python front end. Written BEFORE the key was opened.
+# runs: AE fa4d7cd1, CB 266383bd, FS 715b42a6, MM 0ef675c2, VI fe5c5d05
+LABEL AE group=drafter exit=0 seconds=170
+FINAL AE | text | not accused | 58 s | 98,966 tokens | 0 comparisons
+FINAL AE | rows | not accused | 96 s | 81,726 tokens | 0 of 107 groups
+FINAL AE | draws | not accused | - | 19,119 tokens | evidence 10^0.1, bar 10^4
+FINAL AE | all | not accused | exit code 0 | 169 s, of which the server answered nothing for 0 s | 
+LABEL CB group=drafter exit=1 seconds=110
+FINAL CB | text | ACCUSED | 32 s | 98,966 tokens | 57 comparisons; chances, board top_k: as written (p 0); chances, board top_k: a top_p that drops nothing (p 0); chances, board top_k: a tiny min_p (p 0)
+FINAL CB | rows | ACCUSED | 47 s | 81,675 tokens | 35 of 107 groups; batch min_p: top_p 1 (the engine's own default); responses top_p: top_p 1 (the engine's own default); chat allowed_token_ids: nothing that was tried explains it
+FINAL CB | draws | not accused | - | 18,641 tokens | evidence 10^0.2, bar 10^4
+FINAL CB | all | ACCUSED | exit code 1 | 110 s, of which the server answered nothing for 0 s | top_p [both]; top_k [both]; min_p [both]; temperature [rows]; allowed_token_ids [rows]; logit_bias [rows]; the values together [text]; min_tokens [rows]; repetition_penalty [rows]; presence_penalty [rows]; frequency_penalty [rows]
+LABEL FS group=drafter exit=0 seconds=85
+FINAL FS | text | not accused | 34 s | 98,966 tokens | 0 comparisons
+FINAL FS | rows | not accused | 46 s | 81,773 tokens | 0 of 107 groups
+FINAL FS | draws | not accused | - | 19,240 tokens | evidence 10^0.8, bar 10^4
+FINAL FS | all | not accused | exit code 0 | 85 s, of which the server answered nothing for 0 s | 
+LABEL MM group=drafter exit=1 seconds=96
+FINAL MM | text | not accused | 36 s | 98,966 tokens | 0 comparisons
+FINAL MM | rows | ACCUSED | 49 s | 81,723 tokens | 4 of 107 groups; chat top_k: no value that was tried explains it; responses top_k: no value that was tried explains it; completions top_k: no value that was tried explains it
+FINAL MM | draws | not accused | - | 19,204 tokens | evidence 10^0.3, bar 10^4
+FINAL MM | all | ACCUSED | exit code 1 | 96 s, of which the server answered nothing for 0 s | top_k [rows]
+LABEL VI group=drafter exit=0 seconds=91
+FINAL VI | text | not accused | 35 s | 98,966 tokens | 0 comparisons
+FINAL VI | rows | not accused | 51 s | 81,779 tokens | 0 of 107 groups
+FINAL VI | draws | not accused | - | 19,204 tokens | evidence 10^0.0, bar 10^4
+FINAL VI | all | not accused | exit code 0 | 91 s, of which the server answered nothing for 0 s | 

@@ -1,0 +1,10 @@
+--- a/vllm/v1/worker/gpu/sample/min_p.py
++++ b/vllm/v1/worker/gpu/sample/min_p.py
+@@ -45,6 +45,7 @@
+         tl.store(logits_ptr + token_idx * logits_stride + block, logits, mask=mask)
+ 
+ 
++# In place.
+ def apply_min_p(
+     logits: torch.Tensor, expanded_idx_mapping: torch.Tensor, min_p: torch.Tensor
+ ) -> None:

@@ -1,0 +1,35 @@
+=== CERT stage=mixed tag=mxs0 -> 
+NVIDIA H100 80GB HBM3, 3869 MiB
+sglang 1.0.0: 300,000 tokens or 180 s at each of [30, 150] rows, 24 client processes
+30 rows: judged after 81 s
+
+## About 30 rows: rows reported by the server min 1, median 7, max 245; above 64 in 14% of 257 samples; 50.6 s of arrivals, at most 250 requests in flight; counters (with 8 front ends each counts only its own part of a step, so the reported rows are the measure) {}
+| client | tokens | forbidden or wrong (filter) | first at | sent values ruled out 1,000:1 at | 10,000:1 at | last evidence, log10 | what fits |
+|---|---|---|---|---|---|---|---|
+| greedy | 73,729 | 0  | - | - | - | None | right |
+| greedy, penalties | 28,426 | 0  | - | - | - | None | penalties wrong |
+| T 0.7, top_p 0.8, top_k 20 | 75,297 | 0  | - | - | - | -0.75 | the values you sent fit |
+| T 1, top_p 0.95 | 28,602 | 0  | - | - | - | -1.23 | the values you sent fit |
+| T 0.2, top_p 0.8 | 45,441 | 0  | - | - | - | -0.67 | the values you sent fit |
+| T 0.7, min_p 0.05, top_p 0.95 | 32,303 | 0  | - | - | - | -0.47 | the values you sent fit |
+| seed, T 0.7, top_p 0.9 | 16,265 | 0  | - | - | - | -0.49 | the values you sent fit |
+Penalties by a second plain request: 152 of 293 steps off by more than 0.6, first at 10 of its own, 182 of all, 4.0 s; largest error of the other steps 0.55; 810 extra requests after the stream
+ACCUSED at 30 rows: yes, first by 'greedy, penalties' after 10 of its own, 182 of all, 4.0 s; clients: greedy, penalties
+150 rows: judged after 154 s
+
+## About 150 rows: rows reported by the server min 1, median 1, max 911; above 64 in 11% of 81 samples; 33.2 s of arrivals, at most 921 requests in flight; counters (with 8 front ends each counts only its own part of a step, so the reported rows are the measure) {}
+| client | tokens | forbidden or wrong (filter) | first at | sent values ruled out 1,000:1 at | 10,000:1 at | last evidence, log10 | what fits |
+|---|---|---|---|---|---|---|---|
+| greedy | 70,673 | 0  | - | - | - | None | right |
+| greedy, penalties | 31,346 | 0  | - | - | - | None | penalties wrong |
+| T 0.7, top_p 0.8, top_k 20 | 75,704 | 0  | - | - | - | -0.8 | the values you sent fit |
+| T 1, top_p 0.95 | 29,363 | 0  | - | - | - | -1.23 | the values you sent fit |
+| T 0.2, top_p 0.8 | 48,800 | 0  | - | - | - | -1.08 | the values you sent fit |
+| T 0.7, min_p 0.05, top_p 0.95 | 28,567 | 0  | - | - | - | -0.58 | the values you sent fit |
+| seed, T 0.7, top_p 0.9 | 15,614 | 0  | - | - | - | -1.2 | the values you sent fit |
+Penalties by a second plain request: 86 of 295 steps off by more than 0.6, first at 31 of its own, 508 of all, 5.1 s; largest error of the other steps 0.55; 905 extra requests after the stream
+ACCUSED at 150 rows: yes, first by 'greedy, penalties' after 31 of its own, 508 of all, 5.1 s; clients: greedy, penalties
+
+A right server: 10 groups are watched for ruled-out values, each accused with probability at most 1/1,000 over the whole stream, so at most 1.0% for this run (0.10% at 10,000:1). Forbidden and not-best tokens never come from a right server. The limit for late penalties is empirical and not part of this bound.
+246 s without the start of the server
+=== done rc=0

@@ -1,0 +1,38 @@
+NVIDIA H100 80GB HBM3, 3871 MiB
+sglang 1.0.1, Qwen3-0.6B, 448 prompts
+1 of 4: ordinary traffic
+2 of 4: requests beside a cut
+3 of 4: the same beside greedy requests
+4 of 4: penalties
+
+# NOTHING WRONG FOUND: sglang 1.0.1, model Qwen3-0.6B
+
+Every token was judged against the log-probabilities that the server itself returned for the same step.
+
+| Part | Checked | Wrong |
+|---|---|---|
+| Ordinary traffic | 89,600 tokens in 448 answers | 0 tokens in 0 answers |
+| Requests beside a cut | 48 settings, 64 answers each | 0 settings |
+| The same beside greedy requests | 48 settings, 64 answers each | 0 settings |
+| Presence and frequency penalty, greedy | 106 steps | 0 steps |
+
+Not judged: 216 ordinary tokens too close to a cut; 5 and 5 settings whose scores moved too far between two requests. Time: 18 s.
+
+ANSWERCHECK exit code 0
+# NOTHING WRONG FOUND: sglang 1.0.1, model Qwen3-0.6B
+
+Every token was judged against the log-probabilities that the server itself returned for the same step.
+
+| Part | Checked | Wrong |
+|---|---|---|
+| Ordinary traffic | 89,600 tokens in 448 answers | 0 tokens in 0 answers |
+| Requests beside a cut | 48 settings, 64 answers each | 0 settings |
+| The same beside greedy requests | 48 settings, 64 answers each | 0 settings |
+| Presence and frequency penalty, greedy | 106 steps | 0 steps |
+
+Not judged: 216 ordinary tokens too close to a cut; 5 and 5 settings whose scores moved too far between two requests. Time: 18 s.
+
+## Not checked
+
+Whether the log-probabilities themselves are right (weights, attention, cache, quantization), seeds, how often each allowed token comes, repetition penalty, stop rules, tools and structured output, and the temperature, because SGLang returns the row after it.
+=== done rc=0

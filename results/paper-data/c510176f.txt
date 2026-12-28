@@ -1,0 +1,32 @@
+Run c510176f: values that nobody sent, Qwen3-0.6B, vLLM build 28813522cd (19 December 2026)
+request without values: {'model': 'Qwen3-0.6B', 'prompt': '...', 'n': 1, 'max_tokens': 200, 'ignore_eos': True, 'logprobs': 20, 'return_tokens_as_token_ids': True}
+default server, values left out: 30,000 tokens, 5 s
+default server, sent T 1 and no filter: 30,000 tokens, 6 s
+default server, sent the model's values: 30,000 tokens, 5 s
+WARNING 12-25 01:32:46 [model.py:2208] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+request without values: {'model': 'Qwen3-0.6B', 'prompt': '...', 'n': 1, 'max_tokens': 200, 'ignore_eos': True, 'logprobs': 20, 'return_tokens_as_token_ids': True}
+--generation-config vllm, values left out: 30,000 tokens, 5 s
+## default server, values left out: 30000 tokens
+   100 tokens:  2105 of 10530 left | T 0.3..1.5 | top_p 0.7..1 | top_k none or more than 20, 5..20 | min_p 0..0.2 | API defaults (T 1, no filter): fits | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+   300 tokens:   708 of 10530 left | T 0.4..1.5 | top_p 0.7..1 | top_k none or more than 20, 8/10/15/20 | min_p 0..0.2 | API defaults (T 1, no filter): RULED OUT | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+  1000 tokens:   232 of 10530 left | T 0.5..1.2 | top_p 0.85..1 | top_k none or more than 20, 8/10/15/20 | min_p 0..0.1 | API defaults (T 1, no filter): RULED OUT | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+  3000 tokens:    27 of 10530 left | T 0.5/0.6/0.7/0.8 | top_p 0.92..1 | top_k none or more than 20, 15/20 | min_p 0/0.01/0.02 | API defaults (T 1, no filter): RULED OUT | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+ 30000 tokens:     2 of 10530 left | T 0.6 | top_p 0.95 | top_k none or more than 20, 20 | min_p 0 | API defaults (T 1, no filter): RULED OUT | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+## --generation-config vllm, values left out: 30000 tokens
+   100 tokens:    54 of 10530 left | T 0.7..1.5 | top_p 0.9..1 | top_k none or more than 20, 20 | min_p 0 | API defaults (T 1, no filter): fits | generation_config of the model (T 0.6, top_p 0.95, top_k 20): RULED OUT
+   300 tokens:    52 of 10530 left | T 0.8..1.5 | top_p 0.9..1 | top_k none or more than 20, 20 | min_p 0 | API defaults (T 1, no filter): fits | generation_config of the model (T 0.6, top_p 0.95, top_k 20): RULED OUT
+  1000 tokens:    44 of 10530 left | T 0.9..1.5 | top_p 0.9..1 | top_k none or more than 20, 20 | min_p 0 | API defaults (T 1, no filter): fits | generation_config of the model (T 0.6, top_p 0.95, top_k 20): RULED OUT
+  3000 tokens:    40 of 10530 left | T 0.9..1.5 | top_p 0.9..1 | top_k none or more than 20, 20 | min_p 0 | API defaults (T 1, no filter): fits | generation_config of the model (T 0.6, top_p 0.95, top_k 20): RULED OUT
+ 30000 tokens:    16 of 10530 left | T 0.9..1.5 | top_p 0.98/0.99/1 | top_k none or more than 20, 20 | min_p 0 | API defaults (T 1, no filter): fits | generation_config of the model (T 0.6, top_p 0.95, top_k 20): RULED OUT
+## default server, sent T 1 and no filter: 30000 tokens
+   100 tokens:    80 of 10530 left | T 0.6..1.5 | top_p 0.7..1 | top_k none or more than 20, 20 | min_p 0 | API defaults (T 1, no filter): fits | generation_config of the model (T 0.6, top_p 0.95, top_k 20): RULED OUT
+   300 tokens:    68 of 10530 left | T 0.8..1.5 | top_p 0.75..1 | top_k none or more than 20, 20 | min_p 0 | API defaults (T 1, no filter): fits | generation_config of the model (T 0.6, top_p 0.95, top_k 20): RULED OUT
+  1000 tokens:    50 of 10530 left | T 0.9..1.5 | top_p 0.85..1 | top_k none or more than 20, 20 | min_p 0 | API defaults (T 1, no filter): fits | generation_config of the model (T 0.6, top_p 0.95, top_k 20): RULED OUT
+  3000 tokens:    30 of 10530 left | T 0.9..1.5 | top_p 0.95..1 | top_k none or more than 20, 20 | min_p 0 | API defaults (T 1, no filter): fits | generation_config of the model (T 0.6, top_p 0.95, top_k 20): RULED OUT
+ 30000 tokens:    26 of 10530 left | T 0.9..1.5 | top_p 0.97/0.98/0.99/1 | top_k none or more than 20, 20 | min_p 0 | API defaults (T 1, no filter): fits | generation_config of the model (T 0.6, top_p 0.95, top_k 20): RULED OUT
+## default server, sent the model's values: 30000 tokens
+   100 tokens:  2923 of 10530 left | T 0.2..1.5 | top_p 0.5..1 | top_k none or more than 20, 3..20 | min_p 0..0.2 | API defaults (T 1, no filter): fits | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+   300 tokens:   647 of 10530 left | T 0.3..1.5 | top_p 0.5..1 | top_k none or more than 20, 5..20 | min_p 0..0.1 | API defaults (T 1, no filter): RULED OUT | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+  1000 tokens:    86 of 10530 left | T 0.5..0.9 | top_p 0.92..1 | top_k none or more than 20, 15/20 | min_p 0/0.01/0.02/0.05 | API defaults (T 1, no filter): RULED OUT | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+  3000 tokens:    23 of 10530 left | T 0.5/0.6 | top_p 0.95..1 | top_k none or more than 20, 15/20 | min_p 0/0.01 | API defaults (T 1, no filter): RULED OUT | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+ 30000 tokens:     2 of 10530 left | T 0.6 | top_p 0.95 | top_k none or more than 20, 20 | min_p 0 | API defaults (T 1, no filter): RULED OUT | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits

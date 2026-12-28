@@ -1,0 +1,6 @@
+(0.7, 0.8, 20, 0) 2000 servers; ever 1000:1 together 0 places 0 values 0 | ever 10:1 (at most 10%) 2.0% 3.0% 1.5% | forbidden 0
+(1, 0.95, 0, 0) 2000 servers; ever 1000:1 together 0 places 0 values 0 | ever 10:1 (at most 10%) 2.6% 4.0% 1.4% | forbidden 0
+(0.7, 0.95, 0, 0.05) 2000 servers; ever 1000:1 together 0 places 1 values 0 | ever 10:1 (at most 10%) 2.8% 3.8% 1.7% | forbidden 0
+(1, 1, 0, 0) 2000 servers; ever 1000:1 together 0 places 0 values 0 | ever 10:1 (at most 10%) 2.1% 4.0% 0.0% | forbidden 0
+(0.7, 1, 10, 0) 2000 servers; ever 1000:1 together 0 places 0 values 1 | ever 10:1 (at most 10%) 2.7% 2.9% 2.2% | forbidden 0
+(1.2, 1, 0, 0.1) 2000 servers; ever 1000:1 together 0 places 0 values 0 | ever 10:1 (at most 10%) 2.7% 3.8% 1.9% | forbidden 0

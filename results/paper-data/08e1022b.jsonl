@@ -1,0 +1,5 @@
+{"what": "SGLang, top-k one too many, ordinary requests computed to change, by top-k", "by_topk": {"1": 29, "2": 2, "4": 1}}
+{"what": "rows of the real network", "contexts": 448, "dtype": "torch.bfloat16", "same_batches_again": {"rows_that_moved": 0, "largest_change": 0.0, "top2_moved": 0}, "shuffled_256": {"rows_that_moved": 0, "largest_change": 0.0, "top2_moved": 0}, "batches_1_to_64": {"rows_that_moved": 7, "largest_change": 0.5, "top2_moved": 1}}
+{"what": "edge pairs on the real network, unmodified build", "pairs": 237, "median_lead": 0.0035, "recorded_batches": {"changed": 0, "of": 474, "per_64": 0.0, "pairs_broken": 0}, "shuffled_256": {"changed": 0, "of": 474, "per_64": 0.0, "pairs_broken": 0}, "batches_1_to_64": {"changed": 5, "of": 474, "per_64": 0.68, "pairs_broken": 5}, "random_seeds_changed": {"shuffled_256": 0, "batches_1_to_64": 0, "of": 448}}
+{"what": "second start, recorded batches", "changed": 0, "of": 474, "per_64": 0.0, "pairs_broken": 0}
+{"what": "end", "minutes": 1.4}

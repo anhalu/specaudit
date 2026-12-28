@@ -1,0 +1,9 @@
+sglang 1.0.1: NOTHING WRONG FOUND
+  seeded answers beside a cut     0 of 64 wrong (noise rule: rank)  
+  scores after the parameters     0 of 128 wrong  
+  40 greedy tokens with a penalty 0 of 148 wrong  
+  heavy, default path             0 of 28 settings wrong  
+  heavy, beside greedy            0 of 28 settings wrong  
+  time: 4 s to compute, 103 s for one engine start, of which 22 s of requests, 1 s to judge
+
+RESULT {"what": "check", "engine": "sglang", "version": "1.0.1", "verdict": "nothing", "wrong": {"seeded": 0, "scores": 0, "history": 0, "heavy, default path": 0, "heavy, beside greedy": 0}, "noise": "rank", "compute": 4, "engine_seconds": 103, "requests": 21.8}

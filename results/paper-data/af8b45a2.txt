@@ -1,0 +1,46 @@
+NVIDIA H100 80GB HBM3, 3871 MiB
+sglang 1.0.0, Qwen3-0.6B, 448 prompts
+1 of 4: ordinary traffic
+2 of 4: requests beside a cut
+3 of 4: the same beside greedy requests
+4 of 4: penalties
+
+# WRONG: sglang 1.0.0, model Qwen3-0.6B
+
+Every token was judged against the log-probabilities that the server itself returned for the same step.
+
+| Part | Checked | Wrong |
+|---|---|---|
+| Ordinary traffic | 89,600 tokens in 448 answers | 0 tokens in 0 answers |
+| Requests beside a cut | 48 settings, 64 answers each | 0 settings |
+| The same beside greedy requests | 48 settings, 64 answers each | 0 settings |
+| Presence and frequency penalty, greedy | 112 steps | 44 steps |
+
+Not judged: 179 ordinary tokens too close to a cut; 3 and 4 settings whose scores moved too far between two requests. Time: 12 s.
+
+ANSWERCHECK exit code 1
+# WRONG: sglang 1.0.0, model Qwen3-0.6B
+
+Every token was judged against the log-probabilities that the server itself returned for the same step.
+
+| Part | Checked | Wrong |
+|---|---|---|
+| Ordinary traffic | 89,600 tokens in 448 answers | 0 tokens in 0 answers |
+| Requests beside a cut | 48 settings, 64 answers each | 0 settings |
+| The same beside greedy requests | 48 settings, 64 answers each | 0 settings |
+| Presence and frequency penalty, greedy | 112 steps | 44 steps |
+
+Not judged: 179 ordinary tokens too close to a cut; 3 and 4 settings whose scores moved too far between two requests. Time: 12 s.
+
+## Presence or frequency penalty is applied wrongly
+
+Presence 0, frequency 1.3, greedy. Example: prompt 36, output token 2. **token 400 was generated 1 time(s), so it must lose 1.3; it lost 1.19e-07.**
+
+```bash
+curl -s http://127.0.0.1:8000/generate -H 'Content-Type: application/json' -d '{"text": "Terry eats 2 yogurts a day. They are currently on sale at 4 yogurts for", "return_logprob": true, "top_logprobs_num": 20, "sampling_params": {"temperature": 0.0, "top_p": 1.0, "top_k": -1, "min_p": 0.0, "presence_penalty": 0, "frequency_penalty": 1.3, "n": 1, "max_new_tokens": 2, "ignore_eos": true, "repetition_penalty": 1.0}}'
+```
+
+## Not checked
+
+Whether the log-probabilities themselves are right (weights, attention, cache, quantization), seeds, how often each allowed token comes, repetition penalty, stop rules, tools and structured output, and the temperature, because SGLang returns the row after it.
+=== done rc=0

@@ -1,0 +1,98 @@
+=== CERT stage=path tag=psmk -> (output folder)
+NVIDIA H100 80GB HBM3, 2265 MiB
+package vllm-0.36.0rc1.dev408+g28813522c-cp311-abi3-manylinux_2_28_x86_64.whl
+no cert/path_labels.py: every label is the untouched build
+server of group 1 is up after 68 s
+=== group 1, label -
+NOTHING WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen3-0.6B; 0 of 103 groups of requests did not get the values they should
+  not tested: thinking_token_budget: the model does not start its answers with <think>
+  not tested: completions, min_tokens: refused: {"error":{"message":"min_tokens must be less than or equal to max_tokens=4, got 30.","type":"BadRequestError","param":null,"code":400}}
+  not tested: chat, min_tokens: refused: {"error":{"message":"min_tokens must be less than or equal to max_tokens=4, got 30.","type":"BadRequestError","param":null,"code":400}}
+  not tested: batch, min_tokens: refused: {"error":{"message":"min_tokens must be less than or equal to max_tokens=4, got 30.","type":"BadRequestError","param":null,"code":400}}
+  not tested: responses: allowed_token_ids, bad_words and min_tokens (the endpoint has no such fields)
+  not tested: top_k 40 of the server: a row shows only 20 scores
+37 s (27 s to ask), 103 groups, 78,625 rows, highest evidence of a right group 10^0.0
+=== group 1, label K
+NOTHING WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen3-0.6B; 0 of 103 groups of requests did not get the values they should
+37 s (27 s to ask), 103 groups, 78,625 rows, highest evidence of a right group 10^1.2
+--- group 1, label -, rival pathlog
+AGREE: 1180 logged requests compared, 0 disagree; 19 of 1010 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (69 requests)
+- not compared: logit_bias, the log does not show it (60 requests)
+--- group 1, label K, rival pathlog
+AGREE: 1180 logged requests compared, 0 disagree; 19 of 1010 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (69 requests)
+- not compared: logit_bias, the log does not show it (60 requests)
+--- group 1, label K, rival pathpair
+DIFFERENT: greedy 24 of 30 groups differ (84 of 232 answers); sampled 0 of 73 groups differ at p <= 0.001
+- chat, allowed_token_ids set by the request to another value than the server's default, all others left out (greedy), beside requests with other values that join later: 3 of 6 greedy answers are not the same
+- responses, logit_bias set by the request to another value than the server's default, all others left out (greedy), beside requests with other values that join later: 4 of 6 greedy answers are not the same
+- responses, temperature switched off by the request, against the server's default (greedy), beside requests with other values that started earlier and end later: 1 of 6 greedy answers are not the same
+- chat, bad_words set by the request, which also sends every other value (greedy), beside requests with other values that join later: 3 of 6 greedy answers are not the same
+server of group 2 is up after 87 s
+=== group 2, label -
+NOTHING WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen/Qwen3-8B; 0 of 86 groups of requests did not get the values they should
+  not tested: thinking_token_budget: the model does not start its answers with <think>
+  not tested: completions, min_tokens: refused: {"error":{"message":"min_tokens must be less than or equal to max_tokens=4, got 30.","type":"BadRequestError","param":null,"code":400}}
+  not tested: chat, min_tokens: refused: {"error":{"message":"min_tokens must be less than or equal to max_tokens=4, got 30.","type":"BadRequestError","param":null,"code":400}}
+  not tested: batch, min_tokens: refused: {"error":{"message":"min_tokens must be less than or equal to max_tokens=4, got 30.","type":"BadRequestError","param":null,"code":400}}
+  not tested: completions, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): beam search: {"error":{"message":"Beam allowlists with speculative decoding are not supported","type":"BadRequestError","p
+  not tested: chat, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): beam search: {"error":{"message":"Beam allowlists with speculative decoding are not supported","type":"BadRequestError","param":n
+  not tested: responses: allowed_token_ids, bad_words and min_tokens (the endpoint has no such fields)
+65 s (58 s to ask), 88 groups, 47,989 rows, highest evidence of a right group 10^0.0
+=== group 2, label N
+NOTHING WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen/Qwen3-8B; 0 of 86 groups of requests did not get the values they should
+64 s (57 s to ask), 88 groups, 47,989 rows, highest evidence of a right group 10^0.0
+--- group 2, label -, rival pathlog
+AGREE: 870 logged requests compared, 0 disagree; 19 of 784 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (71 requests)
+- not compared: logit_bias, the log does not show it (67 requests)
+--- group 2, label N, rival pathlog
+AGREE: 870 logged requests compared, 0 disagree; 19 of 784 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (71 requests)
+- not compared: logit_bias, the log does not show it (67 requests)
+--- group 2, label N, rival pathpair
+DIFFERENT: greedy 9 of 23 groups differ (25 of 153 answers); sampled 0 of 63 groups differ at p <= 0.001
+- responses, frequency_penalty left out, so the server's default holds (greedy), alone (only requests with the same values): 2 of 4 greedy answers are not the same
+- batch, logit_bias set by the request, which also sends every other value (greedy), alone (only requests with the same values): 3 of 4 greedy answers are not the same
+- responses, frequency_penalty set by the request to another value than the server's default, all others left out (greedy), alone (only requests with the same values): 1 of 4 greedy answers are not the same
+- chat, allowed_token_ids set by the request to another value than the server's default, all others left out (greedy), beside requests with other values that join later: 2 of 4 greedy answers are not the same
+=== group 3, label -
+server of group 3 is up after 44 s
+WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen3-0.6B; 4 of 97 groups of requests did not get the values they should
+- responses, thinking_token_budget set by the request, which also sends every other value (greedy), alone (only requests with the same values): 6 of 101 judged tokens contradict the declared values. Seems to have applied: temperature 0.9 (the server's default); temperature 1 (the engine's own default); top_p 0.85 (the server's default). Example path-00073, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- completions, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), beside requests with other values that started earlier and end first: 12 of 720 tokens cannot come with the declared values. Seems to have applied: top_k 3 (sent by another request). Example path-00613, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- chat, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), beside requests with other values that join later: 12 of 720 tokens cannot come with the declared values. Seems to have applied: temperature 0.837 (nearby). Example path-00967, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- responses, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), beside requests with other values that started earlier and end later: 12 of 720 tokens cannot come with the declared values. Seems to have applied: temperature 0.837 (nearby). Example path-00371, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+  not tested: batch: RuntimeError: the server answered 501: {"error":{"message":"POST /v1/chat/completions/batch is not supported by the Rust frontend yet. Set VLLM_USE_RUST_FRONTEND=0 to use the Python frontend.","type":"NotImplemente
+  not tested: completions, min_tokens: refused: {"error":{"message":"`min_tokens` must be less than or equal to `max_tokens`, got min_tokens=30, max_tokens=4","type":"BadRequestError","param":null,"code":400}}
+  not tested: chat, min_tokens: refused: {"error":{"message":"`min_tokens` must be less than or equal to `max_tokens`, got min_tokens=30, max_tokens=4","type":"BadRequestError","param":null,"code":400}}
+  not tested: responses, presence_penalty left out, so the server's default holds (greedy), beside requests with other values that started earlier and end later: the rows do not cover the whole answer
+  not tested: completions, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): beam search: {"error":{"message":"`allowed_token_ids` is not supported with beam search.","type":"BadRequestError","param"
+  not tested: chat, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): beam search: {"error":{"message":"`allowed_token_ids` is not supported with beam search.","type":"BadRequestError","param":"allow
+  not tested: responses: allowed_token_ids, bad_words and min_tokens (the endpoint has no such fields)
+  not tested: top_k 40 of the server: a row shows only 20 scores
+21 s (12 s to ask), 100 groups, 74,446 rows, highest evidence of a right group 10^0.0
+=== group 3, label Q
+server of group 3 is up after 25 s
+WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen3-0.6B; 4 of 97 groups of requests did not get the values they should
+- responses, thinking_token_budget set by the request, which also sends every other value (greedy), alone (only requests with the same values): 6 of 101 judged tokens contradict the declared values. Seems to have applied: temperature 0.9 (the server's default); temperature 1 (the engine's own default); top_p 0.85 (the server's default). Example path-00073, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- completions, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), beside requests with other values that started earlier and end first: 12 of 720 tokens cannot come with the declared values. Seems to have applied: min_p 0.08 (nearby). Example path-00613, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- chat, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), beside requests with other values that join later: 12 of 720 tokens cannot come with the declared values. Seems to have applied: temperature 0.837 (nearby). Example path-00967, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- responses, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), beside requests with other values that started earlier and end later: 12 of 720 tokens cannot come with the declared values. Seems to have applied: min_p 0.08 (nearby). Example path-00371, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+19 s (11 s to ask), 100 groups, 74,446 rows, highest evidence of a right group 10^0.0
+--- group 3, label -, rival pathlog
+NOT COMPARED: 0 logged requests compared, 0 disagree; 1118 of 1118 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (81 requests)
+- not compared: logit_bias, the log does not show it (74 requests)
+--- group 3, label Q, rival pathlog
+NOT COMPARED: 0 logged requests compared, 0 disagree; 1118 of 1118 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (81 requests)
+- not compared: logit_bias, the log does not show it (74 requests)
+--- group 3, label Q, rival pathpair
+DIFFERENT: greedy 12 of 27 groups differ (48 of 192 answers); sampled 0 of 71 groups differ at p <= 0.001
+- completions, temperature switched off by the request, against the server's default (greedy), beside requests with other values that started earlier and end first: 2 of 6 greedy answers are not the same
+- responses, frequency_penalty set by the request to another value than the server's default, all others left out (greedy), beside requests with other values that started earlier and end first: 1 of 6 greedy answers are not the same
+- responses, frequency_penalty left out, so the server's default holds (greedy), beside requests with other values that join later: 1 of 6 greedy answers are not the same
+- chat, presence_penalty set by the request, which also sends every other value (greedy), alone (only requests with the same values): 3 of 6 greedy answers are not the same
+=== done rc=0

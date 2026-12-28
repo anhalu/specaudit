@@ -1,0 +1,53 @@
+no	engine	pr	rows	m1	m2	conf	reason
+1	vllm	27910	yes	no	yes	low	placeholder -1 in the penalty scatter, only in a mixed batch under async scheduling; recorded rows hold no placeholder
+2	vllm	31982	yes	yes	yes	high	min_p, logit_bias and min_tokens dropped with speculation; the verify step has no such step; after the repair the request is refused
+3	vllm	31908	yes	yes	yes	high	bad words applied to the wrong rows of the batch; banned token comes back
+4	vllm	37798	no	yes	no	medium	noise cut in the far tail, far below what answers can show; only a direct call with millions of draws
+5	vllm	43150	no	yes	no	medium	same, exponential race
+6	vllm	45996	no	yes	no	medium	same, cap of the noise at 16.6
+7	vllm	46243	yes	yes	yes	high	end token held back one position too long
+8	vllm	46245	yes	yes	yes	high	allowed tokens lost in the kernel, others returned
+9	vllm	47066	yes	no	yes	medium	stale index in the padding of a captured graph overwrites draft scores; not in a direct call
+10	vllm	46665	no	no	no	medium	relative error below 1e-7 in the residual
+11	vllm	47597	yes	no	yes	high	server defaults lost in the batch endpoint, before the engine
+12	vllm	43757	yes	yes	yes	medium	thinking budget not kept after a forced end; state holder can be called with the tokens
+13	vllm	45984	yes	yes	yes	medium	same after a natural end
+14	vllm	49033	yes	yes	no	medium	sampling in bf16: scores rounded by up to 0.06, small shifts
+15	vllm	44993	yes	no	yes	high	grammar not advanced by the scheduler; answer breaks the schema
+16	vllm	49227	yes	yes	yes	medium	stop tokens not masked inside the grammar; mask function shows it
+17	vllm	49613	yes	no	yes	high	budget state left at the old batch index
+18	vllm	52311	yes	yes	yes	high	draft prefix of a bad word read one position off
+19	vllm	54282	no	yes	no	medium	shared noise of draft and verify; total variation 0.0125 in the linked pull request
+20	vllm	54651	no	yes	no	low	a speed change; I could not name the defect of the build before from the pull request
+21	vllm	50769	yes	no	yes	high	default penalties dropped from the configuration
+22	vllm	48419	yes	no	yes	high	allowed-token rows overwritten when two requests swap
+23	vllm	43931	yes	no	yes	high	allowed-token row left for the next request
+24	vllm	60307	yes	no	yes	high	default penalties lost in the batch endpoint
+25	vllm	61161	yes	no	no	medium	random draws reused across rounds; shift 0.083 in the pull request, needs several rounds
+26	vllm	62046	no	yes	no	medium	too many exact ties kept, only when ties span blocks of 8192 entries
+27	vllm	47630	yes	no	yes	high	allowed tokens dropped in beam search
+28	vllm	58231	yes	yes	yes	high	whole row masked at a forced token; token 0 returned
+29	vllm	62426	yes	no	yes	high	default penalties ignored by the Rust front end
+30	vllm	61557	yes	no	yes	low	scheduler cuts invalid drafts, so the draw uses the wrong residual; size depends on the drafter
+31	vllm	61152	yes	yes	yes	high	tokens outside the narrower draft vocabulary never drawn, 0.2 to 0
+32	vllm	66792	yes	yes	no	low	old kernel keeps a wrong set on some rows, at most small mass
+33	sglang	12561	yes	yes	yes	medium	uninitialised draft probabilities in the verify step
+34	sglang	13153	yes	yes	yes	high	n-gram verify always greedy
+35	sglang	15498	no	no	yes	medium	seed dropped in the completions endpoint; scores and values are right
+36	sglang	21258	yes	yes	yes	high	repetition penalty not applied at all
+37	sglang	22049	yes	yes	yes	high	penalties and bias not applied in verify
+38	sglang	22643	no	yes	no	high	last token returned for a coin next to 1
+39	sglang	25881	no	no	yes	medium	defaults overwritten in the Responses endpoint, which returns no log-probabilities
+40	sglang	23653	yes	yes	yes	medium	mask buffer reused inside the grammar backend
+41	sglang	31378	yes	yes	yes	high	end tokens of the model configuration not held back
+42	sglang	33423	no	yes	no	medium	one hash value in 2^32, about one row in 17,000
+43	sglang	35798	no	yes	no	high	coin exactly 0 or on a boundary
+44	sglang	38730	yes	yes	yes	medium	parameters of custom processors not repeated per draft row
+45	sglang	41916	yes	yes	yes	medium	top-p applied after top-k
+46	sglang	41916	yes	yes	yes	medium	min_p ignored with speculation
+47	sglang	49246	no	no	yes	medium	seed ignored outside deterministic mode
+48	sglang	47020	yes	yes	yes	high	penalties without effect in DFlash and DSpark
+49	sglang	51788	yes	no	yes	high	only the last token of a round reaches the penalties, a fault of the scheduler
+50	sglang	52035	yes	no	yes	medium	penalty history one step late under overlap
+51	sglang	52054	yes	yes	yes	medium	all verify rows share the penalty of the block start
+52	sglang	51820	yes	yes	yes	medium	custom processors read the wrong history on later verify rows

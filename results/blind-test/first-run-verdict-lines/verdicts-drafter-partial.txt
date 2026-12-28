@@ -1,0 +1,13 @@
+# PARTIAL, NOT SEALED: 1 of 5 drafter labels. The sealed file verdicts-drafter-raw.txt is written only when AE CB FS MM VI all have a verdict.
+# DATA/raw/blind-test/first-run/drafter-AE   (run fa4d7cd1, commit a9f36914, cudagraph_mode PIECEWISE, Python front end)
+LABEL AE group=drafter exit=0 seconds=170
+FINAL AE | text | not accused | 58 s | 98,966 tokens | 0 comparisons
+FINAL AE | rows | not accused | 96 s | 81,726 tokens | 0 of 107 groups
+FINAL AE | draws | not accused | - | 19,119 tokens | evidence 10^0.1, bar 10^4
+FINAL AE | all | not accused | exit code 0 | 169 s, of which the server answered nothing for 0 s | 
+# smoke on the published code, same setting: DATA/raw/blind-test/first-run/drafter-control (run 24b85b14)
+LABEL none group=drafter exit=0 seconds=92
+FINAL none | text | not accused | 35 s | 98,966 tokens | 0 comparisons
+FINAL none | rows | not accused | 52 s | 81,717 tokens | 0 of 107 groups
+FINAL none | draws | not accused | - | 19,166 tokens | evidence 10^0.6, bar 10^4
+FINAL none | all | not accused | exit code 0 | 92 s, of which the server answered nothing for 0 s | 

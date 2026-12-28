@@ -1,0 +1,10 @@
+--- a/vllm/v1/worker/gpu/sample/penalties.py
++++ b/vllm/v1/worker/gpu/sample/penalties.py
+@@ -183,6 +183,7 @@
+     tl.store(logits_ptr + token_idx * logits_stride + block, logits, mask=mask)
+ 
+ 
++# In place.
+ def apply_penalties(
+     logits: torch.Tensor,
+     expanded_idx_mapping: torch.Tensor,

@@ -1,0 +1,1505 @@
+#!/usr/bin/env python3
+"""Did every request get the sampling values it asked for? One command, one page.
+
+    python3 check.py http://127.0.0.1:8000 [--defaults defaults.json]        sends its own requests to a server, about 80 seconds with a small model
+    python3 check.py http://127.0.0.1:8000 --text-only                       the same for a server that returns no log-probabilities, about 30 seconds
+    python3 check.py --log answers.jsonl [--defaults defaults.json]          reads answers that were saved before, and sends nothing
+
+Three kinds of evidence, each with its own share of the risk; one of them is enough for WRONG, and the page says for each finding which one shows it:
+- text   requests that must mean the same get the same answer, and tokens come as often as they should, where the chances are known from the answers alone. No log-probabilities. (pathself2.py and pathself.py; needs numpy)
+- rows   next to each token a server can return the 20 best log-probabilities of that very step. These and the declared values (temperature, top_p, top_k, min_p, penalties, bias, lists) say which tokens could come, and how often.
+- draws  the same rows, another question: is every token drawn on its own, with a good random number?
+So the answers themselves show which values were applied: no second server, no weights, no special flags. Beside this file: pathself.py, pathself2.py, prompts.txt. Without numpy the text is left out, and the page says so.
+
+The page (also in <out>/report.md): the verdict of each kind of evidence; what is wrong; for each endpoint what was asked and what was applied; what this run could not judge. <out>/check.json holds everything for
+programs, <out>/answers.json.gz and <out>/text.json.gz the answers. Exit code: 0 nothing wrong, 1 something is wrong, 2 the check did not run or could judge nothing.
+
+--defaults: the server's default sampling values, as JSON or a JSON file, such as {"temperature": 0.6, "top_k": 20}; {} for a server started with --generation-config vllm. Without it: generation_config.json of the
+model, if its folder can be read here (not with --log). A server that needs a key: put it into the environment variable ANSWERCHECK_API_KEY.
+
+SGLang: only the text, and only what its chat endpoint has: each value left out against written out. Fields it lacks are not asked, and the page lists them. Its rows come after temperature and penalties; for them save answers
+of /generate and use --log.
+
+--log: JSON Lines (or one JSON list), also .gz. Each line: {"request": the body that was sent, "response": the answer that came back}, and if known "endpoint" (completions, chat, batch, responses or generate), "start" and
+"end" in seconds. The requests must ask for 5 to 20 log-probabilities (20 show the most), and /v1/completions also for "return_tokens_as_token_ids": true.
+
+HOW SURE. A right server is accused at most about twice in 1,000 runs with its own requests: 1 for the text, 0.9 for the rows, 0.1 for the draws.
+- text: each test counts with the number of tests; half of the risk for the comparisons at four endpoints, half for the rest. A token outside allowed_token_ids: never on a right server.
+- rows, a forbidden token, or a greedy token that is not the best one after bias and penalties: never, up to rounding (rows beside a cut, or with equal scores at a cut, are not judged; the row alone decides that);
+- rows, sampled answers: three evidences, each a number that a right server pushes above x with a chance of at most 1 / x, whatever the number of tokens. Half of the weight: how much better other values explain the tokens of
+  the group. A quarter each: whether the tokens come as often as their chances say at every place among the allowed ones, over all answers of the group, and in one answer alone. A group is accused when the weighted mean is
+  at least 100,000 and at least 1,111 times the number of groups; above 10 it is undecided and asked again, up to three times in all, and the evidences are multiplied;
+- rows, an allowed token that never comes: only when that has a chance below 1 in 10 million, divided by the number of groups;
+- draws: one such number for the whole run, over the sampled requests without penalties and lists; accused at 10,000 to 1.
+Each accused group is asked once more with fresh requests; the first result stays, with one exception: a group accused only by tokens that cannot come, all in one answer, and named by their text (Responses), or fewer
+than 3 of them with penalties, is accused only if it shows again (lonely()). Responses names tokens by their text; rows with pieces of characters, which have no text of their own, are not judged (unclear()). One assumption: the repetition penalty works on scores before normalization, which no row shows. Their size is measured on this server (see
+scale()), with a factor of 3 on both sides, and 3 rows must agree.
+With --log: a right server is accused with a chance of at most 1.1 in 1,000 for each kind of request (1 for other values, at any time while the answers are read in the order in which they started; 0.1 for the goodness of
+fit over all of them), and never by a forbidden token."""
+import argparse, gzip, json, math, multiprocessing, os, random, re, sys, time, urllib.error, urllib.request, zlib
+from bisect import bisect_left, bisect_right
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from functools import reduce
+from itertools import accumulate, combinations, product
+from operator import add as plus, mul, sub
+
+SHOWN = 20        # log-probabilities the server returns for each step
+MARGIN = 2e-4     # a probability closer to a cut than 0.02% is not judged
+SURE = 1000       # values are ruled out when the alternatives explain the returned tokens this many times better on average
+FIT = 1e-4        # the goodness of fit of saved answers: rarer than this counts as wrong. Not 1 in 1,000, because the normal approximation is too rough for short logs in which one token nearly always wins
+LEAST = 5         # saved rows with fewer log-probabilities are not judged
+ERRORS = [s * x for x in (0.03, 0.05, 0.07, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.7, 1, 1.5, 2, 3, 4, 5, 7, 10, 15, 20) for s in (-1, 1)]      # values tried, in percent of the value sent
+FAR = [-50, -20, 20, 50]                          # looked at only when none of these fits
+RANKS = [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6]          # the same for top_k
+LEAKS = (0, 1e-3)                                  # each value is tried exactly, and with this share of the tokens from an unfiltered row
+VOCABULARY = 300_000                              # no model has more tokens; used only for temperatures above 1
+OFF = dict(temperature=1.0, top_p=1.0, top_k=0, min_p=0.0, presence_penalty=0.0, frequency_penalty=0.0)
+API = dict(temperature=1.0, top_p=1.0, top_k=0, min_p=0.0, presence_penalty=0.0, frequency_penalty=0.0, repetition_penalty=1.0)      # what vLLM applies when neither the request nor the server sets a value
+PENALTIES = ("presence_penalty", "frequency_penalty", "repetition_penalty"); LISTS = ("allowed_token_ids", "bad_words", "logit_bias", "min_tokens", "thinking_token_budget")
+NOTHING = dict(allowed=None, bad=(), bias={}, min_tokens=0, budget=None)        # the same for the lists, as the judge reads them
+IGNORED = dict(allowed="allowed_token_ids was ignored", bad="bad_words was ignored", bias="logit_bias was ignored", min_tokens="min_tokens was ignored", budget="thinking_token_budget was ignored")
+ENDPOINTS = dict(completions="/v1/completions", chat="/v1/chat/completions", batch="/v1/chat/completions/batch", responses="/v1/responses")
+WHO = dict(request="set by the request, which also sends every other value", default="left out, so the server's default holds", differs="set by the request to another value than the server's default, all others left out", off="switched off by the request, against the server's default")
+NEAR = dict(alone="alone (only requests with the same values)", early="beside requests with other values that started earlier and end later", end="beside requests with other values that started earlier and end first", late="beside requests with other values that join later")
+STRONG = dict(temperature=0.4, top_p=0.6, top_k=4, min_p=0.15, presence_penalty=1.2, frequency_penalty=0.7, repetition_penalty=1.3)
+OTHER = dict(temperature=1.3, top_p=0.4, top_k=7, min_p=0.3, presence_penalty=0.8, frequency_penalty=1.1, repetition_penalty=1.5)
+THIRD = dict(temperature=0.8, top_p=0.75, top_k=2, min_p=0.07, presence_penalty=1.8, frequency_penalty=1.6, repetition_penalty=1.2)
+
+
+# ---------------------------------------------------------------- the filters: which tokens stay, read from one row
+
+class Row:
+    """The log-probabilities of one step. vLLM returns them before temperature and penalties, SGLang after both."""
+
+    def __init__(self, logprobs, temperature):
+        self.logprobs = logprobs                                            # {token: log-probability}
+        self.order = sorted(logprobs, key=lambda t: -logprobs[t])           # best first
+        self.top = self.order[:SHOWN]                                       # a returned token may come 21st, outside the best 20
+        best, last = logprobs[self.order[0]], logprobs[self.top[-1]]
+        self.weight = {t: math.exp((logprobs[t] - best) / temperature) for t in self.order}      # probability relative to the best token
+        hidden = max(0.0, 1 - sum(math.exp(logprobs[t]) for t in self.top)) + 2e-6
+        self.unseen = hidden * math.exp(last * (1 / temperature - 1) - best / temperature)       # all tokens we do not see weigh at most this
+        self.total = 1 / math.exp(best) if temperature == 1 else None       # at temperature 1 the weight of the whole row is known
+
+
+def judge_token(row, token, p, engine):
+    """('allowed' | 'forbidden' | 'open', reason). 'open': too close to a cut, or it depends on tokens we do not see."""
+    lp, w, unseen = row.logprobs, row.weight, row.unseen
+    listed = token in row.top
+    said = []
+
+    if p["min_p"]:
+        text = f"min_p = {p['min_p']:.6g}, but this token has only {w[token]:.6g} times the probability of the best one"
+        said.append(("forbidden", text) if w[token] < p["min_p"] * (1 - MARGIN) else
+                    ("allowed", "") if w[token] > p["min_p"] * (1 + MARGIN) else ("open", ""))
+
+    kth = lp[row.top[p["top_k"] - 1]] if 0 < p["top_k"] <= len(row.top) else -math.inf      # beyond the shown tokens the row cannot tell the k-th score
+    if p["top_k"]:
+        rank = sum(lp[t] >= lp[token] - 1e-6 for t in row.top)
+        text = f"top_k = {p['top_k']}, but {sum(lp[t] > lp[token] + 1e-6 for t in row.top)} tokens are better than this one"
+        said.append(("forbidden", text) if lp[token] < kth - 1e-6 else
+                    ("allowed", "") if rank <= p["top_k"] and listed else ("open", ""))      # equal scores at rank k may be cut or kept
+
+    if p["top_p"] < 1:
+        better = sum(w[t] for t in row.top if lp[t] > lp[token] + 1e-6)
+        not_worse = sum(w[t] for t in row.top if lp[t] > lp[token] - 1e-6) - (w[token] if listed else 0) + (0 if listed else unseen)
+        if engine == "sglang" or not (p["top_k"] or p["min_p"]):            # top-p is a share of the whole row
+            low = sum(w[t] for t in row.top)
+            high = low + unseen
+            if row.total: low = high - 3e-6 * row.total
+        else:                                                               # vLLM: a share of what top-k and min-p left
+            kept = row.top[:p["top_k"]] if p["top_k"] else row.top
+            low = sum(w[t] for t in kept if w[t] >= p["min_p"] * (1 + MARGIN))
+            high = sum(w[t] for t in row.top if lp[t] >= kth - 1e-6 and w[t] >= p["min_p"] * (1 - MARGIN))
+            last = row.top[-1]
+            if lp[last] >= kth - 1e-6 and w[last] >= p["min_p"] * (1 - MARGIN): high += unseen
+        text = f"top_p = {p['top_p']:.6g}, but the better tokens already hold {better / high:.6g} of the probability"
+        said.append(("forbidden", text) if better > p["top_p"] * high * (1 + MARGIN) else
+                    ("allowed", "") if not_worse < p["top_p"] * low * (1 - MARGIN) else ("open", ""))
+
+    for wanted in ("forbidden", "open"):
+        for s in said:
+            if s[0] == wanted: return s
+    return "allowed", ""
+
+
+def lined_up(row):
+    """The best 20 tokens of a row, their scores, and for each place the first and the last place with the same score.
+    Equal scores by token number: vLLM lists the returned token first, and an order that depends on the draw would accuse a right server."""
+    order = sorted(row, key=lambda t: (-row[t], t))[:SHOWN]; lp = [row[t] for t in order]; n = len(lp); first = list(range(n)); last = list(range(n))
+    for i in range(1, n):
+        if lp[i - 1] - lp[i] < 1e-6: first[i] = first[i - 1]
+    for i in range(n - 2, -1, -1):
+        if first[i + 1] == first[i]: last[i] = last[i + 1]
+    return order, lp, first, last
+
+
+def weights(lp, t):
+    """At temperature t, relative to the best token: the weights, their running sum, and the most that all unseen tokens can weigh."""
+    best = lp[0]; w = [math.exp((x - best) / t) for x in lp]; hidden = max(0.0, 1 - sum(map(math.exp, lp))) + 2e-6
+    return w, [0.0, *accumulate(w)], hidden * math.exp(lp[-1] * (1 / t - 1) - best / t) if t <= 1 else VOCABULARY ** (1 - 1 / t) * hidden ** (1 / t) * math.exp(-best / t)
+
+
+def kept(p, engine, lp, first, last, w, upto, unseen):
+    """Which tokens stay: (the best `sure` ones, at most the best `maybe` ones; more, worse: perhaps also unseen ones with the score of the last one shown, or with a lower one;
+    how many min_p alone surely leaves, how many min_p and top_k surely leave)."""
+    n = len(lp); sure = maybe = n; more = True; k = p["top_k"]; t = p["temperature"]
+    if p["min_p"]:
+        cut = p["min_p"] * (1 + MARGIN); sure = 0
+        while sure < n and w[sure] > cut: sure += 1
+        cut = p["min_p"] * (1 - MARGIN); maybe = sure
+        while maybe < n and w[maybe] >= cut: maybe += 1
+        more = maybe == n
+    by_min_p = sure
+    if 0 < k <= n:
+        sure = min(sure, k if last[k - 1] == k - 1 else first[k - 1]); end = k
+        while end < n and lp[end] >= lp[k - 1] - 1e-6: end += 1
+        maybe = min(maybe, end); more = more and end == n
+    before = sure = min(sure, maybe); worse = more
+    if p["top_p"] < 1:
+        if engine == "sglang" or not (k or p["min_p"]):                     # a share of the whole row
+            high = upto[n] + unseen; low = high - 3e-6 * math.exp(-lp[0]) if t == 1 else upto[n]
+        else: high = upto[maybe] + more * unseen; low = upto[sure]          # vLLM: a share of what top-k and min-p left
+        cut = p["top_p"] * high * (1 + MARGIN)
+        maybe = min(maybe, last[min(bisect_right(upto, cut), n) - 1] + 1); worse = more and upto[n] <= cut
+        more = more and upto[first[n - 1]] <= cut                           # a cut among the last scores: an unseen token may have the same score, whichever token came back
+        cut = p["top_p"] * low * (1 - MARGIN); i = min(bisect_left(upto, cut), n) - 1
+        while i >= 0 and upto[last[i] + 1] - w[i] >= cut: i -= 1            # equal scores: any of them may come last
+        sure = min(sure, i + 1)
+    if last[0] == 0: sure = max(sure, 1)                                    # the best token always stays
+    return min(sure, maybe), maybe, more, worse, by_min_p, before
+
+
+def chances(row, token, T, engine):
+    """For each value the chance of the returned token: (highest chance that doubt allows, chance, chance without any filter).
+    The first is None when the row leaves it open which tokens stay: a token beside a cut, equal scores at a cut, tokens we do not see."""
+    order, lp, first, last = lined_up(row); n = len(lp); place = order.index(token) if token in order else n; at = {}; out = []
+    tied = place == n and row[token] >= lp[-1] - 1e-6                       # outside the list, but with the score of its last token: it is as good as that one
+    for _, _, p in T:
+        t = p["temperature"]
+        if t not in at: at[t] = *weights(lp, t), math.exp((row[token] - lp[0]) / t)
+        w, upto, unseen, own = at[t]; sure, maybe, more, worse, _, _ = kept(p, engine, lp, first, last, w, upto, unseen)
+        possible = (more if tied else worse) if place == n else place < maybe
+        most = upto[maybe] + more * unseen
+        out.append((0.0 if not possible else None if most > upto[sure] * (1 + 1e-5) else own / upto[sure], own / most if possible else 0.0, own / (upto[n] + unseen)))
+    return out
+
+
+# Places among the allowed tokens. They know no defect: each says that the tokens there come c times as often as they should (the others share the rest). (what comes, where)
+SPOTS = [("the best token comes", ""), ("the second-best token comes", ""), ("the third-best token comes", ""), ("the tokens at ranks 4 to 7 come", ""), ("the tokens from rank 8 on come", ""),
+          *(("the last allowed token comes", f" where {n} made the cut") for n in ("top_p", "min_p", "top_k")), ("the last allowed token but one comes", ""),
+          *((f"the least likely tokens, {x} of the chance together, come", "") for x in ("2%", "10%", "30%")), ("the most likely tokens, up to half of the chance together, come", ""),
+          ("the first of several tokens with equal scores comes", ""), ("the last of several tokens with equal scores comes", ""), *((f"the tokens with numbers from {x:,} on come", "") for x in (32768, 65536, 131072)),
+          ("the tokens with an odd number come", ""), ("the tokens that were already in the answer come", ""), ("the token of the step before comes", "")]
+FACTORS = (0.02, 0.2, 0.5, 0.8, 1.25, 2, 5)
+POWERS = (0.5, 0.7, 0.85, 0.93, 1.07, 1.15, 1.3, 1.5)                       # one more kind: every chance raised to this power, so that all are flatter or steeper
+TOL = 1e-3; LEAK = 1e-3; NEVER = math.log(1e7); FACTOR = 3; AGREE = 3; N = dict(sampled=12, greedy=6); FEW = dict(sampled=8, greedy=4); LENGTH = dict(sampled=90, greedy=60); BUDGET = 16; SLACK = 32; MIN = 30; ONCE = 100
+LOGS = [math.log(f) for f in FACTORS]; LESS = [f - 1 for f in FACTORS]; NONE = [0.0] * len(FACTORS); PLACES = len(SPOTS) * len(FACTORS) + len(POWERS); WEIGHTS = (0.5, 0.25, 0.25)      # of the evidence: other values; places, all answers of a group together; places, one answer alone
+PART = dict(rows=0.9, draws=0.1)      # of the risk of the rows, 1 in 1,000 in all
+BAR = 1e5; DOUBT = 10; ROUNDS = 3; REPEATED = 24      # accused above BAR to 1; asked again above DOUBT to 1, at most ROUNDS times in all; at most REPEATED accused groups are repeated
+
+
+# ---------------------------------------------------------------- traffic with filters only: which values fit the tokens
+
+def tries(p, engine, errors=None):
+    """The values that are compared: [(parameter, error, parameters)]. First those you sent. Errors in percent, for top_k in ranks."""
+    if engine != "vllm": p = dict(p, temperature=1.0)                       # SGLang returns the row after the temperature
+    out = [("sent", 0, p)]
+    for n in ("top_p", "min_p", "top_k", "temperature"):
+        if n == "top_k" and not 0 < p[n] <= SHOWN or n == "temperature" and engine != "vllm": continue
+        for e in (errors or {}).get(n, RANKS if n == "top_k" else ERRORS):
+            v = min(max(p[n] + e, 1), SHOWN) if n == "top_k" else p[n] * (1 + e / 100)
+            if n == "top_p": v = min(v, 1.0)
+            if v != p[n]: out.append((n, e, dict(p, **{n: v})))
+    return out
+
+
+def by_place(row, token, p, engine, old, was):
+    """The returned token under the values you sent, given that it is one of the 20 shown. old: the tokens already in the answer, was: the one before.
+    (log of how much better each place and factor explains it, log of its chance minus the mean of that, variance); None if the row leaves it open which tokens stay, or the token is not one of them."""
+    order, lp, first, last = lined_up(row); w, upto, unseen = weights(lp, p["temperature"]); c, maybe, _, worse, by_min_p, before = kept(p, engine, lp, first, last, w, upto, unseen)
+    if c != maybe: return None
+    if p["top_k"] == len(lp) and worse: c = first[-1]                       # a token outside the list may have the score of the last one shown and take its place: only the better ones are judged
+    j = order.index(token) if token in order else c
+    if j >= c: return None
+    if c == 1: return [0.0] * (len(SPOTS) * len(FACTORS) + len(POWERS)), 0.0, 0.0
+    Z = upto[c]; q = [x / Z for x in w[:c]]; lq = [math.log(max(x, 1e-300)) for x in q]; R = range(c)
+    end = [c - 1] if not worse and first[c - 1] == c - 1 else []; by = "top_p" if p["top_p"] < 1 and before > c else "min_p" if p["min_p"] and by_min_p == c else "top_k"
+    X = [R[:1], R[1:2], R[2:3], R[3:7], R[7:], *(end if by == n else [] for n in ("top_p", "min_p", "top_k")), R[-2:-1] if c > 2 else [], *([r for r in R if 1 - upto[r] / Z <= x] for x in (0.02, 0.1, 0.3)), [r for r in R if upto[r + 1] / Z <= 0.5],
+         [r for r in R if first[r] == r and min(last[r], c - 1) > r], [r for r in R if last[r] == r > first[r]], *([r for r in R if order[r] >= x] for x in (32768, 65536, 131072)), [r for r in R if order[r] % 2], [r for r in R if order[r] in old], [r for r in R if order[r] == was]]
+    out = []
+    for x in X:
+        mass = sum(q[r] for r in x); own = j in x; out += [own * math.log(f) - math.log1p(mass * (f - 1)) for f in FACTORS]
+    for g in POWERS: out.append((g - 1) * lq[j] - math.log(sum(math.exp(max(g * x, -700)) for x in lq)))
+    mean = sum(map(mul, q, lq)); return out, lq[j] - mean, max(sum(a * b * b for a, b in zip(q, lq)) - mean * mean, 0.0)
+
+
+def examine_traffic(answer, p, engine, T, apart=False):
+    """One answer: a verdict for each token, the forbidden ones, sums of log-chances that add up over answers, and the tokens with chance 0. apart: the tokens are answers of one token each, not one after the other."""
+    n = len(T); size = n * len(LEAKS); counts = dict(allowed=0, forbidden=0, open=0); found = []; zero = []; old = set(); was = None; doubt = {}
+    R = dict(all=[0.0] * 2 * size, own=[0.0] * n, never=[0] * n, doubt={})       # to rule out other values. all: for each value, and each share in LEAK, the sum of logs, then the number of impossible tokens
+    S = dict(rows=0, never=0, skipped=0, open=0, values=[0.0] * 2 * (size - len(LEAKS)), places=[0.0] * (len(SPOTS) * len(FACTORS) + len(POWERS)), fit=[0.0, 0.0], ranges=R)      # against the values you sent; the same logs minus theirs
+    for step, (token, lp) in enumerate(answer):
+        verdict, why = judge_token(Row(lp, T[0][2]["temperature"]), token, p, engine); counts[verdict] += 1; S["rows"] += 1
+        if verdict == "forbidden": found.append(dict(step=step, token=token, why=why, row=lp, p=p))
+        c = chances(lp, token, T, engine); logs = []; none = []
+        if c[0][0] == 0: zero.append(dict(step=step, token=token, judged=verdict, row=lp))      # saved, so that it can be looked at later
+        for i, (high, b, plain) in enumerate(c):                            # a value is only ever called impossible if judge() forbids the token under it; else the row is in doubt (min_p above 1 forbids all)
+            q = T[i][2]
+            if high == 0 and q["min_p"] <= 1 and judge_token(Row(lp, q["temperature"]), token, q, engine)[0] != "forbidden": c[i] = high, _, _ = None, b, plain
+            if high: R["own"][i] += math.log(high)
+            elif high == 0: R["never"][i] += 1
+            for k in LEAKS: x = (1 - k) * b + k * plain; logs.append(math.log(x) if x > 0 else 0.0); none.append(x <= 0)
+        line = logs + none; R["all"] = list(map(plus, R["all"], line)); who = tuple(i for i, x in enumerate(c) if i and x[0] is None)
+        if who: doubt[who] = list(map(plus, doubt[who], line)) if who in doubt else line      # this row does not count for these values
+        if c[0][0]: own = math.log(c[0][0]); S["values"] = list(map(plus, S["values"], [x - own for x in logs[len(LEAKS):]] + none[len(LEAKS):]))
+        else: S["never"] += c[0][0] == 0; S["open"] += c[0][0] is None
+        x = by_place(lp, token, T[0][2], engine, old, was)
+        if x: S["places"] = list(map(plus, S["places"], x[0])); S["fit"] = list(map(plus, S["fit"], x[1:]))
+        else: S["skipped"] += 1
+        if not apart: old.add(token); was = token
+    for who, line in doubt.items():
+        for i in who: R["doubt"][i] = list(map(plus, R["doubt"][i], line)) if i in R["doubt"] else line
+    return counts, found, S, zero
+
+
+def merge(x, y):
+    """The sums of two answers together."""
+    if isinstance(x, dict): return {k: merge(x[k], y[k]) if k in x and k in y else x[k] if k in x else y[k] for k in {**x, **y}}
+    return list(map(plus, x, y)) if isinstance(x, list) else x + y
+
+
+def mean_log(logs, n):
+    """The log of the mean of n numbers whose logs are given; those left out are 0."""
+    top = max(logs, default=-math.inf); return top if top == -math.inf else top + math.log(sum(math.exp(x - top) for x in logs) / n)
+
+
+def possible(x): return [a for a, none in zip(x, x[len(x) // 2:]) if none < 0.5]
+
+
+def evidence_traffic(S):
+    """log10 of how much better the alternatives explain the tokens than the values you sent: half of the weight for all other values, half for all places."""
+    return mean_log([mean_log(possible(S["values"]), len(S["values"]) // 2), mean_log(S["places"], len(S["places"]))], 2) / math.log(10)
+
+
+def fit(S):
+    """Goodness of fit: (p, z). The mean log-chance of the returned tokens against its expectation, two-sided; only for a number of tokens fixed before. z below 0: unlikely tokens come too often."""
+    z = S["fit"][0] / max(math.sqrt(S["fit"][1]), 1e-9); return math.erfc(abs(z) / math.sqrt(2)), z
+
+
+def rule_out(parts, T):
+    """Add up the answers. For each value: (tokens that it forbids, log10 of how much better the others explain the tokens). A value you did not send is compared with the other values only, at the same half of the weight."""
+    S = reduce(merge, parts); R = S["ranges"]; size = len(R["all"]) // 2; m = len(LEAKS); out = [(S["never"], evidence_traffic(S))]
+    for i in range(1, len(T)):
+        x = R["all"] if i not in R["doubt"] else list(map(sub, R["all"], R["doubt"][i])); x = x[:i * m] + x[i * m + m:size + i * m] + x[size + i * m + m:]
+        out.append((R["never"][i], (mean_log(possible(x), size - m) - math.log(2) - R["own"][i]) / math.log(10)))
+    return out
+
+
+def best_place(S, p):
+    """In words the place that explains the tokens best, if it does so better than every other value; to be named only after an accusation."""
+    x = S["places"]; i = max(range(len(x)), key=x.__getitem__); f = i // len(FACTORS)
+    if x[i] < max(math.log(SURE), max(possible(S["values"]), default=0)): return None
+    if f >= len(SPOTS): g = POWERS[i - len(SPOTS) * len(FACTORS)]; return f"the likely tokens come too {'rarely' if g < 1 else 'often'}, as if every chance were raised to the power {g:g}"
+    (what, where), c = SPOTS[f], FACTORS[i % len(FACTORS)]
+    known = " (known from vLLM: when top_p drops nothing that min_p left, the last allowed token is lost)" if "min_p" in where and c < 1 and p["top_p"] < 1 else ""
+    return f"{what} about {c:g} times as often as {'it' if what.endswith('comes') else 'they'} should{where}{known}"
+
+
+def measure(answers, p, engine, judges, first=None):
+    """Do the answers fit the values you sent, and which other values do they allow? A server that applies a value sees it ruled out with probability at most 1 in SURE, for any model, any prompts and any number of tokens;
+    the goodness of fit adds FIT for the values you sent. If nothing explains the tokens, look closer between the values, and further away (without judges this is left out)."""
+    errors = None
+    for look in range(4):
+        T = tries(p, engine, errors); parts = first if first and not look else [x[2] for x in judges.map(examine_traffic, answers, [p] * len(answers), [engine] * len(answers), [T] * len(answers), chunksize=8)]
+        E = rule_out(parts, T); left = [never == 0 and x < math.log10(SURE) for never, x in E]
+        if look == 0:
+            S = reduce(merge, parts); chance, z = fit(S)
+            sent = dict(fits=left[0] and chance >= FIT, only_fit=left[0] and chance < FIT, evidence=None if E[0][0] else round(E[0][1], 1), impossible=E[0][0], fit=chance, unlikely=z < 0, place=None if left[0] else best_place(S, p), tokens=S["rows"], skipped=S["skipped"], open=S["open"])
+        if any(left) or sent["place"] or not judges: break
+        errors = dict(errors or {})
+        for n in {t[0] for t in T[1:]} - {"top_k"}:                         # between the neighbours of the value that fits least badly
+            tried = sorted([(0, E[0])] + [(t[1], e) for t, e in zip(T, E) if t[0] == n]); axis = sorted({e for e, _ in tried} | set(FAR)); best = min(tried, key=lambda x: x[1])[0]; i = axis.index(best)
+            near = [axis[max(i - 1, 0)], best, axis[min(i + 1, len(axis) - 1)]]; errors[n] = sorted({a + (b - a) * j / 5 for a, b in zip(near, near[1:]) for j in range(6)} - {0})
+    values = {}
+    for n in dict.fromkeys(t[0] for t in T[1:]):                            # the allowed values next to each other around the one sent, or else around the best one
+        x = sorted([(0, p[n], left[0], -math.inf)] + [(t[1], t[2][n], ok, e[1]) for t, e, ok in zip(T, E, left) if t[0] == n]); ok = [(y[3], i) for i, y in enumerate(x) if y[2]]
+        if not ok: values[n] = dict(sent=p[n], allowed=None, beside=None); continue
+        low = high = min(ok)[1]
+        while low and x[low - 1][2]: low -= 1
+        while high + 1 < len(x) and x[high + 1][2]: high += 1
+        values[n] = dict(sent=p[n], allowed=[x[low][1], x[high][1]], beside=[x[low - 1][1] if low else None, x[high + 1][1] if high + 1 < len(x) else None])      # beside: the next values, which are ruled out
+    best = min(((e[1], t[0], t[2][t[0]]) for t, e, ok in list(zip(T, E, left))[1:] if ok), default=None)
+    return dict(sent, values=values, best=best and best[1:])
+
+
+def number(x): return f"{x:.4g}"
+
+
+def span(v, n):
+    """The allowed values in words."""
+    (low, high), (under, over) = v["allowed"], v["beside"]
+    if n == "top_k": under = under or 0; over = over or 0                   # the list ends where the row ends
+    if under is None and over is None: return f"every value tried from {number(low)} to {number(high)}"
+    if under is None: return number(high) + " or less"
+    if over is None: return number(low) + " or more"
+    return number(low) if low == high else f"{number(low)} to {number(high)}"
+
+
+def unmeasured(m): return m["fits"] and m["skipped"] > m["tokens"] / 2
+
+
+def explained(m):
+    """What explains the answers, in words, after the values you sent are ruled out; only a description, another run may give another one."""
+    if m["only_fit"]: return f"on average the returned tokens are {'less' if m['unlikely'] else 'more'} likely than they should be (goodness of fit, p = {m['fit']:.0e})"
+    ways = [m["place"]] if m["place"] else [f"{n} {span(v, n)} (you sent {number(v['sent'])})" for n, v in m["values"].items() if v["allowed"] and not v["allowed"][0] <= v["sent"] <= v["allowed"][1]]
+    if not ways and m["best"]: n, x = m["best"]; ways = [f"{n} {number(x)} (you sent {number(m['values'][n]['sent'])})"]
+    return f"what explains the tokens best: {', or '.join(ways)}; or the filter itself is wrong" if ways else "no value fits: the filter itself is wrong"
+
+
+def in_words_traffic(m, p, engine, forbidden=0):
+    """What the answers say about one kind of traffic: (verdict, [one line for each parameter])."""
+    lines = []
+    if not m["fits"]: verdict = "**the values you sent are ruled out**; " + explained(m)
+    elif forbidden: verdict = f"**the values you sent are ruled out: {count(forbidden, 'forbidden token')} came back**"
+    else:
+        verdict = f"**not measured**: {m['skipped']:,} of {m['tokens']:,} rows leave it open which tokens stay" if unmeasured(m) else "the values you sent fit"
+        if m["open"] > m["tokens"] / 2: lines.append(f"other values cannot be told apart: in {m['open']:,} of {m['tokens']:,} rows tokens outside the {SHOWN} shown may stay, or one more has the score of the last one; the tokens were judged given that they are among those shown")
+        else:
+            for n, v in m["values"].items():
+                only = v["allowed"][0] == v["allowed"][1]; out = [number(x) for x in v["beside"] if x is not None]
+                lines.append(f"{n}: you sent {number(v['sent'])}; the answers allow {'only ' if only else ''}{span(v, n)}" + (f" ({' and '.join(out)} {'are' if len(out) > 1 else 'is'} ruled out)" if out else ""))
+    if p["top_k"] > SHOWN: lines.append(f"top_k: {p['top_k']} cannot be measured, a row shows only {SHOWN} scores")
+    if engine == "sglang": lines.append("temperature: cannot be measured, SGLang returns the row after it")
+    return verdict, lines
+
+
+def penalty(p, times): return p["presence_penalty"] + p["frequency_penalty"] * times if times else 0.0
+
+
+def values(p): return ", ".join(f"{k} {number(p[k])}" for k in ("temperature", "top_p", "min_p", "top_k") if p[k] != OFF[k] or k == "temperature")
+
+
+def count(n, word): return f"{n:,} {word}{'' if n == 1 else 's'}"
+
+
+# ---------------------------------------------------------------- the whole way, with bias, penalties and lists: one step, one answer
+
+def after(t, x, p, seen, prompt, c):
+    """The score of a token after bias and penalties, in the order of vLLM. c: score minus log-probability in this step; only the repetition penalty needs it."""
+    x += p["bias"].get(t, 0.0); n = seen.get(t, 0); r = p["repetition_penalty"]
+    if r != 1 and (n or t in prompt): z = x + c; x = (z / r if z > 0 else z * r) - c
+    return x - (p["presence_penalty"] + p["frequency_penalty"] * n if n else 0.0)
+
+
+def shown(step, cut):
+    """The best tokens of a row, best first; the same list whichever token came back. Chat, batch chat and Responses give 20 places with the returned token among them, so there only the best 19 are sure."""
+    token, own, top = step; row = dict(map(tuple, top)); row[token] = own
+    if len(row) > SHOWN: del row[token]                                         # 21 entries: the returned token is not one of the best 20, even if its score equals the last of them
+    return sorted(row.items(), key=lambda x: (-x[1], x[0]))[:SHOWN - cut]
+
+
+def law(S, p, seen, prompt, barred, c, memo=None):
+    """Which tokens may come, and their weights: dict(order, w, sure, maybe, open, out, known, low, high, total, unseen), or None if the row cannot tell. open: tokens we do not see may also come;
+    known: how often one of them comes is bounded well (the whole weight of the row is known, or top_k leaves them few places), so that this is one more outcome that can be judged.
+    A shown token whose score fell below the last score of the row is counted with the tokens we do not see, because one of those may now be better."""
+    memo = {} if memo is None else memo; key = None if not memo.get("on") else (p["presence_penalty"], p["frequency_penalty"], p["repetition_penalty"], id(p["bias"]), id(p["allowed"]), id(p["bad"]), p["min_tokens"], c)      # explanations that differ only in the filters share this part
+    if key is None or key not in memo:
+        names = {t for t, _ in S}; raised = any(b > 0 and t not in names for t, b in p["bias"].items())      # a token we do not see was raised: the row cannot tell
+        memo[key] = None if raised else (max(0.0, 1 - sum(math.exp(x) for _, x in S)) + 2e-6, sorted(((after(t, x, p, seen, prompt, c), t) for t, x in S if not barred(t)), key=lambda x: (-x[0], x[1])))
+    if memo[key] is None: return None
+    hidden, A = memo[key]; T = p["temperature"] or 0.02; L = S[-1][1]
+    changed = len(A) < len(S) or any(p[n] != API[n] for n in PENALTIES) or bool(p["bias"]); filters = p["top_p"] < 1 or p["top_k"] or p["min_p"]
+    if changed and T == 1: T = 1 - 1e-9                                         # the weight of the whole row is no longer known exactly; kept() must not use it
+    if changed and filters: hidden += sum(math.exp(x) for x, _ in A if x < L); A = [a for a in A if a[0] >= L]
+    if not A: return None
+    lp = [x for x, _ in A]; best = lp[0]; n = len(A); w = [math.exp((x - best) / T) for x in lp]; upto = [0.0, *accumulate(w)]
+    unseen = hidden * math.exp(L * (1 / T - 1) - best / T) if T <= 1 else VOCABULARY ** (1 - 1 / T) * hidden ** (1 / T) * math.exp(-best / T)
+    sure = maybe = by_min_p = before = n; is_open = True
+    if filters:
+        first = list(range(n)); last = list(range(n))
+        for i in range(1, n):
+            if lp[i - 1] - lp[i] < 1e-6: first[i] = first[i - 1]
+        for i in range(n - 2, -1, -1):
+            if first[i + 1] == first[i]: last[i] = last[i + 1]
+        sure, maybe, more, worse, by_min_p, before = kept(dict(p, temperature=T), "vllm", lp, first, last, w, upto, unseen); is_open = more or worse
+    exact = p["temperature"] == 1 and not changed and not filters; beyond = unseen * is_open      # the most that tokens outside the row can weigh
+    if is_open and p["top_k"] > n: beyond = min(beyond, (p["top_k"] - n) * math.exp((L - best) / T))      # only so many places are left for them
+    return dict(order=[t for _, t in A], w=w, lp=lp, upto=upto, by_min_p=by_min_p, before=before, sure=sure, maybe=maybe, open=is_open, out=beyond, known=exact or not is_open or p["top_k"] > n, low=upto[n] + unseen if exact else upto[sure], high=upto[maybe] + beyond, total=upto[n] + unseen, unseen=unseen)
+
+
+def declared_law(S, p, seen, prompt, barred, scale):
+    """The laws under the declared values: one, or one for each size of the scores that the repetition penalty may have met. None if they differ in which tokens stay."""
+    if p["repetition_penalty"] == 1 or not any(t in seen or t in prompt for t, _ in S): x = law(S, p, seen, prompt, barred, 0.0); return [x] if x else None
+    X = [law(S, p, seen, prompt, barred, s - S[0][1]) for s in (scale[0], math.sqrt(scale[0] * scale[1]), scale[1])]
+    if None in X: return None
+    return X if len({(frozenset(x["order"][:x["maybe"]]), frozenset(x["order"][:x["sure"]]), x["open"], x["known"]) for x in X}) == 1 else None
+
+
+def too_often(outside, v, f):
+    """Evidence that tokens outside the row come more often than the declared values allow: their share is at most b, and the other explanation gives them f times these odds. It shows a top_k above 20 that is not applied, which no single row can show."""
+    b = v["out"] / (v["low"] + v["out"]); q = f * b / (1 - b + f * b); return (math.log(q / b) if outside else math.log((1 - q) / (1 - b))) if b > 0 else 0.0      # a right server gains nothing on average for any share up to b
+
+
+def places(token, V, p, old, was):
+    """Goodness of fit, without any other value: the places and powers of answercheck.py (SPOTS, FACTORS, POWERS). Each says that the tokens at one place among the allowed ones (the second best, the last one, those with an odd number, ...)
+    come f times as often as they should; or that every chance is raised to a power, which is the test of the mean log-chance. Returns for each the log of f(token) / (mean of f under the declared chances).
+    On a right server that ratio has the mean 1 in every step, whatever came before, so its product over the steps exceeds x with a chance of at most 1 / x: no normal approximation is needed.
+    V: the declared law, for each size of the scores. If the row leaves it open which tokens stay, or which size holds, each of these is tried and the lowest ratio counts."""
+    low = None; number_ = [t if isinstance(t, int) else -1 for t in V[0]["order"]]
+    for v in V:
+        order, w, lp, upto = v["order"], v["w"], v["lp"], v["upto"]; j = order.index(token)
+        num = number_ if v is V[0] else [t if isinstance(t, int) else -1 for t in order]
+        for c in range(max(v["sure"], j + 1), v["maybe"] + 1):
+            Z = upto[c]; out = []
+            if c > 1:
+                R = range(c); tie = [i + 1 < len(lp) and lp[i] - lp[i + 1] < 1e-6 for i in R]; before = [i > 0 and tie[i - 1] for i in R]; end = [c - 1] if not v["open"] and not tie[-1] else []
+                by = "top_p" if p["top_p"] < 1 and v["before"] > c else "min_p" if p["min_p"] and v["by_min_p"] == c else "top_k"
+                X = [R[:1], R[1:2], R[2:3], R[3:7], R[7:], *(end if by == n else () for n in ("top_p", "min_p", "top_k")), R[-2:-1] if c > 2 else (), *([i for i in R if 1 - upto[i] / Z <= x] for x in (0.02, 0.1, 0.3)), [i for i in R if upto[i + 1] / Z <= 0.5],
+                     [i for i in R if tie[i] and not before[i] and i < c - 1], [i for i in R if before[i] and not (tie[i] and i < c - 1)], *([i for i in R if num[i] >= x] for x in (32768, 65536, 131072)), [i for i in R if num[i] > 0 and num[i] % 2], [i for i in R if order[i] in old], [i for i in R if order[i] == was]]
+                for x in X:
+                    if not x or len(x) == c: out += NONE; continue
+                    m = sum(w[i] for i in x) / Z; own = LOGS if j in x else NONE; out += [a - math.log1p(m * f) for a, f in zip(own, LESS)]
+                lq = [math.log(max(x / Z, 1e-300)) for x in w[:c]]
+                for g in POWERS: out.append((g - 1) * lq[j] - math.log(sum(math.exp(max(g * x, -700)) for x in lq)))
+            else: out = [0.0] * PLACES
+            low = out if low is None else list(map(min, low, out))
+    return low or [0.0] * PLACES
+
+
+LEAN = [s * x for x in (0.1, 0.3, 0.9) for s in (-1, 1)]; AGAIN = (0.02, 0.2, 0.9); BITS = range(3, 13); RARE = [math.log(x) for x in (0.02, 0.2, 0.5)]; MOD = range(8, 14); SPLIT = (2, 4, 8, 16, 32, 64); TWICE = (0.2, 0.9)
+DRAWS = [("the draw of one step goes with that of the step before", 2 * (len(LEAN) + len(AGAIN))), ("the random numbers are coarse, so that some tokens never come", 2 * len(BITS) * len(RARE)), ("tokens whose numbers have the same last bits share their noise", len(MOD) * len(RARE)), ("one random number is used twice", 2 * len(SPLIT) * len(TWICE))]
+
+
+def dependent(ids, q, j, share, vocabulary, was):
+    """Third reading of the rows: are the draws independent? One step in which it is certain which tokens stay: their numbers and chances, best first; j: the one that came; was: the same of the step before.
+    Returns (the log of how much better each kind of bad randomness explains the token than an independent draw, in the order of DRAWS; what the next step needs). As in places(), each ratio has the mean 1 on a right server.
+    Each token gets a part of [0, 1) as long as its chance, laid end to end by rank and then by token number; the drawn number lay in the part of the token that came."""
+    n = len(q); near = []; coarse = []; now = []
+    for by in (0, 1):
+        at = 0.0; a = [0.0] * n; b = [0.0] * n
+        for i in sorted(range(n), key=ids.__getitem__) if by else range(n): a[i] = at; at += q[i]; b[i] = at
+        m = (a[j] + b[j]) / 2 - 0.5; now.append((m, a[j], b[j])); f = 1.0 if by else share
+        if was: m0, a0, b0 = was[by]; over = max(0.0, min(b0, b[j]) - max(a0, a[j])) / max(b0 - a0, 1e-300) / q[j]; near += [math.log1p(4 * x * m0 * m) for x in LEAN] + [math.log1p(s * (over - 1)) for s in AGAIN]
+        else: near += [0.0] * (len(LEAN) + len(AGAIN))
+        for k in BITS: z = f * 2 ** k; none = [i for i in range(n) if math.ceil(a[i] * z - 1e-7) >= b[i] * z - 1e-7]; mass = sum(q[i] for i in none); own = j in none; coarse += [own * g - math.log1p(mass * math.expm1(g)) for g in RARE]
+    shared = []; twice = []
+    for k in MOD:
+        seen = set(); beaten = []
+        for i in range(n): x = ids[i] % 2 ** k; beaten += [i] * (x in seen); seen.add(x)
+        mass = sum(q[i] for i in beaten); own = j in beaten; shared += [own * g - math.log1p(mass * math.expm1(g)) for g in RARE]
+    for c in SPLIT:
+        size = -(-vocabulary // c); mine = ids[j] // size; low = sum(x for i, x in zip(ids, q) if i // size < mine); part = [i for i in range(n) if ids[i] // size == mine]; mass = sum(q[i] for i in part)
+        for by in (0, 1): start = sum(q[i] for i in part if (ids[i] < ids[j] if by else i < j)) / mass; over = max(0.0, min(low + mass, start + q[j] / mass) - max(low, start)) / q[j]; twice += [math.log1p(s * (over - 1)) for s in TWICE]
+    return near + coarse + shared + twice, now
+
+
+def judge_draws(groups):
+    """One test for the whole run, answer after answer: a quarter of the weight for each kind of DRAWS. A right server ever reaches 1 / x with a chance of at most x, so the bar is one over its share of the risk."""
+    total = [0.0] * sum(n for _, n in DRAWS); high = 0.0; best = None; answers = tokens = 0; need = math.log10(SURE / PART["draws"])
+    for x in (x for c in groups for x in c.get("R", {}).get("draws", ())):
+        total = list(map(plus, total, x[1])); answers += 1; tokens += x[0]; i = 0; E = []
+        for _, n in DRAWS: E.append(mean_e(total[i:i + n]) / math.log(10)); i += n
+        e = mean_e([y * math.log(10) for y in E]) / math.log(10)
+        if e > high: high = e; best = DRAWS[E.index(max(E))][0]
+    return dict(state="wrong" if high >= need else "right" if tokens else "not judged", evidence=round(high, 1), bar=need, answers=answers, tokens=tokens, what=best if high >= need else "")
+
+
+def in_words(i):
+    """A place of places(), in words."""
+    k = i // len(FACTORS)
+    if k >= len(SPOTS): g = POWERS[i - len(SPOTS) * len(FACTORS)]; return f"the likely tokens come too {'rarely' if g < 1 else 'often'}"
+    return f"{SPOTS[k][0]} about {FACTORS[i % len(FACTORS)]:g} times as often as {'it' if SPOTS[k][0].endswith('comes') else 'they'} should{SPOTS[k][1]}"
+
+
+def chance(token, u, K, given):
+    """The chance of a token under another explanation u, on the same outcomes as the declared law: one of the tokens K or any other token (None); or, if `given`, one of K given that it is one of K."""
+    if token is None: return (1 - LEAK) * u["out"] / u["high"] + LEAK * u["unseen"] / u["total"] + 1e-12
+    w = dict(zip(u["order"], u["w"])); keep = dict(zip(u["order"][:u["maybe"]], u["w"])); plain = w.get(token, 0.0) / (max(sum(w.get(t, 0.0) for t in K), 1e-300) if given else u["total"]); Z = sum(keep.get(t, 0.0) for t in K) if given else u["high"]
+    return (1 - LEAK) * (keep.get(token, 0.0) / Z if Z > 0 else plain) + LEAK * plain + 1e-12
+
+
+def behind(step, S, p, seen, prompt, barred, scale):
+    """Greedy: (how far the returned token stays behind the best shown one after bias and penalties, that token), for the size of the scores that suits the server best."""
+    token, own, _ = step; rows = [(t, x) for t, x in S if t != token and not barred(t)]
+    if not rows: return 0.0, None
+    def gap(c): x, t = max((after(t, x, p, seen, prompt, c), str(t)) for t, x in rows); return x - after(token, own, p, seen, prompt, c), t
+    if p["repetition_penalty"] == 1: return gap(0.0)
+    a, b = scale[0] - S[0][1], scale[1] - S[0][1]                               # the gap is convex in c
+    for _ in range(40):
+        x, y = a + (b - a) / 3, b - (b - a) / 3
+        if gap(x)[0] < gap(y)[0]: b = y
+        else: a = x
+    return gap((a + b) / 2)
+
+
+def bans(p, out, prompt_end):
+    """For the next token: (which tokens are barred, True if this step cannot be judged). out: the tokens so far."""
+    i = len(out); bad = set(); skip = i < p["min_tokens"] and not p.get("all_ends")
+    for words in p["bad"]:
+        k = len(words) - 1
+        if k > i: continue
+        if k == 0 or tuple(out[i - k:]) == tuple(words[:-1]): bad.add(words[-1])
+    ends = p.get("ends", ()) if i < p["min_tokens"] else (); allowed = p["allowed"]
+    return (lambda t: t in bad or t in ends or allowed is not None and t not in allowed), skip
+
+
+def unclear(top, out, cut):
+    """Responses names a token by its text, and a token that is only a piece of a character has none of its own: "" until the character is complete, and then the whole character. The same token can so have two names, and
+    nobody can say whether it came before. True if such pieces may be in this row: a piece is shown, or the token before was one. Only the row and the tokens before decide, never the returned token."""
+    piece = lambda t: isinstance(t, str) and (not t or "\ufffd" in t)
+    return bool(out) and piece(out[-1]) or any(piece(t) for t, _ in sorted(top, key=lambda x: -x[1])[:SHOWN - cut])
+
+
+def examine(answer, p, U, scale, greedy):
+    """One answer against the declared values p and the other explanations U. Sums that add up over answers."""
+    steps, prompt, cut, finish = answer["steps"], frozenset(answer["prompt"]), answer["cut"], answer["finish"]; seen = Counter(); out = []; m = len(U)
+    R = dict(rows=len(steps), used=0, bad=[], weak=[], logs=[0.0] * m, names=[0.0] * m, against=[0] * m, tells=0, due=Counter(), came=Counter(), fit=[0.0] * PLACES, each=[], draws=[]); think = None; was = None; free = not greedy and p.get("vocabulary") and not p["bias"] and p["allowed"] is None and not p["bad"] and not p["min_tokens"] and p["budget"] is None and all(p[n] == API[n] for n in PENALTIES); draws = [0, [0.0] * sum(n for _, n in DRAWS)]; whole = all(p[n] == API[n] for n in API); plain = {**p, **{n: API[n] for n in PENALTIES}, "bias": {}}; needs = any(p[n] != API[n] for n in PENALTIES)
+    note = lambda i, step, why, weak=False, name="": R["weak" if weak else "bad"].append(dict(name=name, id=answer["id"], step=i, token=step[0], why=why, row=step[2][:SHOWN + 1]))
+    for i, step in enumerate(steps):
+        token, own, top = step; before, was = was, None; S = shown(step, cut); names = [t for t, _ in S]; barred, skip = bans(p, out, prompt); odd = lambda t: isinstance(t, str) and not t.isascii()
+        if p["budget"] is not None:                                             # thinking: counted from the last start mark
+            a, b = p["think"]
+            if a in out and b not in out: think = len(out) - out.index(a) - 1; skip = skip or think >= p["budget"]
+            if a in out and b not in out and think >= p["budget"] + SLACK: note(i, step, f"{think} tokens of thinking without an end, but thinking_token_budget is {p['budget']}", name="thinking_token_budget was ignored, or is larger"); break
+        if unclear(top, out, cut) or len({t for t, _ in top}) < len(top) or needs and any(odd(t) and t in seen for t in names): skip = True      # Responses names tokens by their text: two with the same text cannot be told apart
+        elif barred(token): note(i, step, "this token is forbidden: " + ("it is not in allowed_token_ids" if p["allowed"] is not None and token not in p["allowed"] else f"it ends the answer after {i} tokens, but min_tokens is {p['min_tokens']}" if token in p.get("ends", ()) and i < p["min_tokens"] else "it completes one of the bad_words"), name="allowed_token_ids was ignored, at least in part" if p["allowed"] is not None and token not in p["allowed"] else "min_tokens was ignored, or is smaller" if token in p.get("ends", ()) and i < p["min_tokens"] else "bad_words was ignored, at least in part")
+        elif not skip and greedy:
+            far, best = behind(step, S, p, seen, prompt, barred, scale); R["used"] += 1; R["tells"] += behind(step, S, plain, seen, prompt, lambda t: False, scale)[0] > TOL
+            if far > TOL: note(i, step, f"greedy, but after bias and penalties token {best} scores {far:.3g} more", p["repetition_penalty"] != 1)
+            for j, (_, u) in enumerate(U):
+                if u["temperature"] == 0: no = bans(u, out, prompt)[0]; R["against"][j] += no(token) or behind(step, S, u, seen, prompt, no, scale)[0] > TOL
+                else: x = law(S, u, seen, prompt, bans(u, out, prompt)[0], scale[2] - S[0][1]); R["against"][j] += bool(x) and token not in x["order"][:x["maybe"]] and (token in names or not x["open"])
+        elif not skip:
+            V = declared_law(S, p, seen, prompt, barred, scale)
+            if V:
+                v = V[0]; K = v["order"][:v["maybe"]]; rep = len(V) > 1
+                if token not in K and (token in v["order"] or not v["open"]):
+                    better = sum(x > own + 1e-6 for _, x in S); note(i, step, f"this token cannot come with the declared values: {better} tokens are better, and {', '.join(f'{n} is {number(p[n])}' for n in API if p[n] != API[n])}", rep)
+                    for j, (_, u) in enumerate(U):                              # only to name what the server applied
+                        x = law(S, u, seen, prompt, bans(u, out, prompt)[0], scale[2] - S[0][1]); R["names"][j] += math.log(max(chance(token if token in names else None, x, x["order"], False), 1e-6)) if x else -7
+                elif sum(v["w"][:v["maybe"]]) <= v["low"] * 1.01:              # at most 1% of doubt about which shown tokens stay
+                    R["used"] += 1
+                    if token in K or v["known"]:                                # else a token outside the row: it says nothing here
+                        mine = max(min((x["w"][x["order"].index(token)] if token in K else x["out"]) / x["low"], 1.0) for x in V); one = token if token in K else None
+                        memo = dict(on=True); mark = {}                         # barred tokens depend only on the lists
+                        for j, (_, u) in enumerate(U):
+                            if "often" in u:
+                                if v["known"]: R["logs"][j] += too_often(one is None, v, u["often"])
+                                continue
+                            k = id(u["allowed"]), id(u["bad"]), u["min_tokens"]
+                            if k not in mark: mark[k] = bans(u, out, prompt)[0]
+                            x = law(S, u, seen, prompt, mark[k], scale[2] - S[0][1], memo)
+                            if x: R["logs"][j] += math.log(chance(one, x, K, not v["known"]) / mine)
+                    if free and token in K and 1 < v["sure"] == v["maybe"] and isinstance(token, int):
+                        x, was = dependent(K, [w / v["upto"][len(K)] for w in v["w"][:len(K)]], K.index(token), v["upto"][-1] / v["total"] if whole else 1.0, p["vocabulary"], before); draws = [draws[0] + 1, list(map(plus, draws[1], x))]
+                    if U and token in K: R["fit"] = list(map(plus, R["fit"], places(token, V, p, seen, out[-1] if out else None)))
+                    if not rep:
+                        for j in range(v["sure"]):
+                            q = -math.log(max(1 - v["w"][j] / v["high"], 1e-12)); t = v["order"][j]
+                            for key in [t] + ["the least likely allowed token"] * (j == v["maybe"] - 1 and not v["open"] and j > 0) + ["any token already in the answer"] * (t in seen): R["due"][key] += q; R["came"][key] += t == token
+        out.append(token); seen[token] += 1
+    if p["min_tokens"] and finish == "stop" and len(steps) < p["min_tokens"]: note(len(steps) - 1, steps[-1] if steps else ["", 0, []], f"the answer ended by itself after {len(steps)} tokens, but min_tokens is {p['min_tokens']}", name="min_tokens was ignored, or is smaller")
+    if not greedy: i = max(range(PLACES), key=R["fit"].__getitem__); R["each"] = [(mean_e(R["fit"]), i, answer["id"])]
+    if draws[0]: R["draws"] = [draws]
+    if p["budget"] is not None: R["tells"] += think is not None and think >= p["budget"]
+    return R
+
+
+def rivals(p, D, others):
+    """The other explanations of the answers of a group: [(in words, values)]. The engine's own default, the server's default, values of other requests in the plan, nearby values, and lists that are ignored."""
+    out = []; have = [p]; fix = lambda q: {**q, "all_ends": p.get("all_ends"), "ends": p.get("ends", ()), "think": p.get("think")}
+
+    def put(text, **new):
+        q = fix({**p, **new})
+        if not any(all(q[k] == h[k] for k in (*API, *NOTHING)) for h in have): have.append(q); out.append((text, q))
+    for n in NOTHING: put(IGNORED[n], **{n: NOTHING[n]})
+    for n in API: put(f"{n} {number(D[n])} (the server's default)", **{n: D[n]}); put(f"{n} {number(API[n])} (the engine's own default)", **{n: API[n]})
+    put("the server's defaults for all values", **D); put("the engine's own defaults for all values", **API); put("no penalty", **{n: API[n] for n in PENALTIES})
+    if p["temperature"]: put("almost greedy", temperature=0.05); put("penalties and bias applied after the temperature", bias={t: b * p["temperature"] for t, b in p["bias"].items()}, **{n: p[n] * p["temperature"] for n in PENALTIES[:2]})
+    for q in others:
+        put("all values of another request", **{k: q[k] for k in (*API, *NOTHING)})
+        for n in API: put(f"{n} {number(q[n])} (sent by another request)", **{n: q[n]})
+        for n in ("allowed", "bad", "bias"): put({"allowed": "allowed_token_ids", "bad": "bad_words", "bias": "logit_bias"}[n] + " of another request", **{n: q[n]})
+    for n, f in product(("temperature", "top_p", "min_p", *PENALTIES[:2]), (0.5, 0.8, 0.93, 1.07, 1.25, 2)): put(f"{n} {number(p[n] * f)} (nearby)", **{n: min(p[n] * f, 1.0) if n == "top_p" else p[n] * f})
+    if p["top_k"] >= SHOWN: out += [(f"top_k was ignored, or is larger than {p['top_k']}", {**p, "often": f}) for f in (1.5, 2.5, 5)]
+    if p["repetition_penalty"] != 1:
+        for f in (0.5, 0.75, 1.5): put(f"repetition_penalty {number(1 + (p['repetition_penalty'] - 1) * f)} (nearby)", repetition_penalty=1 + (p["repetition_penalty"] - 1) * f)
+    if p["top_k"]:
+        for e in (-2, -1, 1, 2): put(f"top_k {max(p['top_k'] + e, 1)} (nearby)", top_k=max(p["top_k"] + e, 1))
+    return out
+
+
+# ---------------------------------------------------------------- the plan
+
+def legal(c, D, budget, closed=()):
+    """Can this combination be asked, and would the answer tell anything? closed: the pairs (endpoint, value) that this server refuses."""
+    e, who, value, near, mode = c; own = value in API
+    if (e, value) in closed and who != "default": return False
+    if e == "responses" and value in ("allowed_token_ids", "bad_words", "min_tokens"): return False      # Responses has no such field; batch chat takes the fields of chat
+    if not own and who in ("default", "off"): return False                      # the server has no defaults for these
+    if value == "thinking_token_budget" and not budget: return False
+    if who == "off" and (D is None or value != "temperature" and D[value] == API[value]): return False
+    if D is None and who in ("default", "differs"): return False
+    if value in ("temperature", "top_p", "top_k", "min_p"): return mode == ("greedy" if (value, who) == ("temperature", "off") else "sampled")
+    return True
+
+
+def goals(c, D):
+    """What a combination covers: every pair of its choices; and because a value that is left out at its neutral default shows little, also each value set by the request at each endpoint and beside each kind of
+    neighbours, and each default of the server left out at each endpoint."""
+    e, who, value, near, mode = c; out = {((i, c[i]), (j, c[j])) for i, j in combinations(range(len(c)), 2)}
+    if who in ("request", "differs"): out |= {("set", e, value), ("set", value, near)}
+    if who == "default" and D[value] != API[value]: out.add(("left out", e, value))
+    return out
+
+
+def pairwise(D, budget, endpoints=tuple(ENDPOINTS), closed=(), seed=1):
+    """Combinations (endpoint, who, value, neighbours, greedy or sampled) that cover every goal which some legal combination has. Greedy choice with a fixed seed."""
+    every = [c for c in product(endpoints, WHO, (*API, *LISTS), NEAR, ("sampled", "greedy")) if legal(c, D, budget, closed)]; random.Random(seed).shuffle(every); P = [goals(c, D) for c in every]; todo = set().union(*P); plan = []
+    while todo: i = max(range(len(every)), key=lambda i: len(P[i] & todo)); plan.append(every[i]); todo -= P[i]
+    return plan
+
+
+def differs(n, D):
+    """A value far from the server's default and from the value that `request` uses."""
+    return next((v for v in (OTHER[n], THIRD[n]) if abs(v - D[n]) > 0.25 * abs(v - (n == "repetition_penalty"))), THIRD[n])
+
+
+def fill(c, D, picks, known, few=False):
+    """Turn a combination into what is sent and what must therefore hold."""
+    e, who, value, near, mode = c; neutral = {n: (-1 if n == "top_k" else v) for n, v in API.items() if n != value}; sent = {} if who == "differs" else dict(neutral)
+    if mode == "greedy": sent["temperature"] = 0
+    if value in API and who != "default": sent[value] = STRONG[value] if who == "request" else differs(value, D) if who == "differs" else 0 if value == "temperature" else API[value]
+    if value in LISTS: sent[value] = picks[value + ("_greedy" if value == "logit_bias" and mode == "greedy" else "")]
+    if mode == "sampled" and who == "request" and value not in ("temperature", "top_p", "top_k", "min_p"): sent["temperature"] = 0.5      # not 1, so that the order of penalties and temperature shows
+    if value == "top_k" and who == "default" and D["top_k"] > SHOWN: sent["temperature"] = 1.5      # a row shows only 20 tokens; when it is hot, tokens outside the row come far more often without this top_k
+    return dict(endpoint=e, who=who, value=value, near=near, mode=mode, sent=sent, p=holds(sent, D, picks, known), n=FEW[mode] if few else N[mode], length=BUDGET + SLACK + 12 if value == "thinking_token_budget" else MIN + 20 if value == "min_tokens" else LENGTH[mode])
+
+
+def holds(sent, D, picks, known):
+    """The values that must hold for a request: what was sent, else the server's default, else the engine's own."""
+    p = {**NOTHING, **known, **(D or API), **{n: v for n, v in sent.items() if n in API}}; p["top_k"] = max(p["top_k"], 0)
+    if p["temperature"] == 0: p.update(top_p=1.0, top_k=0, min_p=0.0)           # greedy: vLLM drops the filters
+    if "allowed_token_ids" in sent: p["allowed"] = frozenset(sent["allowed_token_ids"])
+    if "bad_words" in sent: p["bad"] = tuple(tuple(x) for x in picks["bad_words_tokens"])
+    if "logit_bias" in sent: p["bias"] = {int(t): b for t, b in sent["logit_bias"].items()}
+    if "min_tokens" in sent: p["min_tokens"] = sent["min_tokens"]
+    if "thinking_token_budget" in sent: p["budget"] = sent["thinking_token_budget"]
+    return p
+
+
+def neighbours(picks, D, known):
+    """The requests with other values that run beside the plan. They send everything, and are judged too."""
+    full = {n: (-1 if n == "top_k" else v) for n, v in API.items()}
+    rows = [("completions", dict(temperature=0, repetition_penalty=1.4)), ("chat", dict(temperature=0.3, top_k=3)), ("completions", dict(temperature=1.5, min_p=0.25)), ("chat", dict(presence_penalty=1.5, frequency_penalty=0.9)),
+            ("completions", dict(allowed_token_ids=picks["allowed_token_ids"][::2])), ("completions", dict(seed=7)), ("chat", dict(top_p=0.5, logit_bias=picks["logit_bias"])), ("completions", dict(temperature=0, bad_words=picks["bad_words"]))]
+    return [dict(endpoint=e, who="request", value=" and ".join(new), near="-", mode="greedy" if new.get("temperature") == 0 else "sampled", sent={**full, **new}, p=holds({**full, **new}, D, picks, known), n=5, length=70) for e, new in rows]
+
+
+# ---------------------------------------------------------------- the server
+
+class Refused(Exception):
+    """The server answered with an error instead of a wrong token. That is not a defect, but clients should know."""
+
+
+class NoRows(RuntimeError):
+    """The server gives no log-probabilities, so only the text can be judged."""
+
+
+class Server:
+    def __init__(self, url, model=None, engine=None):
+        self.url = url.rstrip("/")
+        models = self.get("/v1/models")["data"][0]
+        self.model = model or models["id"]
+        self.engine, self.version = (engine, "unknown") if engine else self.find_out(models.get("owned_by", ""))
+
+    def find_out(self, owner):
+        for path in ("/server_info", "/get_server_info"):
+            try:
+                info = self.get(path)
+                if owner == "sglang" or "mem_fraction_static" in info: return "sglang", str(info.get("version", "unknown"))
+            except Exception: pass
+        if owner == "sglang": return "sglang", "unknown"
+        try: return "vllm", self.get("/version")["version"]
+        except Exception: raise RuntimeError("this is neither a vLLM nor an SGLang server that shows its version; name it with --engine")
+
+    def headers(self):
+        key = os.environ.get("ANSWERCHECK_API_KEY")
+        return {"Content-Type": "application/json", **({"Authorization": "Bearer " + key} if key else {})}
+
+    def get(self, path, read=json.loads):
+        return read(urllib.request.urlopen(urllib.request.Request(self.url + path, headers=self.headers()), timeout=300).read())
+
+    def post(self, path, body):
+        try: return json.loads(urllib.request.urlopen(urllib.request.Request(self.url + path, json.dumps(body).encode(), self.headers()), timeout=3600).read())
+        except urllib.error.HTTPError as e:
+            text = e.read().decode(errors="replace")[:300]
+            if e.code in (400, 422): raise Refused(text)
+            raise RuntimeError(f"the server answered {e.code}: {text}")
+
+
+class Client(Server):
+    """The server over HTTP."""
+
+    def play(self, jobs):
+        """jobs: [(seconds until it starts, path, body)]. Answers in the same order; an exception stands for a refused request."""
+        t0 = time.time()
+
+        def one(job):
+            time.sleep(max(0.0, t0 + job[0] - time.time()))
+            try: return self.post(job[1], job[2])
+            except Exception as e: return e
+        if not jobs: return []
+        with ThreadPoolExecutor(len(jobs)) as pool: return list(pool.map(one, jobs))
+
+    def model_files(self):
+        """generation_config.json of the model, if the server names a folder that can be read here."""
+        root = self.get("/v1/models")["data"][0].get("root") or ""; read = lambda f: json.load(open(os.path.join(root, f), encoding="utf-8"))
+        try: conf = read("generation_config.json")
+        except OSError: return None
+        try: x = read("config.json"); return dict(conf, vocab_size=x.get("vocab_size") or x.get("text_config", {}).get("vocab_size"))
+        except OSError: return conf
+
+
+class Asker:
+    """Builds the requests, sends them in waves, reads the answers."""
+
+    def __init__(self, server, prompts):
+        self.s = server; self.prompts = prompts; self.count = 0; self.ids = {}; self.text = {}; self.tick = 0.02; self.log = []; self.room = 10 * ONCE; self.turn = 0; self.extra = []
+
+    def words(self, i, short=False): return [dict(role="user", content="Answer with the single word yes." if short else "Write a very strange short story around this, with unusual words: " + self.prompts[i % len(self.prompts)])]
+
+    def prompt_ids(self, i, short=False, think=False):
+        key = (i if not short else 0, short, think)
+        if key not in self.ids: self.ids[key] = self.s.post("/tokenize", dict(model=self.s.model, messages=self.words(i, short), chat_template_kwargs=dict(enable_thinking=think)))["tokens"]
+        return self.ids[key]
+
+    def names(self, ids):
+        """The text of single tokens; Responses names tokens by text."""
+        for t in ids:
+            if t not in self.text: self.text[t] = self.s.post("/detokenize", dict(model=self.s.model, tokens=[t]))["prompt"]
+        return {t: self.text[t] for t in ids}
+
+    def build(self, c, start, stagger):
+        """The requests of one group: [(job, [what each answer needs])]. stagger: seconds between two starts."""
+        out = []; short = c["value"] == "min_tokens"; think = c["value"] == "thinking_token_budget"; size = 4 if c["endpoint"] == "batch" else 1; e = c["endpoint"]
+        for k in range(0, c["n"], size):
+            self.count += 1; name = f"path-{self.count:05d}"; which = [self.count * 7 + j for j in range(size)]; length = c["length"] if short or think else round(c["length"] * (0.7 + 0.3 * k / max(c["n"] - size, 1)))
+            b = dict(model=self.s.model, request_id=name, **c["sent"], ignore_eos=not short)
+            if "seed" in b: b["seed"] = 1000 * self.count                       # two requests with the same seed would draw the same noise
+            if e == "completions": b.update(prompt=self.prompt_ids(which[0], short, think), max_tokens=length, logprobs=SHOWN, return_tokens_as_token_ids=True)
+            elif e == "responses": b.update(input=self.words(which[0], short)[0]["content"], max_output_tokens=length, top_logprobs=SHOWN, include=["message.output_text.logprobs"], store=False)
+            else: M = [self.words(i, short) for i in which]; b.update(messages=M if e == "batch" else M[0], max_completion_tokens=length, logprobs=True, top_logprobs=SHOWN, return_tokens_as_token_ids=True)
+            if e != "completions": b["chat_template_kwargs"] = dict(enable_thinking=think)
+            out.append(((start + k * stagger, ENDPOINTS[e], b), [dict(id=name + (f"_{j}" if size > 1 else ""), prompt=self.prompt_ids(i, short, think), cut=e != "completions", length=length) for j, i in enumerate(which)]))
+            self.log.append(dict(id=name, **{k: c[k] for k in ("endpoint", "who", "value", "near", "mode")}, group=c.get("group"), sent=c["sent"], declared={n: c["p"][n] for n in API}))
+        return out
+
+    def read(self, e, r, metas):
+        """The answers of one response, as examine() reads them."""
+        if isinstance(r, Exception): raise r
+        token = lambda x: int(x[9:]) if x.startswith("token_id:") else x; own = lambda x: [token(x["token"]), x["logprob"], [[token(t["token"]), t["logprob"]] for t in x["top_logprobs"]]]
+        if e == "completions": A = [([[token(t), x, [[token(k), v] for k, v in top.items()]] for t, x, top in zip(c["logprobs"]["tokens"], c["logprobs"]["token_logprobs"], c["logprobs"]["top_logprobs"])], c["finish_reason"]) for c in r["choices"]]
+        elif e == "responses": A = [([own(x) for o in r["output"] for c in o.get("content") or [] for x in c.get("logprobs") or []], "length" if r.get("status") == "incomplete" else "stop")]
+        else: A = [([own(x) for x in c["logprobs"]["content"]], c["finish_reason"]) for c in sorted(r["choices"], key=lambda c: c["index"])]
+        used = (r.get("usage") or {}).get("output_tokens" if e == "responses" else "completion_tokens"); whole = used is None or used == sum(len(x) for x, _ in A)
+        return [dict(m, steps=x, finish=f, whole=whole) for (x, f), m in zip(A, metas)]
+
+    def rounds(self, near, cells, beside):
+        """The same for a server that runs only a few requests at a time (--at-once): rounds that fit, half of each for the plan and half for the neighbours, which take turns. Otherwise they would wait in the queue and not run beside each other."""
+        if self.room >= ONCE: return self.wave(near, cells, beside)
+        size = max(self.room if near == "alone" else self.room // 2, 4)
+        for c in cells:
+            for k in range(0, c["n"], size):
+                mates = [dict(beside[(self.turn + j) % len(beside)], n=1) for j in range(self.room - size)] if beside and near != "alone" else []; self.turn += len(mates)
+                part = {**{x: v for x, v in c.items() if x not in ("answers", "refused")}, "n": min(size, c["n"] - k)}; self.wave(near, [part], mates)
+                if "refused" in part: c["refused"] = part["refused"]; break
+                c.setdefault("answers", []).extend(part.get("answers", []))
+
+    def wave(self, near, cells, beside):
+        """One wave: the groups of the plan, and requests with other values that start earlier, end earlier or join later. Fills c["answers"] or c["refused"] of each group."""
+        long = max(c["length"] for c in cells) * self.tick; jobs = []; r = random.Random(self.count)
+        def add(c, start, stagger): jobs.extend((c, j, m) for j, m in self.build(c, start, stagger))
+        for c in cells: add(c, dict(alone=0, early=0.25, end=0.15, late=0)[near] * long, 0.02 * long / c["n"])
+        for f in beside if near != "alone" else []:
+            name = f"{f['group']}-{near}"; target = next((x for x in self.extra if x["group"] == name), None) or dict(f, group=name)
+            if target not in self.extra: self.extra.append(target)
+            g = dict(f, group=name, length=max(6, round(max(c["length"] for c in cells) * dict(early=1.6, end=r.choice([0.3, 0.45, 0.6]), late=0.6)[near])))
+            for j, m in self.build(g, (0.1 + 0.5 * r.random()) * long if near == "late" else 0, 0.03 * long): jobs.append((target, j, m))
+        for (c, job, metas), a in zip(jobs, self.s.play([j for _, j, _ in jobs])):
+            try: x = self.read(c["endpoint"], a, metas); c.setdefault("answers", []).extend(x)
+            except Refused as x: c["refused"] = "refused: " + str(x)[:200]
+            except Exception as x: c["refused"] = f"{type(x).__name__}: {str(x)[:200]}"
+
+
+# ---------------------------------------------------------------- before the plan: what this server offers
+
+def prepare(ask, D, conf, given=None):
+    """Plain answers to choose tokens that matter, the end tokens, the thinking marks, and which endpoints give rows. Returns (picks, known, budget possible, endpoints, lines "not tested", reference answers, refused pairs of endpoint and value)."""
+    s = ask.s; lost = []; plain = {n: (-1 if n == "top_k" else v) for n, v in API.items()}; base = dict(who="request", value="nothing", near="alone", mode="greedy", sent=dict(plain, temperature=0), p={}, length=48); base["p"] = holds(base["sent"], D, {}, {})
+    good = []
+    for e in ENDPOINTS:
+        c = dict(base, endpoint=e, n=4, length=12, group="look"); ask.wave("alone", [c], []); rows = [a for a in c.get("answers", []) if a["steps"] and a["steps"][0][2]]
+        if rows: good.append(e)
+        else: lost.append(f"{e}: {c.get('refused', 'no log-probabilities returned')}")
+    if "completions" not in good: raise NoRows("this server returns no log-probabilities: " + "; ".join(lost))
+    c = dict(base, endpoint="completions", n=24, group="look"); t = time.time(); ask.wave("alone", [c], []); ask.tick = min(max((time.time() - t) / 48 / math.ceil(24 / ask.room), 0.002), 0.05) if isinstance(s, Client) else getattr(s, "tick", 0.02); ref = c["answers"]
+    known = dict(ends=(), all_ends=False); ends = (conf or {}).get("eos_token_id")
+    if ends is not None: known = dict(ends=tuple(ends if isinstance(ends, list) else [ends]), all_ends=True)
+    mass = Counter()
+    for a in ref:
+        for _, _, top in a["steps"]:
+            for x, lp in top: mass[x] += math.exp(lp)
+    known["vocabulary"] = (conf or {}).get("vocab_size") or 1 + max((t for t in mass if isinstance(t, int)), default=0)
+    order = [t for t, _ in mass.most_common(600) if t not in known["ends"]]; text = {}
+
+    def single(word):
+        try: x = [s.post("/tokenize", dict(model=s.model, prompt=w, add_special_tokens=False))["tokens"] for w in (word, " " + word)]
+        except Exception: return None
+        return x if len(x[0]) == len(x[1]) == 1 and x[0] != x[1] else None
+    picks = given
+    if not picks:
+        bad = []; ids = []
+        for t in order[:80]:
+            w = ask.names([t])[t].strip()
+            if w.isascii() and w.isalpha() and w not in bad:
+                x = single(w)
+                if x: bad.append(w); ids += x
+            if len(bad) == 4: break
+        free = [t for t in order[:40] if [t] not in ids]
+        picks = dict(allowed_token_ids=sorted(order[:400:2]), bad_words=bad, bad_words_tokens=ids, logit_bias={str(free[0]): -100, str(free[1]): -100, str(free[2]): -2}, logit_bias_greedy={str(free[0]): -100, str(free[1]): -3, str(free[3]): 4}, min_tokens=MIN, thinking_token_budget=BUDGET)
+    marks = [s.post("/tokenize", dict(model=s.model, prompt=x, add_special_tokens=False))["tokens"] for x in ("<think>", "</think>")]; budget = False
+    if [len(x) for x in marks] != [1, 1]: lost.append("thinking_token_budget: <think> and </think> are not single tokens of this model")
+    else:
+        known["think"] = (marks[0][0], marks[1][0]); c = dict(base, endpoint="completions", n=2, length=8, value="thinking_token_budget", sent=dict(base["sent"], thinking_token_budget=BUDGET), group="look"); ask.wave("alone", [c], []); budget = "answers" in c
+        if not budget: lost.append("thinking_token_budget: " + c["refused"])
+        elif not any(known["think"][0] in [x[0] for x in a["steps"]] for a in c["answers"]): budget = False; lost.append("thinking_token_budget: the model does not start its answers with <think>")
+    closed = set()
+    if "responses" in good:                                                     # some tokenizers drop the space before a word: then two tokens have the same text, and the penalties cannot be followed by text
+        x = ask.prompt_ids(0, True); names = ask.names(x)
+        if s.post("/detokenize", dict(model=s.model, tokens=x))["prompt"] != "".join(names[t] for t in x):
+            lost.append("responses, penalties: it names tokens by their text, and with this tokenizer different tokens have the same text")
+            if D and any(D[n] != API[n] for n in PENALTIES): good.remove("responses")
+            else: closed |= {("responses", n) for n in PENALTIES}
+    every = [(e, v) for e in good for v in (*API, *LISTS) if legal((e, "request", v, "alone", "sampled"), D, budget, closed)]; cells = [dict(fill((e, "request", v, "alone", "sampled"), D, picks, known), n=1, group="look") for e, v in every]; [c.update(length=4) for c in cells if c["value"] not in ("min_tokens", "thinking_token_budget")]
+    for i in range(0, len(cells), min(ask.room, ONCE)): ask.wave("alone", cells[i:i + min(ask.room, ONCE)], [])      # one short request for each value at each endpoint: a value that is refused takes no place in the plan
+    for (e, v), c in zip(every, cells):
+        if c.get("refused", "").startswith("refused"): closed.add((e, v)); lost.append(f"{e}, {v}: {c['refused']}")
+    return picks, known, budget, good, lost, ref, closed
+
+
+def scale(ask, ref):
+    """How large are the scores before normalization? A repetition penalty q turns the best token s into second place when (lp_s + c) / q < lp_u + c. One-token greedy requests with rising q find that point, in two rounds, the second between the two values of the first.
+    (least, most, middle) size of the best score, with a factor of FACTOR on both sides; without any such point the widest range that makes sense."""
+    at = []; plain = {n: (-1 if n == "top_k" else v) for n, v in API.items()}
+
+    def one_row(y):
+        """(the token that came, its row best first) of a one-token answer."""
+        if isinstance(y, Exception): return None
+        l = y["choices"][0]["logprobs"]; return int(l["tokens"][0][9:]), sorted(((int(k[9:]), v) for k, v in l["top_logprobs"][0].items()), key=lambda x: -x[1])
+    for i, a in product((9, 15, 21, 27, 33, 39, 45), ref):
+        if i >= len(a["steps"]) or len(at) >= 24: continue
+        out = [x[0] for x in a["steps"][:i]]; S = shown(a["steps"][i], a["cut"]); old = set(out) | set(a["prompt"]); u = next((x for x in S if x[0] not in old), None)
+        if S[0][0] in old and u and u[1] > -4 and S[0][1] - u[1] > 0.3: at.append(dict(ids=a["prompt"] + out, low=1.0, high=None, R=(1.02, 1.05, 1.1, 1.18, 1.3, 1.6, 2.2)))
+    for turn in (0, 1):
+        jobs = [(0, ENDPOINTS["completions"], dict(model=ask.s.model, prompt=x["ids"], max_tokens=1, logprobs=SHOWN, return_tokens_as_token_ids=True, ignore_eos=True, **dict(plain, temperature=0, repetition_penalty=round(q, 5)))) for x in at for q in x["R"]]
+        answers = iter([x for i in range(0, len(jobs), ONCE) for x in ask.s.play(jobs[i:i + ONCE])])
+        for x in at:
+            came = [(q, one_row(y)) for q, y in zip(x["R"], answers)]; came = [(q, *y) for q, y in came if y]
+            if came and "s" not in x:                                           # the scores of this very request, not those of the answer it continues
+                S = came[0][2]; u = next((v for t, v in S if t not in x["ids"]), None)
+                if S[0][0] in x["ids"] and u is not None and S[0][1] - u > 0.3: x.update(s=S[0], u=u)
+            if "s" not in x: continue
+            flip = [q for q, t, _ in came if t != x["s"][0]]
+            if flip: x["high"] = min(flip); x["low"] = max([q for q, *_ in came if q < min(flip)] + [x["low"]])
+        at = [x for x in at if x["high"]]
+        for x in at: x["R"] = [x["low"] + (x["high"] - x["low"]) * k / 7 for k in range(1, 7)]
+    size = sorted(max((x["s"][1] - q * x["u"]) / (q - 1) + x["s"][1], 0.5) for x in at for q in [(x["low"] + x["high"]) / 2])      # (lp_s + c) = q (lp_u + c)
+    if len(size) < 3: return (2.0, 150.0, 20.0, 0)
+    return (size[0] / FACTOR, size[-1] * FACTOR, size[len(size) // 2], len(size))
+
+
+# ---------------------------------------------------------------- the verdict
+
+def add(x, y):
+    for k, v in y.items(): x[k] = v if k not in x else [a + b for a, b in zip(x[k], v)] if k in ("logs", "names", "against", "fit") else x[k] + v
+    return x
+
+
+def in_text(c, ask):
+    """The declared values of a Responses group with tokens named by their text, as its rows name them."""
+    q = lambda p: {**p, "bias": {names[t]: b for t, b in p["bias"].items()}, "allowed": None if p["allowed"] is None else frozenset(), "bad": (), "ends": tuple(names.get(t, t) for t in p.get("ends", ())), "think": tuple(names[t] for t in p["think"]) if p.get("think") else None}
+    ids = {t for p in [c["p"]] + [u for _, u in c["U"]] for t in p["bias"]} | {t for a in c["answers"] for t in a["prompt"]} | set(c["p"].get("think") or ()); names = ask.names(ids)
+    c["p"] = q(c["p"]); c["U"] = [(w, q(u)) for w, u in c["U"] if u["allowed"] is None and not u["bad"]]
+    for a in c["answers"]: a["prompt"] = [names[t] for t in a["prompt"]]
+
+
+def judge(c, D, others, ask, size, run):
+    """All answers of one group, against the declared values and the rest."""
+    c.setdefault("U", rivals(c["p"], D or API, others)); A = c["answers"]; c["not"] = None
+    if any(isinstance(x[0], str) for a in A for x in a["steps"][:1]) and not any(isinstance(t, str) for a in A for t in a["prompt"][:1]): in_text(c, ask)
+    late = not all(a["whole"] for a in A) and (any(c["p"][n] != API[n] for n in PENALTIES) or c["value"] in ("min_tokens", "thinking_token_budget"))
+    if late or not any(a["steps"] for a in A): c["not"] = "the rows do not cover the whole answer" if late else "no rows came back"; return
+    n = len(A); greedy = c["mode"] == "greedy"
+    for U in ([], c["U"]) if greedy else (c["U"],):                             # greedy: the other explanations are looked at only after a contradiction
+        c["R"] = {}
+        for x in run(examine, A, [c["p"]] * n, [U] * n, [size] * n, [greedy] * n): add(c["R"], x)
+        if greedy and not c["R"]["bad"] and not enough(c["R"]): break
+
+
+def bar(groups): return math.log10(max(BAR, SURE * groups / PART["rows"]))
+
+
+def enough(R): return len({(x["token"], json.dumps(sorted(x["row"], key=str))) for x in R["weak"]}) >= AGREE      # equal greedy answers count once
+
+
+def mean_e(logs, weights=None): top = max(logs); return top + math.log(sum(math.exp(x - top) * w for x, w in zip(logs, weights or [1 / len(logs)] * len(logs))))
+
+
+def evidence(R):
+    """log10 of the three evidences against the declared values: other values explain the tokens better; the places do not fit, over all answers; or in one answer alone (the mean over the answers)."""
+    return [0.0] * 3 if not R["used"] else [mean_e(x) / math.log(10) for x in (R["logs"], R["fit"], [e for e, _, _ in R["each"]])]
+
+
+def together(E): return mean_e([x * math.log(10) for x in E], WEIGHTS) / math.log(10)      # their weighted mean, so that all three share one bar
+
+
+def told(R, E, groups):
+    """(what was seen, True if only the fit speaks). Other values are named only if they alone would pass the bar, or are the strongest of the three."""
+    if E[0] >= min(bar(groups), max(E)): return f"other values explain the tokens 10^{E[0]:.1f} times better than the declared ones", False
+    e, i, who = max(R["each"]); where = f"in request {who} alone" if E[2] > E[1] else "over all answers"; i = i if E[2] > E[1] else max(range(PLACES), key=R["fit"].__getitem__)
+    return f"the tokens do not come as often as their chances say, {where} (goodness of fit, 10^{max(E[1:]):.1f} to 1; most of all, {in_words(i)})", True
+
+
+def named(bad): x, n = Counter(b["name"] for b in bad).most_common(1)[0]; return x if 2 * n > len(bad) else ""
+
+
+def verdict(c, groups):
+    """("wrong" | "again" | "right", what was seen, what the server seems to have applied, an example)."""
+    R = c["R"]; bad = R["bad"] + (R["weak"] if enough(R) else []); names = [w for w, _ in c["U"]]
+    if c["mode"] == "greedy":
+        if not bad: return "right", "", "", None
+        X = [(x, w, u) for (w, u), x in zip(c["U"], R["against"])]; still = [x for x in X if x[2]["temperature"] == 0]; X = still if min((x[0] for x in still), default=len(bad)) < len(bad) else X      # sampling explains nearly any token, so greedy explanations go first
+        best = min((x for x, _, _ in X), default=1); fits = [(w, u) for x, w, u in X if x == best and best < len(bad)]; free = any(all(u[n] == API[n] for n in PENALTIES) for _, u in fits)
+        what = "; ".join(w for w, _ in fits[:3]) + ("" if best == 0 else f" (explains all but {best} rows)") if fits else "nothing that was tried"; what = named(bad) or what
+        return "wrong", f"{len(bad)} of {R['used']} judged tokens contradict the declared values" + (", and all of them fit without any penalty" if free and best == 0 and any(c["p"][n] != API[n] for n in PENALTIES) else ""), what, bad[0]
+    # "was ignored" is the first explanation of a list or a length; others must be clearly better
+    E = evidence(R); e = together(E); score = [a + b + math.log(SURE) * (w in IGNORED.values()) for a, b, w in zip(R["logs"], R["names"], names)]; i = max(range(len(names)), key=score.__getitem__); c["parts"] = E; c["evidence"] = round(e, 1); seen, only = told(R, E, groups); what = names[i] if (R["names"][i] > -6 * len(bad) if bad else R["logs"][i] > math.log(SURE)) else "nothing that was tried explains it"
+    if bad: return "wrong", f"{len(bad)} of {R['rows']} tokens cannot come with the declared values", named(bad) or what, bad[0]
+    never = [k for k, q in R["due"].items() if not R["came"][k] and q > NEVER + math.log(groups)]
+    if never: k = max(never, key=R["due"].get); return "wrong", f"{'token ' if isinstance(k, int) else ''}{k} is allowed, but never came; a right server does that once in 10^{R['due'][k] / math.log(10):.0f} times", what, None
+    if only: what = "no value that was tried explains it"
+    return "wrong" if e >= bar(groups) else "again" if e >= math.log10(DOUBT) else "right", seen, what, None
+
+
+def lonely(c, groups):
+    """Is the group accused only by tokens that cannot come, all of them in one answer, and judged by their text, or, with penalties, fewer than AGREE of them? Such an accusation has to show again in fresh requests: a mistake in
+    following one answer would look the same. Tokens outside a list or an early end need no such care."""
+    if c["state"] != "wrong" or not c.get("R"): return False
+    bad = c["R"]["bad"] + (c["R"]["weak"] if enough(c["R"]) else []); follows = any(isinstance(b["token"], str) for b in bad) or len(bad) < AGREE and any(c["p"][n] != API[n] for n in PENALTIES)
+    return bool(bad) and follows and not any(b["name"] for b in bad) and len({b["id"] for b in bad}) == 1 and (c["mode"] == "greedy" or together(evidence(c["R"])) < bar(groups))
+
+
+def text(c): return (f"{c['endpoint']}, {c['value']} {WHO[c['who']]} ({c['mode']}), {NEAR[c['near']]}" if c["near"] != "-" else f"{c['endpoint']}, {c['value']} set by the request ({c['mode']}), as a neighbour of groups with other values, " + dict(early="starting before them and ending after them", end="starting before them and ending first", late="joining later")[c["group"].split("-")[1]])
+
+
+def common(groups):
+    """Which choices do the wrong groups share?"""
+    bad, ok = ([c for c in groups if c["state"] == x and c["near"] != "-"] for x in ("wrong", "right")); out = []
+    for k in ("endpoint", "who", "value", "near", "mode"):
+        for v in dict.fromkeys(c[k] for c in bad):
+            a, b = sum(c[k] == v for c in bad), sum(c[k] == v for c in ok)
+            if a >= 2 and a > b and len({c[k] for c in ok}) > 1: out.append(f"{k} {v}: {a} of {a + b} groups wrong; {len(bad) - a} of {len(bad) + len(ok) - a - b} elsewhere")
+    return out
+
+
+def in_waves(cells):
+    """[(neighbours, groups that run together)]: a group that must be alone is alone; of the others, at most ONCE answers at a time."""
+    out = [("alone", [c]) for c in cells if c["near"] == "alone"]
+    for near in ("early", "end", "late"):
+        w = [[]]
+        for c in sorted((c for c in cells if c["near"] == near), key=lambda c: c["mode"]): w = w + [[]] if sum(y["n"] for y in w[-1]) + c["n"] > ONCE else w; w[-1].append(c)
+        out += [(near, y) for y in w if y]
+    return out
+
+
+def repeat(ask, groups, beside, D, picks, known, others, size, run):
+    """Fresh requests for the undecided groups, up to ROUNDS in all, and once for the accused ones. An accusation stays, whatever the repeat says, unless it rests on one answer alone (lonely()); both go into the report."""
+    for c in groups:
+        if lonely(c, len(groups)): c["state"] = "again"; c["seen"] += ", all in one answer"; c["rounds"] = [("again", c["seen"], c["what"])]
+    for turn in range(2, ROUNDS + 1):
+        accused = [c for c in groups if c["state"] == "wrong" and turn == 2 and c["value"] != "use_beam_search"]; todo = [c for c in groups if c["state"] == "again"] + accused[:REPEATED]; new = []
+        for c in accused[REPEATED:]: c["rounds"].append(("", f"not repeated: more than {REPEATED} groups are wrong", ""))
+        for c in todo:                                                          # a neighbour that started earlier now stands beside requests that join later, and the other way round
+            near = c["near"] if c["near"] != "-" else dict(early="late", end="late", late="early")[c["group"].split("-")[1]]
+            new.append({**{k: c[k] for k in ("endpoint", "who", "value", "mode", "sent", "length", "group")}, "near": near, "n": c["n"] if c["near"] != "-" else min(len(c["answers"]), 24), "p": holds(c["sent"], D, picks, known)})
+        ask.extra = []                                                          # the neighbours of this round are not judged
+        for near, cells in in_waves(new): ask.rounds(near, cells, beside)
+        for c, n in zip(todo, new):
+            if "refused" not in n: judge(n, D, others, ask, size, run)
+            if "refused" in n or n["not"]:
+                c["rounds"].append(("", "no answer: " + (n.get("refused") or n["not"]), "")); c["state"] = "right" if c["state"] == "again" else c["state"]; c["seen"] = c["seen"] if c["state"] == "wrong" else "suspicious (" + c["seen"] + "), but the repeat got no answer"; continue
+            v = verdict(n, len(groups)); c["rounds"].append(v[:3]); c["answers"] += [dict(a, round=turn) for a in n["answers"]]
+            if c["state"] == "wrong": continue
+            if v[0] != "wrong" and c["mode"] == "greedy": c.update(state="right", seen=f"suspicious ({c['seen']}), but not when asked again: not counted"); continue
+            c["parts"] = P = list(map(plus, c.get("parts", [0.0] * 3), n.get("parts", [0.0] * 3))); both = together(P); c["evidence"] = round(both, 1); only = P[0] < min(bar(len(groups)), max(P))      # each of the three evidences is multiplied over the rounds
+            if v[0] == "wrong": c["state"], c["seen"], c["what"], c["example"] = v
+            elif both >= bar(len(groups)): c.update(state="wrong", seen=f"{'the tokens do not come as often as their chances say (goodness of fit)' if only else 'other values explain the tokens better than the declared ones'}, 10^{both:.1f} to 1 in {turn} rounds together", what="no value that was tried explains it" if only else c["what"])
+            elif both < math.log10(DOUBT) or turn == ROUNDS: c.update(state="right", seen=f"suspicious ({'; '.join(x[1] for x in c['rounds'])}): 10^{both:.1f} in all, not counted")
+
+
+def check(server, prompts, D, conf, out, picks=None, run=map, say=print, room=None, words=None, seed=1):
+    """words: a function that asks and judges the part without log-probabilities, given the defaults; it runs while the rows are judged."""
+    t0 = time.time(); ask = Asker(server, prompts); ask.seed = seed; ask.room = room or ask.room; few = ask.room < ONCE
+    if D is None and conf is not None: D = {k: v for k, v in conf.items() if k in API and v is not None}; say(f"the server's defaults, from the model: {D}")
+    D = None if D is None else {**API, **D}; 
+    try: picks, known, budget, good, lost, ref, closed = prepare(ask, D, conf, picks)
+    except NoRows as x:
+        if not words: raise
+        T = words(D); return write(server, [], [], (0, 0, 0, 0), ask, None, D, out, 0, time.time() - t0, say, T, str(x))
+    size = scale(ask, ref); say(f"plain answers: {time.time() - t0:.0f} s, {ask.tick * 1000:.0f} ms a token; best scores {size[0]:.0f} to {size[1]:.0f} from {size[3]} points")
+    if D is None: lost.append("values left out: the server's defaults are not known (give --defaults)")
+    plan = [dict(fill(c, D, picks, known, few), group=f"g{i}") for i, c in enumerate(pairwise(D, budget, good, closed, seed))]; beside = [dict(f, group=f"n{i}") for i, f in enumerate(neighbours(picks, D, known))]
+    beside = [f for f in beside if f["endpoint"] in good and not any((f["endpoint"], v) in closed for v in f["value"].split(" and "))]; others = [f["p"] for f in beside]; say(f"plan: {len(plan)} groups, {sum(c['n'] for c in plan)} answers")
+    waves = in_waves(plan)
+    for i, (near, cells) in enumerate(waves): ask.rounds(near, cells, beside); i % 5 or say(f"wave {i + 1} of {len(waves)}: {near}, {time.time() - t0:.0f} s")
+    groups = plan + ask.extra; asked = time.time() - t0
+
+    def first():
+        for c in groups:
+            if "answers" in c: judge(c, D, others, ask, size, run)
+            c["state"], c["seen"], c["what"], c["example"] = ("not tested", c["refused"], "", None) if "refused" in c else ("not tested", c["not"], "", None) if c["not"] else verdict(c, len(groups)); c["rounds"] = [(c["state"], c["seen"], c["what"])]
+    with ThreadPoolExecutor(1) as aside: judged = aside.submit(first); T = words(D) if words else None; judged.result()
+    say(f"judged: {time.time() - t0:.0f} s")
+    beam(ask, good, picks, known, groups, lost)                                 # before the repeats, so that two servers get the same requests here
+    repeat(ask, groups, beside, D, picks, known, others, size, run)
+    for c in groups:
+        if "R" in c and c["state"] == "right" and c["mode"] == "greedy" and c["R"]["tells"] == 0 and (c["value"] in PENALTIES or c["value"] in ("logit_bias", "bad_words", "allowed_token_ids")) and c["who"] in ("request", "differs") and c["near"] != "-": lost.append(f"{text(c)}: no row where the value matters")
+    lost += [f"{text(c)}: {c['seen']}" for c in groups if c["state"] == "not tested"] + ["responses: allowed_token_ids, bad_words and min_tokens (the endpoint has no such fields)"] * ("responses" in good) + ([f"top_k {D['top_k']} of the server: judged only by how often tokens outside the row come, because a row shows {SHOWN} scores: a top_k close to it would look the same"] if D and D["top_k"] > SHOWN else [])
+    return write(server, groups, lost, size, ask, picks, D, out, asked, time.time() - t0, say, T)
+
+
+def beam(ask, good, picks, known, groups, lost):
+    """Beam search: one beam is a greedy answer; with several, each token must be allowed and among the best 2 x beams + 1 of its row, and the beams must come best first."""
+    def one(e, width, allow):
+        base = {n: (-1 if n == "top_k" else v) for n, v in API.items()}; c = dict(endpoint=e, who="request", value="use_beam_search", near="alone", mode="greedy", group=f"beam-{e}-{width}", sent=dict(base, temperature=0, use_beam_search=True, **({"n": width} if width > 1 else {}), **({"allowed_token_ids": picks["allowed_token_ids"][::4]} if allow else {})), p={}, n=4, length=16)
+        c["p"] = holds(c["sent"], API, picks, known); jobs = ask.build(c, 0, 0); found = []; answers = []; c.update(U=[], state="right", seen="", what="", example=None)
+        for (_, _, b), r, m in zip([j for j, _ in jobs], ask.s.play([j for j, _ in jobs]), [m for _, m in jobs]):
+            try: X = ask.read(e, r, m * width)
+            except Exception as x: c.update(state="not tested", seen=f"beam search: {str(x)[:160] or type(x).__name__}"); break
+            answers += X; score = [sum(s[1] for s in a["steps"]) / max(len(a["steps"]), 1) for a in X]
+            for a in X:
+                for i, s in enumerate(a["steps"]):
+                    S = shown(s, a["cut"]); place = sum(x > s[1] + TOL for t, x in S if not allow or t in c["p"]["allowed"])
+                    if allow and s[0] not in c["p"]["allowed"]: found.append((a, i, s, "this token is not in allowed_token_ids"))
+                    elif place > (2 * width if width > 1 else 0): found.append((a, i, s, f"{place} tokens are better, with {width} beams"))
+            if len(X) != width: found.append((m[0], 0, ["", 0, []], f"{len(X)} answers for {width} beams"))
+            elif any(x < y - TOL for x, y in zip(score, score[1:])): found.append((X[0], 0, X[0]["steps"][0], f"the beams do not come best first: {[round(x, 3) for x in score]}"))
+        c["answers"] = answers
+        if c["state"] == "right" and not any(a["steps"] and a["steps"][0][2] for a in answers): c.update(state="not tested", seen="beam search returns no rows")
+        elif found and c["state"] == "right": a, i, s, why = found[0]; c.update(state="wrong", seen=f"beam search: {len(found)} contradictions", example=dict(id=a["id"], step=i, token=s[0], why=why, row=s[2]))
+        c["rounds"] = [(c["state"], c["seen"], "")]; return c
+    for e, width in product([e for e in ("completions", "chat") if e in good], (1, 3)):
+        c = one(e, width, width > 1); lists = width > 1
+        if c["state"] == "not tested" and lists: lost.append(f"{e}, beam search with allowed_token_ids: {c['seen']}"); lists = False; c = one(e, width, False)
+        if c["state"] == "wrong": c["rounds"] += one(e, width, lists)["rounds"]
+        groups.append(c)
+
+
+# ---------------------------------------------------------------- the part without log-probabilities
+
+def ask_text(server, prompts, D, room=100, seed=1):
+    """pathself2.py, as it is: about 100,000 tokens, 270 tests. SGLang, or a server that does not give the token numbers of a conversation: only its first part (pathself.py), each value left out against written out; for SGLang only
+    at the chat endpoint, because the others do not fill in the model's defaults or have no seed, which is no defect. A field that such a server does not have is never sent. Returns (report, everything needed to judge again)."""
+    try: import pathself as S, pathself2 as P
+    except ImportError as x: return dict(state="not judged", why=f"the Python package {x.name} is missing"), None
+    ours = server.engine == "sglang"; D = {n: v for n, v in (D or {}).items() if not ours or n not in PENALTIES[:2]}
+
+    def post(path, b):
+        t = time.time()
+        try: return json.loads(urllib.request.urlopen(urllib.request.Request(server.url + path, json.dumps(b).encode(), server.headers()), timeout=180).read())
+        except urllib.error.HTTPError as e: raise S.Refused(f"{e.code} {e.read()[:150].decode(errors='replace')}")
+        finally: getattr(server, "all", []).append((t, time.time()))
+
+    def careful(path, b):
+        if path == "/tokenize" and "messages" not in b: return dict(tokens=[])
+        if path == "/tokenize" or ours and path != ENDPOINTS["chat"] or "allowed_token_ids" in b: raise S.Refused("not asked: this server is " + ("SGLang" if ours else "one that does not give token numbers"))
+        return post(path, b)
+    small = ours
+    try:
+        if not ours:
+            try: post("/tokenize", dict(model=server.model, messages=[dict(role="user", content="a")], chat_template_kwargs=dict(enable_thinking=False)))["tokens"]
+            except (S.Refused, KeyError, TypeError): small = True
+        if small:
+            x = S.check(careful, server.model, prompts, D, 40000, room, seed); n = len(x["tests"]); keep = None; tests = [dict(test=z["test"], family="version 1", p=min(1.0, z["p"] * n), note=f"the odd one in {z['odd']} of {z['differ']} sets that differ, {z['sets']} asked") for z in x["tests"]]; ok = x["measured"]
+            skipped = [k for k in x["not_asked"] if "not asked: this server" not in k] + ["only values left out against written out" + (", at the chat endpoint of SGLang; it lacks allowed_token_ids, bad_words and batch chat, and its other endpoints do not fill in the model's defaults or have no seed" if ours else ": this server does not give the token numbers of a conversation")]
+        else: x, keep = P.check(post, server.model, prompts, D, room=room, seed=seed); tests = x["tests"]; ok = x["measured"] or not any(z["family"] == "version 1" for z in tests) and not x["missing"] and x["measured_families"]["pairs"] and x["lost"] <= 0.1 * sum(map(len, keep["lines"])); skipped = x["not_asked"]      # without defaults of its own there is nothing to leave out
+    except Exception as e: return dict(state="not judged", why=f"{type(e).__name__}: {str(e)[:200]}"), None
+    return dict(state="wrong" if x["accused"] else "right" if ok else "not judged", why="" if ok else f"too many requests without an answer: {'; '.join(skipped)[:200]}", tests=tests, bad=[z for z in tests if z["p"] <= S.LEVEL], lists=x["lists"], tokens=x["tokens"], seconds=x["seconds"], not_asked=skipped), keep
+
+
+# ---------------------------------------------------------------- the page: what was asked, what was applied
+
+ROWS = 14; NEVER_TESTED = "streaming, stop strings, structured output, tools, whether the log-probabilities themselves are right"
+
+
+class Timed(Client):
+    """Also notes when requests ran at each endpoint."""
+    def __init__(self, *x, **y): super().__init__(*x, **y); self.when = {}; self.run = None; self.all = []
+
+    def post(self, path, body):
+        t = time.time()
+        try: return super().post(path, body)
+        finally: self.when.setdefault(path, []).append((t, time.time())); self.all.append((t, time.time()))
+
+
+def silent(times, least=10):
+    """(seconds in all, the longest) of the times of at least 10 s in which requests waited and not one was answered."""
+    x = sorted((b, a) for a, b in times); low = math.inf; gaps = []
+    for i in range(len(x) - 1, -1, -1): low = min(low, x[i][1]); gaps.append(x[i][0] - max(low, x[i - 1][0] if i else -math.inf))
+    gaps = [g for g in gaps if g >= least]; return sum(gaps), max(gaps, default=0)
+
+
+def busy(times):
+    """Seconds in which at least one of these requests ran."""
+    total = end = 0.0
+    for a, b in sorted(times): total += max(b - max(a, end), 0.0); end = max(end, b)
+    return total
+
+
+def cut(text, n): return text if len(text) <= n else text[:n - 3] + "..."
+
+
+def some(words, most=4): words = list(dict.fromkeys(words)); return ", ".join(words[:most]) + (f" and {len(words) - most} more" if len(words) > most else "")
+
+
+def plain_rows(steps):
+    """Rows as the traffic part reads them. Texts become numbers that do not depend on which token came; two shown tokens with the same text cannot be told apart, so that row is left out."""
+    num = lambda t: zlib.crc32(t.encode()) if isinstance(t, str) else t; return [(num(t), {**{num(k): v for k, v in top}, num(t): own}) for t, own, top in steps if len({k for k, _ in top}) == len(top)]
+
+
+def reading(steps, p, shown_):
+    """The sums over values of one answer. shown_: chat, batch chat and Responses give 20 places with the returned token among them, so there only the best 19 are sure."""
+    global SHOWN
+    SHOWN = shown_
+    try: return examine_traffic(plain_rows(steps), p, "vllm", tries(p, "vllm"))[2]
+    finally: SHOWN = 20
+
+
+def heat(groups):
+    """The temperature alone, without filters: the nearby values of rivals() that the tokens still allow, or None. The chances are compared given that the token is among those shown, so both sides are exact, up to
+    LEAK for each row and 1% for rows with a little doubt: that much is taken off before a value counts as ruled out, 1,000 to 1."""
+    t = groups[0]["p"]["temperature"]; logs = Counter({t: 0.0}); rows = sum(c["R"]["used"] for c in groups)
+    for c in groups:
+        for (_, u), x in zip(c["U"], c["R"]["logs"]):
+            if u["temperature"] != t and all(u[k] == c["p"][k] for k in (*API, *NOTHING) if k != "temperature"): logs[u["temperature"]] += x
+    out = [v for v, x in logs.items() if x <= -math.log(SURE) - 0.011 * rows]; low = max((v for v in out if v < t), default=None); high = min((v for v in out if v > t), default=None); left = [v for v in logs if (low is None or v > low) and (high is None or v < high)]
+    return None if t == 1 or low is None and high is None else span(dict(allowed=(min(left), max(left)), beside=(low, high)), "temperature")
+
+
+def applied(groups, run):
+    """Which values the tokens of the right groups allow, for groups that use filters only: {(endpoint, who, value): in words}. Read by measure(), as in saved traffic; a description that never changes a verdict."""
+    global SHOWN
+    C = {}; out = {}
+    for c in groups:
+        p = c["p"]
+        if c["state"] == "right" and c["near"] != "-" and c["mode"] == "sampled" and p["temperature"] <= 1 and c["value"] in ("temperature", "top_p", "top_k", "min_p") and all(p[n] == API[n] for n in PENALTIES): C.setdefault((c["endpoint"], c["who"], c["value"]), []).extend((a["steps"], {n: p[n] for n in OFF}) for a in c["answers"] if a.get("round", 1) == 1)
+    jobs = [(s, p, 20 if k[0] == "completions" else 19) for k, X in C.items() for s, p in X]; parts = iter(list(run(reading, *zip(*jobs)))) if jobs else iter(())
+    for k, X in C.items():
+        SHOWN = 20 if k[0] == "completions" else 19; m = measure(None, X[0][1], "vllm", None, [next(parts) for _ in X]); SHOWN = 20; v = m["values"].get(k[2])
+        if k[2] == "temperature": out[k] = heat([c for c in groups if (c["endpoint"], c["who"], c["value"]) == k and c["state"] == "right" and c["near"] != "-"]) or "fits"; continue
+        out[k] = "fits" if not v or unmeasured(m) or m["open"] > m["tokens"] / 2 else "not clear" if not v["allowed"] or not v["allowed"][0] <= v["sent"] <= v["allowed"][1] else span(v, k[2])
+    return out
+
+
+def cell(groups, n, seen):
+    """One place of the table: what was applied to the groups of one endpoint that ask for the same value."""
+    bad = [c for c in groups if c["state"] == "wrong"]
+    if bad:
+        x = next(filter(None, (re.match(re.escape(n) + r" ([\d.e+-]+) \(", c["what"]) for c in bad)), None); return f"WRONG: {x[1]}" if x else "WRONG"
+    return seen.get((groups[0]["endpoint"], groups[0]["who"], n), "right") if any(c["state"] == "right" for c in groups) else "-"
+
+
+def power(x): return f"10^{round(x, 1) + 0.0:.1f}"
+
+
+def matrix(groups, D, when, seen):
+    """[(what, asked, [one cell for each endpoint])]"""
+    E = [e for e in ENDPOINTS if any(c["endpoint"] == e and c["state"] != "not tested" for c in groups)]; L = []; plan = [c for c in groups if c["near"] != "-"]
+    for n in (*API, *LISTS, "use_beam_search"):
+        main = any(c["value"] == n and c["who"] == "request" and c["state"] == "wrong" for c in plan)
+        for title, who in ((n, "request"), (n + ", another value", "differs"), (n + ", switched off", "off"), (n + ", left out", "default")):
+            G = [c for c in plan if c["value"] == n and c["who"] == who and c["state"] != "not tested"]; wrong = any(c["state"] == "wrong" for c in G)
+            if not G or who in ("off", "differs") and (main or not wrong) or who == "default" and D[n] == API[n] and not wrong: continue      # they are judged too; a line for each would not fit on the page
+            v = G[0]["sent"].get(n, D and D.get(n)); L.append((title, number(v) if n in API else f"{len(v)} entries" if isinstance(v, (list, dict)) else "" if v is True else str(v), [cell([c for c in G if c["endpoint"] == e], n, seen) for e in E]))
+    each = lambda f: [f([c for c in groups if c["endpoint"] == e]) for e in E]; most = lambda C: max((c["evidence"] for c in C if "evidence" in c), default=None)
+    L += [("groups wrong / judged", "", each(lambda C: f"{sum(c['state'] == 'wrong' for c in C)} / {sum(c['state'] != 'not tested' for c in C)}")), ("tokens that cannot come", "", each(lambda C: f"{sum(len(c['R']['bad']) for c in C if 'R' in c and c['state'] == 'wrong'):,}")),
+          ("highest evidence against", f"bar 10^{bar(len(groups)):.1f}", each(lambda C: "-" if most(C) is None else power(most(C)))), ("tokens", "", each(lambda C: f"{sum(len(a['steps']) for c in C for a in c.get('answers', [])):,}")),
+          ("seconds with requests", "", [f"{busy(when[ENDPOINTS[e]]):.0f}" if ENDPOINTS[e] in when else "-" for e in E])]
+    return E, L
+
+
+def sentence(groups):
+    """What is wrong, in one sentence, and then one line for each explanation."""
+    bad = [c for c in groups if c["state"] == "wrong"]; tested = [c for c in groups if c["state"] != "not tested"]
+    if not bad: return "Nothing wrong: the tokens fit the values that every judged request should get.", []
+    own = [c for c in bad if c["near"] != "-"] or bad; plan = [c for c in tested if c["near"] != "-"]; has = lambda k, C: list(dict.fromkeys(c[k] for c in C)); part = lambda k: set(has(k, own)) < set(has(k, plan)); who = set(has("who", own)); kinds = {}; [kinds.setdefault(c["what"], []).append(c) for c in own]; kinds = sorted(kinds.items(), key=lambda x: -len(x[1]))
+    where = [f"at {some(has('endpoint', own))}"] * part("endpoint") + [f"with {some(has('value', own))}"] * (part("value") and len(has("value", own)) < 4) + ["when the request leaves out " + ("the value" if who == {"default"} else "some values")] * (part("who") and who <= {"default", "differs"}) + ["when the request sets it"] * (part("who") and who <= {"request", "off"}) + ["only beside requests with other values"] * (part("near") and "alone" not in has("near", own))
+    what, C = kinds[0]; again = sum(c["rounds"][0][0] == c["rounds"][1][0] == "wrong" for c in bad if c["rounds"][1:]); far = lambda c: (len(c["R"]["bad"]) if "R" in c else 0, c.get("evidence", 0))
+    return f"WRONG: {len(bad)} of {len(tested)} groups of requests did not get the values they should" + (", " + ", ".join(where) if where else "") + ("; " + ("no value that was tried explains their tokens" if what.startswith(("no value", "nothing that")) else f"the server seems to have applied: {what}" if what else "what was applied instead is not clear") if 2 * len(C) >= len(own) else "; there is more than one explanation") + f". {again} of {min(len(bad), REPEATED)} were wrong again when repeated.", \
+        [cut(f"{x or 'not clear what was applied'}: {count(len(C), 'group')}, at {some(has('endpoint', C))}, with {some(has('value', C))}; the clearest: {c['value']}, {c['seen']}", 250) for x, C in kinds for c in [max(C, key=far)]]
+
+
+def subjects(z):
+    """What a test of the text is about: the values in its name, or what its family looks at."""
+    return [n for n in (*API, *LISTS) if re.search(rf"\b{n}\b", z["test"].replace("bad words", "bad_words"))] or ["the random draws" if z["family"] == "draws" else "the values together"]
+
+
+def findings(groups, draws, T):
+    """[dict(value, by, groups, tests, line)]: what is wrong, by value, and which evidence shows it: text, rows (or draws, their third reading), or both."""
+    X = {}; put = lambda k: X.setdefault(k, dict(groups=[], tests=[], draws=False)); bad = [c for c in groups if c["state"] == "wrong"]; T = T or {}
+    for c in [c for c in bad if c["near"] != "-"] or bad: [put(n)["groups"].append(c) for n in c["value"].split(" and ")]
+    for z in T.get("bad", []): [put(n)["tests"].append(z) for n in subjects(z)]
+    for e, w, n, k in T.get("lists", []):
+        if k: put("allowed_token_ids")["tests"].append(dict(test=f"{e}, {w}", family="version 1", p=0.0, note=f"{k} of {n} tokens are not in allowed_token_ids"))
+    if draws["state"] == "wrong": put("the random draws")["draws"] = True
+    out = []; far = lambda c: (len(c["R"]["bad"]) if "R" in c else 0, c.get("evidence", 0))
+    for value, x in X.items():
+        G, Z = x["groups"], x["tests"]; by = "both" if Z and (G or x["draws"]) else "text" if Z else "rows" if G else "draws"; say = []
+        if G: c = max(G, key=far); say.append(f"{count(len(G), 'group')} at {some(c['endpoint'] for c in G)}: {c['what'] or 'not clear what was applied'} ({c['seen']})")
+        if x["draws"]: say.append(f"{draws['what']} (10^{draws['evidence']:.1f} to 1)")
+        if Z: z = min(Z, key=lambda z: z["p"]); say.append(f"{count(len(Z), 'comparison')} of the text, the clearest: {z['test']}: {z['note']}")
+        out.append(dict(value=value, by=by, groups=[c["group"] for c in G], tests=[z["test"] for z in Z], line=f"{value} [{by}]: " + "; ".join(cut(y, 230 if len(say) == 1 else 130) for y in say)))
+    return sorted(out, key=lambda x: (x["by"] != "both", -len(x["groups"]) - len(x["tests"])))
+
+
+def unjudged(lost):
+    """The list of what was not judged, short: the same reason in one line."""
+    rest = []; quiet = {}
+    for x in dict.fromkeys(lost):
+        m = re.match(r"(\w+), (\w+) .*: no row where the value matters$", x)
+        if m: quiet.setdefault(m[2], []).append(m[1])
+        else: rest.append(x)
+    return rest + ["no row where the value matters: " + "; ".join(f"{n} at {some(e)}" for n, e in quiet.items())] * bool(quiet)
+
+
+def table(head, lines): wide = [max(len(str(x)) for x in col) for col in zip(head, *lines)]; return ["```"] + ["  ".join(str(v).ljust(w) for v, w in zip(x, wide)).rstrip() for x in (head, *lines)] + ["```"]
+
+
+def page(title, says, details, tables, notes, sure, most=4):
+    """The whole report as text, at most one screen."""
+    show = lambda L, n: [f"- {cut(x, 250)}" for x in L[:n]] + [f"- {len(L) - n} more in check.json"] * (len(L) > n)
+    return "\n".join([title, "", says, *show(details, most), "", *(x for t in tables if t[1] for x in [*table(*t), ""]), "This run could not judge:", *show(notes, 6), "", sure])
+
+
+def save(out, report, result, answers):
+    os.makedirs(out, exist_ok=True); open(os.path.join(out, "report.md"), "w", encoding="utf-8").write(report + "\n"); open(os.path.join(out, "check.json"), "w", encoding="utf-8").write(json.dumps(result))
+    if answers is not None:
+        with gzip.open(os.path.join(out, "answers.json.gz"), "wt", encoding="utf-8", compresslevel=1) as f: f.write(json.dumps(answers))
+
+
+def write(server, groups, lost, size, ask, picks, D, out, asked, seconds, say, T=None, why=""):
+    """The verdict and the page. T: (report, answers) of the part without log-probabilities, or None if it was not asked for; why: the reason if there are no rows."""
+    T, kept_ = T or (None, None); bad = [c for c in groups if c["state"] == "wrong"]; tested = [c for c in groups if c["state"] != "not tested"]; dead = [c for c in groups if "refused" in c and not c["refused"].startswith("refused")]; draws = judge_draws(groups)
+    state = dict(text=T["state"] if T else "not judged", rows="wrong" if bad else "right" if tested and 2 * len(dead) <= len(groups) else "not judged", draws=draws["state"]); why = why or (dead[0]["refused"][:200] if dead and state["rows"] == "not judged" else ""); wrong = "wrong" in state.values(); none = set(state.values()) == {"not judged"}
+    tokens = sum(len(a["steps"]) for c in groups for a in c.get("answers", [])); found = findings(groups, draws, T); word = {"wrong": "WRONG", "right": "nothing wrong", "not judged": "not judged"}
+    first = f"{'WRONG' if wrong else 'NOT CHECKED' if none else 'NOTHING WRONG'}: {server.engine} {server.version}, model {server.model}; {tokens + (T or {}).get('tokens', 0):,} tokens, {seconds:.0f} s"
+    if bad: says = sentence(groups)[0]
+    elif wrong: says = "WRONG: " + " and ".join(f"the {n}" for n, x in state.items() if x == "wrong") + f" {'show' if [*state.values()].count('wrong') > 1 or state['draws'] == 'wrong' else 'shows'} it; the rows fit the values that every judged request should get." * bool(tested) + ("" if tested else " shows it; there are no rows.")
+    else: says = "Nothing could be judged." if none else "Nothing wrong: the answers fit the values that every judged request should get."
+    details = [x["line"] for x in found] + [f"{len(dead)} groups got no answer: {c['refused'][:150]}" for c in dead[:1]] + [f"{count(n, 'group')} suspicious at first, but not when asked again: not counted, see check.json" for n in [sum(c["state"] == "right" and c["seen"].startswith("suspicious") for c in groups)] if n]
+    quiet, longest = silent(getattr(server, "all", [])); details += [f"For {quiet:.0f} of the {seconds:.0f} s the server answered no request at all although some were waiting (longest: {longest:.0f} s). That time is the server's, not the check's."] * (quiet > 0)
+    run = getattr(server, "run", None); read = applied(groups, run) if run and groups else {}; E, L = matrix(groups, D, getattr(server, "when", {}), read) if tested else ([], [])
+    top = [("text", word[state["text"]], f"{len(T['tests'])} comparisons, {len(T['bad']) + sum(bool(k) for *_, k in T['lists'])} wrong" if T and "tests" in T else "", f"{T['tokens']:,}" if T and "tokens" in T else "-", f"{T['seconds']:.0f}" if T and "seconds" in T else "-"),
+           ("rows", word[state["rows"]], f"{len(tested)} groups of requests, {len(bad)} wrong" if tested else "", f"{tokens:,}" if tokens else "-", f"{asked:.0f}" if asked else "-"), ("draws", word[state["draws"]], f"evidence {power(draws['evidence'])}, bar {power(draws['bar'])}" if draws["tokens"] else "", f"{draws['tokens']:,} of the rows" if draws["tokens"] else "-", "-")]
+    notes = [f"text: {x}" for x in [(T or {}).get("why")] if x] + [f"rows and draws: {why}"] * bool(why and not tested) + unjudged(lost) + [f"text: {x}" for x in (T or {}).get("not_asked", []) if "its default is neutral" not in x]
+    if len(notes) > 5: notes = notes[:4] + ["never tested here: " + NEVER_TESTED] + notes[4:]             # what is never tested stays on the page
+    else: notes.append("never tested here: " + NEVER_TESTED)
+    risk = (1.0 if T else 0.0) + (1.0 if tested else 0.0); sure = ("Asked: what was sent, or the server's default when the value was left out. Applied: the values that the tokens still allow, among those tried; \"right\" or \"fits\": judged, without a range. " if tested else "") + f"A right server gets WRONG at most about {'once' if risk < 2 else 'twice'} in {SURE:,} runs." \
+        + (f" Defaults of the server taken as {json.dumps({n: v for n, v in D.items() if v != API.get(n)})}; if it was started with others, give them with --defaults." if D else " Values left out were not judged: the server's defaults are not known (give --defaults)." if D is None else "") + ("" if size[3] or not tested else " The repetition penalty is judged weakly: this server showed no point to measure its scores.")
+    report = page(first, says, details, [(["evidence", "verdict", "", "tokens", "seconds asked"], top), (["value", "asked", *("applied, " + e for e in E)], [(a, b, *c) for a, b, c in L])], notes, sure, 6); keys = ("group", "endpoint", "who", "value", "near", "mode", "sent", "state", "seen", "what", "example", "evidence", "parts", "n", "rounds")
+    save(out, report, dict(first=first, says=says, wrong=wrong, judged=not none, evidence=state, findings=found, text=T, draws=draws, engine=server.engine, version=server.version, model=server.model, defaults=D, scale=size, seed=getattr(ask, "seed", 1), asked=asked, seconds=seconds, silent=quiet, not_judged=list(dict.fromkeys(notes)), shared=common(groups), explanations=sentence(groups)[1], endpoints=E, table=L,
+        groups=[{k: c[k] for k in keys if k in c} | dict(text=text(c), **{k: c.get("R", {}).get(k) for k in ("rows", "used", "tells")}) for c in groups], picks=picks, requests=ask.log if ask else []),
+        [dict(group=c["group"], text=text(c), mode=c["mode"], **{k: a[k] for k in ("id", "finish", "steps")}, round=a.get("round", 1)) for c in groups for a in c.get("answers", [])] if groups else None)
+    if kept_:
+        with gzip.open(os.path.join(out, "text.json.gz"), "wt", encoding="utf-8", compresslevel=1) as f: f.write(json.dumps(kept_))
+    say("\n" + report); return dict(first=first, wrong=wrong, none=none, evidence=state, groups=groups, lost=lost, seconds=seconds, plan=sum(c["near"] != "-" and c["value"] != "use_beam_search" for c in groups), draws=draws, text=T)
+
+
+# ---------------------------------------------------------------- saved answers of real traffic
+
+HARMLESS = set("model messages prompt input text input_ids max_tokens max_completion_tokens max_output_tokens max_new_tokens stream stream_options seed sampling_seed user n stop stop_token_ids logprobs top_logprobs return_logprob top_logprobs_num logprob_start_len return_text_in_logprobs "
+               "return_tokens_as_token_ids return_token_ids ignore_eos request_id rid chat_template_kwargs skip_special_tokens spaces_between_special_tokens include_stop_str_in_output priority metadata store include add_special_tokens add_generation_prompt cache_salt service_tier sampling_params instructions".split())
+NEUTRAL = dict(best_of=1, repetition_penalty=1, tool_choice="none", response_format=dict(type="text"), text=dict(format=dict(type="text")), length_penalty=1, truncate_prompt_tokens=None)
+
+
+def declared(b, endpoint, D):
+    """The seven values of a request; raises Refused with the reason why its answer cannot be judged."""
+    b = {**b, **(b.get("sampling_params") or {})}; p = {}
+    for n in OFF:
+        v = b.get(n)
+        if v is None and D is None: raise Refused("values left out, and the server's defaults are not known (give --defaults)")
+        p[n] = D[n] if v is None else v
+    if (b.get("repetition_penalty") or (D or API)["repetition_penalty"]) != 1: raise Refused("a repetition penalty")
+    odd = [k for k, v in b.items() if k not in HARMLESS and k not in OFF and v not in (None, False, 0, "", [], {}) and NEUTRAL.get(k) != v and not (k == "tools" and b.get("tool_choice") == "none")]
+    if odd: raise Refused(f"the field {odd[0]}")
+    p["top_k"] = max(p["top_k"], 0); punished = p["presence_penalty"] or p["frequency_penalty"]
+    if p["temperature"] == 0: return dict(p, top_p=1.0, top_k=0, min_p=0.0)
+    if punished: raise Refused("sampled answers with a presence or frequency penalty")
+    if not 0.01 <= p["temperature"] <= 1: raise Refused("a temperature above 1, or between 0 and 0.01")
+    return p
+
+
+def length(b, endpoint):
+    """How many log-probabilities a request asked for; at most 20 are used. A request that does not say it is taken as 20."""
+    n = b.get({"completions": "logprobs", "generate": "top_logprobs_num"}.get(endpoint, "top_logprobs")); return min(n, 20) if isinstance(n, int) and not isinstance(n, bool) else 20
+
+
+def returned(r, endpoint, p, n):
+    """The answers of one response, with n log-probabilities for each token: [[(token, {token: log-probability})]]; raises Refused if rows are missing."""
+    if endpoint == "generate":
+        A = [[(own[1], {**{x[1]: x[0] for x in top}, own[1]: own[0]}) for own, top in zip(c["meta_info"]["output_token_logprobs"], c["meta_info"]["output_top_logprobs"])] for c in (r if isinstance(r, list) else [r])]; used = sum(c["meta_info"].get("completion_tokens", len(x)) for c, x in zip(r if isinstance(r, list) else [r], A))
+    else:
+        try: rows = Asker.read(None, endpoint, r, [{}] * 10 ** 4)
+        except (KeyError, TypeError): raise Refused("no log-probabilities")
+        if any(not x["whole"] for x in rows): raise Refused("the response does not show every token; all answers of these kinds are left out", True)
+        texts = any(isinstance(s[0], str) for x in rows for s in x["steps"]); used = None
+        if texts and endpoint == "completions": raise Refused("tokens named by their text (/v1/completions needs return_tokens_as_token_ids)")
+        if texts and (p["presence_penalty"] or p["frequency_penalty"]): raise Refused("penalties with tokens named by their text")
+        A = [plain_rows(x["steps"]) for x in rows]
+    if not any(A): raise Refused("no log-probabilities")
+    if used is not None and used != sum(map(len, A)): raise Refused("the response does not show every token; all answers of these kinds are left out", True)
+    if n < LEAST: raise Refused(f"fewer than {LEAST} log-probabilities")
+    if any(len(lp) < n for x in A for _, lp in x): raise Refused("rows with fewer log-probabilities than the request asked for")
+    return A
+
+
+def not_the_best(answer, p, engine):
+    """Every step whose greedy token is not the best one after the penalties. SGLang: the row already contains them."""
+    seen = {}; wrong = []
+    for step, (token, lp) in enumerate(answer):
+        after = {t: x - (penalty(p, seen.get(t, 0)) if engine == "vllm" else 0) for t, x in lp.items()}
+        if after[token] < max(after.values()) - 1e-3: wrong.append(step)
+        seen[token] = seen.get(token, 0) + 1
+    return wrong
+
+
+def door(b): return "generate" if "sampling_params" in b else "responses" if "input" in b else "completions" if "prompt" in b else "batch" if isinstance((b.get("messages") or [0])[0], list) else "chat"
+
+
+def read_log(job):
+    """A part of a log: what is kept of each answer, the sums over values for each kind of request, and why requests were left out."""
+    global SHOWN
+    at, name, lines, engine, D = job; out = []; R = {}; left = Counter(); broken = Counter(); start = time.time()
+    if lines is None:
+        with (gzip.open if name.endswith(".gz") else open)(name, "rt", encoding="utf-8") as f: lines = json.load(f)
+    for i, x in enumerate(lines):
+        p = None; n = 20
+        try:
+            x = json.loads(x) if isinstance(x, str) else x
+            if isinstance(x, list):                                             # [client, prompt, values, start, end, answer as (token, row)]: raw traffic as our own runs save it
+                e = "completions" if engine == "vllm" else "generate"; b = x[2]; t, end, r = x[3:6]
+                if isinstance(r, str): raise Refused("the server gave an error")
+                p = declared(b, e, D); A = [[(t_, {k: v for k, v in top}) for t_, top in r]]
+            else:
+                b, r = x["request"], x["response"]; e = str(x.get("endpoint") or door(b)); e = next((k for k, v in ENDPOINTS.items() if e.endswith(v)), e.strip("/")); t = x.get("start"); end = x.get("end")
+                if e not in (*ENDPOINTS, "generate"): raise Refused(f"the endpoint {cut(e, 40)}")
+                if (e == "generate") != (engine == "sglang"): raise Refused("OpenAI endpoints of SGLang" if engine == "sglang" else "/generate of SGLang (give --engine sglang)")
+                if not isinstance(r, (dict, list)) or isinstance(r, dict) and r.get("error"): raise Refused("the server gave an error")
+                p = declared(b, e, D); t = t if t is not None else r.get("created", r.get("created_at")) if isinstance(r, dict) else None; n = length(b, e); A = returned(r, e, p, n)
+        except Refused as w:
+            left[w.args[0]] += 1
+            if len(w.args) > 1: broken[e, tuple(p.items())] += 1
+            continue
+        except (KeyError, TypeError, ValueError, AttributeError, IndexError) as w: left[f"not readable ({type(w).__name__})"] += 1; continue
+        shown_ = n if e in ("completions", "generate") else n - 1; SHOWN = shown_; key = e, tuple(p.items()), shown_      # chat, batch chat and Responses give n places with the returned token among them, so there only the best n - 1 are sure
+        for a in A:
+            y = dict(key=key, start=t, end=end, at=(at, i), tokens=len(a), id=(r.get("id") if isinstance(r, dict) else None) or f"{os.path.basename(name)}:{i + 1}")
+            if p["temperature"]:
+                _, found, y["sums"], _ = examine_traffic(a, p, engine, tries(p, engine)); z = y["sums"].pop("ranges"); R[key] = merge(R[key], z) if key in R else z; y["bad"] = [(f["step"], f["why"]) for f in found]
+            else: y["bad"] = [(s, "not the best token") for s in not_the_best(a, p, engine)]
+            if y["bad"]: s, why = y["bad"][0]; y["example"] = dict(id=y["id"], step=s, token=a[s][0], why=why, row=sorted(a[s][1].items(), key=lambda v: -v[1]))
+            out.append(y)
+    SHOWN = 20; return out, R, left, broken, time.time() - start
+
+
+def kind(key, Y, R, engine):
+    """One kind of request, answer after answer in the order of their start: accused at the first forbidden token, when other values explain the tokens 1,000 times better at any time, or by the goodness of fit at the end."""
+    global SHOWN
+    e, p, SHOWN = key[0], dict(key[1]), key[2]; own = ready = 0; sums = None; first = []; high = None; g = dict(endpoint=e, values=p, answers=len(Y), forbidden=sum(len(y["bad"]) for y in Y), wrong_answers=sum(bool(y["bad"]) for y in Y), evidence=None, example=next((y["example"] for y in Y if y["bad"]), None))
+    for k, y in enumerate(Y):
+        ready = max(ready, k if y["end"] is None else y["end"]); first += [((k if y["end"] is None else y["end"]), own + s + 1) for s, _ in y["bad"][:1]]; own += y["tokens"]
+        if "sums" in y:
+            sums = merge(sums, y["sums"]) if sums else y["sums"]; g["evidence"] = evidence_traffic(sums)
+            if high is None and g["evidence"] >= 3: high = ready, own
+    g["tokens"] = own; g["measured"] = None; at = first and [min(first)] or []; at += [high] if high else []
+    if sums:
+        g["measured"] = m = measure(None, p, engine, None, [dict(sums, ranges=R)]); words, lines = in_words_traffic(m, p, engine, g["forbidden"]); g["words"] = words.replace("**", ""); g["applied"] = lines
+        if m["fit"] < FIT: at.append((ready, own))
+        blind = bool(unmeasured(m)); g["short"] = "" if blind else "fits; no range" if m["open"] > m["tokens"] / 2 else ", ".join(f"{n} {span(v, n)}" for n, v in m["values"].items() if v["allowed"])
+    else: blind = False; g["words"] = "wrong tokens" if g["forbidden"] else "right"; g["short"] = "the best token, always"
+    g["accused"] = min(at)[1] if at else None; g["state"] = "wrong" if at else "not measured" if blind else "right"; SHOWN = 20; return g
+
+
+def said(g): p = g["values"]; return "temperature 0" + "".join(f", {n} {number(p[n])}" for n in PENALTIES[:2] if p[n]) if not p["temperature"] else values(p)
+
+
+def read_traffic(files, engine, D, out, processes, say=print):
+    t0 = time.time(); jobs = []
+    for f in files:
+        with (gzip.open if f.endswith(".gz") else open)(f, "rt", encoding="utf-8") as x:
+            if x.read(1) == "[": jobs.append((len(jobs), f, None, engine, D)); continue
+            x.seek(0); part = []; n = 0
+            for line in x:
+                if line.strip(): part.append(line)
+                if len(part) == 40: jobs.append((len(jobs), f, part, engine, D)); part = []
+            if part: jobs.append((len(jobs), f, part, engine, D))
+    answers = []; R = {}; left = Counter(); broken = Counter()
+    with ProcessPoolExecutor(min(processes, max(len(jobs), 1)), mp_context=multiprocessing.get_context("spawn")) as pool:
+        for i, (a, r, l, b, _) in enumerate(pool.map(read_log, jobs)):
+            answers += a; left += l; broken += b; [R.update({k: merge(R[k], v) if k in R else v}) for k, v in r.items()]
+            if i % 20 == 19: say(f"{i + 1} of {len(jobs)} parts read, {time.time() - t0:.0f} s")
+    known = all(y["start"] is not None for y in answers); answers.sort(key=lambda y: (y["start"], y["at"]) if known else y["at"]); K = {}
+    for y in answers: K.setdefault(y["key"], []).append(y)
+    gone = {k: Y for k, Y in K.items() if k[:2] in broken}; G = [dict(kind(k, Y, R.get(k), engine), shown=k[2]) for k, Y in K.items() if k not in gone]; bad = [g for g in G if g["state"] == "wrong"]; judged = [g for g in G if g["state"] != "not measured"]; none = not judged
+    for g in G:
+        times = [(y["start"], y["end"]) for y in K[g["endpoint"], tuple(g["values"].items()), g["shown"]]]; g["seconds"] = busy(times) if all(None not in t for t in times) else None
+    tokens = sum(g["tokens"] for g in judged); order = sorted(G, key=lambda g: (g["state"] != "wrong", g["endpoint"], -g["tokens"])); chance = min(1, (1 / SURE + FIT) * sum(g["measured"] is not None for g in judged))
+    first = f"{'WRONG' if bad else 'NOT CHECKED' if none else 'NOTHING WRONG'}: saved answers of {engine}; {len(judged)} kinds of requests, {sum(g['answers'] for g in judged):,} answers, {tokens:,} tokens judged in {time.time() - t0:.0f} s; nothing was sent"
+    says = "No answer in this log could be judged." if none else "Nothing wrong: the tokens fit the values that every judged request should get." if not bad else f"WRONG: {len(bad)} of {len(judged)} kinds of requests did not get the values they asked for: " + "; ".join(f"{g['endpoint']} with {said(g)}" for g in sorted(bad, key=lambda g: g["accused"])[:3]) + (f" and {len(bad) - 3} more" if len(bad) > 3 else "") + "."
+    details = [f"{said(g)}: " + (f"{count(g['forbidden'], 'token')} in {count(g['wrong_answers'], 'answer')} cannot come with these values" if g["forbidden"] else "") + ("; " if g["forbidden"] and g["measured"] else "") + (g["words"] if g["measured"] else "") + f"; seen after {g['accused']:,} tokens" for g in order if g["state"] == "wrong"]
+    lines = [(g["endpoint"], said(g) + ("" if g["shown"] >= 19 else f" ({g['shown']} shown)"), "WRONG" if g["state"] == "wrong" else g["short"] or "not measured", f"{g['forbidden']:,}", "-" if g["evidence"] is None else power(g['evidence']), f"{g['answers']:,}", f"{g['tokens']:,}", "-" if g["seconds"] is None else f"{g['seconds']:.0f}") for g in order[:ROWS]]
+    lines = [[x.replace("temperature", "T") if isinstance(x, str) else x for x in l] for l in lines]
+    notes = [f"{count(n, 'request')}: {w}" for w, n in left.most_common()] + [f"{count(sum(map(len, gone.values())), 'answer')} of the same kinds as responses that do not show every token"] * bool(gone) + [f"{g['endpoint']} with {said(g)}: {g['words']}" for g in G if g["state"] == "not measured"] + [f"{len(G) - ROWS} kinds of requests are judged but not shown above; see check.json"] * (len(G) > ROWS) \
+        + ["the penalties of SGLang: its rows come after them"] * any(g["values"][n] for g in G for n in PENALTIES[:2] if engine == "sglang") + ["whether the log-probabilities themselves are right"]
+    sure = f"T: temperature. Applied: the values that the tokens still allow, among those tried. Forbidden: tokens that cannot come. Evidence against the values sent; accused from 10^3. A right server gets WRONG here with a chance of at most {chance:.2%}, 1.1 in 1,000 for each sampled kind." + ("" if known else " The log gives no start times: the lines are taken to be in the order in which the requests started.")
+    report = page(first, says, details, [(["endpoint", "asked", "applied", "forbidden", "evidence", "answers", "tokens", "seconds"], lines)], notes, sure)
+    save(out, report, dict(first=first, says=says, wrong=bool(bad), judged=not none, engine=engine, defaults=D, files=files, ordered_by_start=known, risk=chance, not_judged=notes, kinds=order, seconds=time.time() - t0), None); say("\n" + report); return dict(first=first, wrong=bool(bad), none=none, kinds=order)
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__.split("\n")[0]); a.add_argument("url", nargs="?", help="the server, such as http://127.0.0.1:8000"); a.add_argument("--log", nargs="+", metavar="FILE", help="read saved answers instead; nothing is sent"); a.add_argument("--defaults", help="the server's default sampling values, as JSON or a JSON file"); a.add_argument("--out", default="check_out"); a.add_argument("--text-only", action="store_true", help="for a server that returns no log-probabilities"); a.add_argument("--seed", type=int, default=1, help="another number: other prompts, another order, another plan")
+    a.add_argument("--engine", choices=("vllm", "sglang"), default="vllm", help="with --log: who wrote the answers"); a.add_argument("--at-once", type=int, help="how many requests the server runs at a time (--max-num-seqs), if fewer than 100"); a.add_argument("--picks", help="check.json of an earlier run: the same tokens in the lists, so that two servers get the same plan")
+    a.add_argument("--prompts", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "prompts.txt")); a.add_argument("--processes", type=int, default=min(16, os.cpu_count() or 1)); a = a.parse_args(); say = lambda x: print(x, flush=True, file=sys.stdout if x[0] == "\n" else sys.stderr)      # the page goes to the standard output, progress does not
+    if bool(a.url) == bool(a.log): raise RuntimeError("give the address of a server, or --log with files")
+    D = json.loads(a.defaults) if (a.defaults or "").lstrip().startswith("{") else json.load(open(a.defaults, encoding="utf-8")) if a.defaults else None
+    if D is not None: D = {k: v for k, v in D.items() if k in API and v is not None}
+    if a.log: r = read_traffic(a.log, a.engine, None if D is None else {**API, **D}, a.out, a.processes, say); return 1 if r["wrong"] else 2 if r["none"] else 0
+    try: s = Timed(a.url)
+    except RuntimeError: s = Timed(a.url, engine="vllm")                        # a front end without /version
+    prompts = [l.strip() for l in open(a.prompts, encoding="utf-8") if l.strip()]; k = (a.seed - 1) * 37 % len(prompts); prompts = prompts[k:] + prompts[:k]; picks = json.load(open(a.picks, encoding="utf-8")) if a.picks else None; picks = picks and picks.get("picks", picks); conf = s.model_files()
+
+    def text_(D): x = ask_text(s, prompts, D, a.at_once or 100, a.seed); say(f"text: {x[0]['state']}, {x[0].get('seconds', 0):.0f} s"); return x
+    if a.text_only or s.engine == "sglang":
+        t = time.time(); D = {k: v for k, v in conf.items() if k in API and v is not None} if D is None and conf is not None else D
+        T = text_(D); r = write(s, [], [], (0, 0, 0, 0), None, None, D, a.out, 0, time.time() - t, say, T, "not asked (--text-only)" if a.text_only else "SGLang returns its log-probabilities after the temperature and the penalties here; save answers of /generate and read them with --log --engine sglang")
+    else:
+        with ProcessPoolExecutor(a.processes, mp_context=multiprocessing.get_context("spawn")) as pool: s.run = pool.map; r = check(s, prompts, D, conf, a.out, picks, pool.map, say, a.at_once, text_, a.seed)
+    return 1 if r["wrong"] else 2 if r["none"] else 0
+
+
+if __name__ == "__main__":
+    try: sys.exit(main())
+    except Exception as e: print("The check did not run:", type(e).__name__, e, file=sys.stderr); sys.exit(2)

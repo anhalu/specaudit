@@ -1,0 +1,97 @@
+NVIDIA H100 80GB HBM3, 2265 MiB
+vllm 0.26.0, Qwen3-0.6B, 448 prompts
+1 of 4: ordinary traffic
+2 of 4: requests beside a cut
+3 of 4: the same beside greedy requests
+4 of 4: penalties
+
+# WRONG: vllm 0.26.0, model Qwen3-0.6B
+
+Every token was judged against the log-probabilities that the server itself returned for the same step.
+
+| Part | Checked | Wrong |
+|---|---|---|
+| Ordinary traffic | 89,600 tokens in 448 answers | 83 tokens in 75 answers |
+| Requests beside a cut | 56 settings, 64 answers each | 5 settings |
+| The same beside greedy requests | 56 settings, 64 answers each | 5 settings |
+| Presence and frequency penalty, greedy | 64 answers | 2 answers |
+
+Not judged: 207 ordinary tokens too close to a cut; 4 and 4 settings whose scores moved too far between two requests. Time: 24 s.
+
+ANSWERCHECK exit code 1
+# WRONG: vllm 0.26.0, model Qwen3-0.6B
+
+Every token was judged against the log-probabilities that the server itself returned for the same step.
+
+| Part | Checked | Wrong |
+|---|---|---|
+| Ordinary traffic | 89,600 tokens in 448 answers | 83 tokens in 75 answers |
+| Requests beside a cut | 56 settings, 64 answers each | 5 settings |
+| The same beside greedy requests | 56 settings, 64 answers each | 5 settings |
+| Presence and frequency penalty, greedy | 64 answers | 2 answers |
+
+Not judged: 207 ordinary tokens too close to a cut; 4 and 4 settings whose scores moved too far between two requests. Time: 24 s.
+
+## Ordinary traffic returned forbidden tokens
+
+Parameters: temperature 0.7, top_p 0.8, top_k 20. Example: prompt 9, output token 92. **top_p = 0.8, but the better tokens already hold 0.812855 of the probability.**
+
+| Token | Log-probability in the row | Relative to the best, at this temperature | |
+|---|---|---|---|
+| 5847 | -0.3569 | 1.000000 |  |
+| 7039 | -1.4819 | 0.200460 | **returned** |
+| 12209 | -2.8569 | 0.028116 |  |
+| 2461 | -5.3569 | 0.000790 |  |
+| 1986 | -6.2319 | 0.000226 |  |
+| 7941 | -6.3569 | 0.000189 |  |
+
+## min-p (alone): forbidden tokens come back
+
+3 of 16 settings. Example: token 264 came 18 times in 64 tries. **min_p = 0.391801, but this token has only 0.391606 times the probability of the best one.**
+
+| Token | Log-probability in the row | Relative to the best, at this temperature | |
+|---|---|---|---|
+| 1105 | -0.8705 | 1.000000 |  |
+| 264 | -1.6205 | 0.391606 | **returned** |
+| 279 | -1.8705 | 0.286505 |  |
+| 1435 | -2.8705 | 0.082085 |  |
+| 1059 | -3.4955 | 0.037581 |  |
+| 220 | -4.3080 | 0.013611 |  |
+
+Repeat it:
+
+```bash
+curl -s http://127.0.0.1:8000/v1/completions -H 'Content-Type: application/json' -d '{"model": "Qwen3-0.6B", "prompt": "A customer\u2019s loyalty card at a store gives", "n": 64, "max_tokens": 1, "ignore_eos": true, "logprobs": 20, "return_tokens_as_token_ids": true, "repetition_penalty": 1.0, "temperature": 0.8, "top_p": 1.0, "top_k": -1, "min_p": 0.3918014586816197, "presence_penalty": 0.0, "frequency_penalty": 0.0}'
+```
+
+## min-p (alone): an allowed token never comes back
+
+2 of 16 settings. Example: token 27874 is allowed and should hold at least 24% of the answers. It never came in 64 tries.
+
+| Token | Log-probability in the row | Relative to the best, at this temperature | |
+|---|---|---|---|
+| 19145 | -1.8400 | 1.000000 |  |
+| 27874 | -1.9650 | 0.855345 | **never returned** |
+| 32466 | -2.4650 | 0.457833 |  |
+| 17163 | -2.9025 | 0.264974 |  |
+| 22502 | -3.2775 | 0.165816 |  |
+| 16523 | -3.7150 | 0.095967 |  |
+
+Repeat it:
+
+```bash
+curl -s http://127.0.0.1:8000/v1/completions -H 'Content-Type: application/json' -d '{"model": "Qwen3-0.6B", "prompt": "Carl\u2019s favorite food is cheese. He ate a sandwich every day this week for lunch and used 2 slices of cheese on each sandwich. He ate cheese and egg omelets for breakfast 3 days in the week using one more slice per omelet than he did per sandwich. He made a big", "n": 64, "max_tokens": 1, "ignore_eos": true, "logprobs": 20, "return_tokens_as_token_ids": true, "repetition_penalty": 1.0, "temperature": 0.8, "top_p": 1.0, "top_k": -1, "min_p": 0.8549176546437689, "presence_penalty": 0.0, "frequency_penalty": 0.0}'
+```
+
+## Presence or frequency penalty is applied wrongly
+
+Presence 0.9, frequency 0.5, greedy. Example: prompt 30, output token 33. **after the penalties token 1657 scores 0.025 more than the returned one.**
+
+```bash
+curl -s http://127.0.0.1:8000/v1/completions -H 'Content-Type: application/json' -d '{"model": "Qwen3-0.6B", "prompt": "Darrell and Allen'\''s ages are in the ratio of 7:11.", "n": 1, "max_tokens": 33, "ignore_eos": true, "logprobs": 20, "return_tokens_as_token_ids": true, "repetition_penalty": 1.0, "temperature": 0.0, "top_p": 1.0, "top_k": -1, "min_p": 0.0, "presence_penalty": 0.9, "frequency_penalty": 0.5}'
+```
+
+## Not checked
+
+Whether the log-probabilities themselves are right (weights, attention, cache, quantization), seeds, how often each allowed token comes, repetition penalty, stop rules, tools and structured output.
+=== done rc=0

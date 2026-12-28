@@ -1,0 +1,62 @@
+{
+ "1": {
+  "labels": [
+   "K",
+   "M",
+   "U",
+   "V",
+   "W"
+  ],
+  "start_per_label": false,
+  "model": "MODELS/Qwen3-0.6B",
+  "env": {
+   "VLLM_USE_RUST_FRONTEND": "0"
+  },
+  "flags": [
+   "--gpu-memory-utilization",
+   "0.5",
+   "--override-generation-config",
+   "{\"temperature\": 0.9, \"top_p\": 0.85, \"top_k\": 40, \"min_p\": 0.04, \"presence_penalty\": 0.6, \"frequency_penalty\": 0.4, \"repetition_penalty\": 1.15}"
+  ]
+ },
+ "2": {
+  "labels": [
+   "N",
+   "X"
+  ],
+  "start_per_label": false,
+  "model": "MODELS/Qwen/Qwen3-8B",
+  "env": {
+   "VLLM_USE_RUST_FRONTEND": "0"
+  },
+  "flags": [
+   "--gpu-memory-utilization",
+   "0.8",
+   "--max-model-len",
+   "8192",
+   "--max-num-seqs",
+   "8",
+   "--speculative-config",
+   "{\"method\": \"dflash\", \"model\": \"MODELS/models--z-lab--Qwen3-8B-DFlash-b16/snapshots/9b41424b7109f9c5413454f481b09a82b85333f4\", \"num_speculative_tokens\": 15, \"draft_sample_method\": \"probabilistic\"}",
+   "--compilation-config",
+   "{\"decode_cudagraph_capture_request_sizes\": [1, 2, 4, 8]}"
+  ]
+ },
+ "3": {
+  "labels": [
+   "Q",
+   "Z"
+  ],
+  "start_per_label": true,
+  "model": "MODELS/Qwen3-0.6B",
+  "env": {
+   "VLLM_USE_RUST_FRONTEND": "1"
+  },
+  "flags": [
+   "--gpu-memory-utilization",
+   "0.5",
+   "--override-generation-config",
+   "{\"temperature\": 0.9, \"top_p\": 0.85, \"top_k\": 40, \"min_p\": 0.04, \"presence_penalty\": 0.6, \"frequency_penalty\": 0.4, \"repetition_penalty\": 1.15}"
+  ]
+ }
+}

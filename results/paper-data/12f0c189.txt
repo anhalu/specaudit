@@ -1,0 +1,62 @@
+NVIDIA H100 80GB HBM3, 2265 MiB
+vllm 0.35.0, Qwen3-0.6B, 448 prompts
+1 of 4: ordinary traffic
+2 of 4: requests beside a cut
+3 of 4: the same beside greedy requests, in small and in large batches
+4 of 4: penalties
+
+# WRONG: vllm 0.35.0, model Qwen3-0.6B
+
+Every token was judged against the log-probabilities that the server itself returned for the same step.
+
+| Part | Checked | Wrong |
+|---|---|---|
+| Ordinary traffic | 89,600 tokens in 448 answers | 0 tokens in 0 answers |
+| Requests beside a cut | 56 settings, 64 answers each | 0 settings |
+| The same beside greedy requests, up to 64 rows | 56 settings, 56 answers each | 0 settings |
+| The same beside greedy requests, more than 64 rows | 56 settings, 64 answers each | 8 settings |
+| Presence and frequency penalty, greedy | 64 answers | 0 answers |
+
+Not judged: 198 ordinary tokens too close to a cut; 0, 0 and 0 settings whose scores moved too far between two requests. Time: 33 s.
+
+ANSWERCHECK exit code 1
+# WRONG: vllm 0.35.0, model Qwen3-0.6B
+
+Every token was judged against the log-probabilities that the server itself returned for the same step.
+
+| Part | Checked | Wrong |
+|---|---|---|
+| Ordinary traffic | 89,600 tokens in 448 answers | 0 tokens in 0 answers |
+| Requests beside a cut | 56 settings, 64 answers each | 0 settings |
+| The same beside greedy requests, up to 64 rows | 56 settings, 56 answers each | 0 settings |
+| The same beside greedy requests, more than 64 rows | 56 settings, 64 answers each | 8 settings |
+| Presence and frequency penalty, greedy | 64 answers | 0 answers |
+
+Not judged: 198 ordinary tokens too close to a cut; 0, 0 and 0 settings whose scores moved too far between two requests. Time: 33 s.
+
+## min-p together with top-p (beside greedy requests, more than 64 rows): an allowed token never comes back
+
+8 of 8 settings. Example: token 279 is allowed and should hold at least 24% of the answers. It never came in 64 tries.
+
+| Token | Log-probability in the row | Relative to the best, at this temperature | |
+|---|---|---|---|
+| 1128 | -1.4530 | 1.000000 |  |
+| 279 | -1.7030 | 0.699673 | **never returned** |
+| 806 | -1.9530 | 0.489542 |  |
+| 1246 | -2.8905 | 0.128276 |  |
+| 892 | -3.0155 | 0.107298 |  |
+| 879 | -3.4530 | 0.057433 |  |
+
+Repeat it alone (with a seed, vLLM uses the same kernel as beside greedy requests):
+
+```bash
+curl -s http://127.0.0.1:8000/v1/completions -H 'Content-Type: application/json' -d '{"model": "Qwen3-0.6B", "prompt": "Jon runs a triathlon. It takes him 40 minutes for the swim, an hour and 20 minutes for the bike ride and 50 minutes for the run. Compared to Jon,", "n": 256, "max_tokens": 1, "ignore_eos": true, "logprobs": 20, "return_tokens_as_token_ids": true, "repetition_penalty": 1.0, "temperature": 0.7, "top_p": 0.95, "top_k": -1, "min_p": 0.5852511043074123, "presence_penalty": 0.0, "frequency_penalty": 0.0, "seed": 1}' \
+  | python3 -c "import json, sys, collections; a = json.load(sys.stdin); print(collections.Counter(c['logprobs']['tokens'][-1] for c in a['choices']).most_common())"
+```
+
+## Not checked
+
+Whether the log-probabilities themselves are right (weights, attention, cache, quantization), seeds, how often each allowed token comes, repetition penalty, stop rules, tools and structured output.
+REPEAT the commands of the report
+[('token_id:1128', 227), ('token_id:279', 29)]
+=== done rc=0

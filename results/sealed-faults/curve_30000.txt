@@ -1,0 +1,193 @@
+lon1 A client 1 30000 | ours first at None | end -0.2 -0.3 -0.7 -0.7 | fit 5e-02 6e-01 4e-01 3e-01 | last 6e-01 1e+00 5e-01 4e-01 | forbidden 0 | 
+lon1 A client 2 30000 | ours first at None | end -0.4 -0.4 -0.9 -1.0 | fit 5e-01 7e-01 4e-01 7e-01 | last 1e-01 7e-02 7e-01 1e+00 | forbidden 0 | 
+lon1 A client 3 30000 | ours first at None | end 0.1 -0.2 -0.3 -0.5 | fit 6e-01 7e-01 3e-01 1e+00 | last 1e-01 3e-01 1e-01 5e-01 | forbidden 0 | 
+lon1 A client 4 30000 | ours first at None | end 0.2 -0.0 -0.3 -0.3 | fit 1e-02 5e-01 9e-01 1e+00 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon1 A client 5 30000 | ours first at None | end 0.1 0.5 -0.2 -0.5 | fit 1e+00 8e-01 9e-01 8e-01 | last 2e-01 3e-01 2e-02 4e-02 | forbidden 0 | 
+lon1 A client 6 30000 | ours first at None | end -0.4 -0.5 -0.6 -0.6 | fit 5e-01 5e-01 8e-01 4e-01 | last 2e-01 6e-01 8e-01 6e-01 | forbidden 0 | 
+lon1 B client 1 30000 | ours first at 589 | end 10.5 24.8 50.2 94.9 | fit 2e-10 4e-21 8e-38 2e-69 | last 3e-11 3e-22 1e-40 5e-74 | forbidden 0 | ('last, top_p cut', 0.5)
+lon1 B client 2 30000 | ours first at 6754 | end 2.1 2.5 9.1 7.0 | fit 2e-01 6e-02 5e-03 2e-04 | last 1e-02 2e-03 1e-06 4e-07 | forbidden 0 | ('last, top_p cut', 0.8)
+lon1 B client 3 30000 | ours first at 2473 | end 4.4 8.3 16.7 32.2 | fit 1e-07 2e-11 3e-20 1e-36 | last 1e-04 3e-07 4e-15 5e-33 | forbidden 0 | ('flatter or steeper', 1.3)
+lon1 B client 4 30000 | ours first at None | end -0.1 -0.2 -0.4 -0.4 | fit 4e-01 5e-01 3e-01 9e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon1 B client 5 30000 | ours first at None | end -0.3 -0.2 -0.5 -0.5 | fit 9e-01 2e-01 8e-01 7e-01 | last 1e+00 6e-01 3e-01 5e-01 | forbidden 0 | 
+lon1 B client 6 30000 | ours first at None | end -0.3 -0.5 -0.6 -0.6 | fit 3e-02 1e-01 1e+00 3e-01 | last 3e-01 6e-01 2e-01 4e-02 | forbidden 0 | 
+lon1 C client 1 30000 | ours first at None | end -0.2 0.1 -0.5 -0.6 | fit 2e-01 2e-01 5e-01 2e-01 | last 5e-01 3e-01 7e-01 7e-01 | forbidden 0 | 
+lon1 C client 2 30000 | ours first at None | end -0.5 -0.7 -0.8 -0.9 | fit 2e-01 2e-01 6e-02 3e-01 | last 3e-01 1e-01 7e-02 4e-01 | forbidden 0 | 
+lon1 C client 3 30000 | ours first at None | end -0.3 -0.3 -0.5 -0.5 | fit 7e-01 8e-01 7e-01 9e-01 | last 7e-01 1e+00 3e-01 3e-01 | forbidden 0 | 
+lon1 C client 4 30000 | ours first at None | end -0.3 -0.3 -0.3 -0.4 | fit 2e-01 1e+00 3e-01 1e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon1 C client 5 30000 | ours first at None | end -0.1 -0.4 -0.6 -0.6 | fit 2e-01 7e-01 5e-01 5e-01 | last 4e-01 1e+00 3e-01 9e-01 | forbidden 0 | 
+lon1 C client 6 30000 | ours first at None | end -0.4 -0.4 1.1 -0.6 | fit 8e-01 7e-01 9e-01 2e-01 | last 9e-01 6e-01 1e+00 7e-01 | forbidden 0 | 
+lon1 D client 1 30000 | ours first at None | end -0.4 -0.5 -0.6 -0.8 | fit 7e-01 9e-01 7e-01 4e-01 | last 6e-01 5e-01 5e-01 8e-01 | forbidden 0 | 
+lon1 D client 2 30000 | ours first at None | end -0.5 -0.6 -0.8 -0.7 | fit 4e-01 8e-01 1e-02 2e-02 | last 3e-01 9e-01 4e-01 6e-01 | forbidden 0 | 
+lon1 D client 3 30000 | ours first at None | end -0.2 -0.2 -0.4 -0.4 | fit 1e-01 2e-02 3e-01 1e-01 | last 3e-01 1e-01 7e-02 2e-01 | forbidden 0 | 
+lon1 D client 4 30000 | ours first at None | end -0.2 -0.2 -0.2 -0.4 | fit 5e-01 8e-01 6e-01 7e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon1 D client 5 30000 | ours first at None | end -0.4 -0.4 -0.5 -0.6 | fit 9e-01 7e-01 6e-01 2e-01 | last 1e+00 1e+00 9e-01 7e-01 | forbidden 0 | 
+lon1 D client 6 30000 | ours first at None | end -0.3 -0.4 -0.6 -0.7 | fit 2e-01 9e-02 6e-01 6e-01 | last 7e-01 9e-01 8e-01 8e-01 | forbidden 0 | 
+lon1 E client 1 30000 | ours first at 4028 | end 0.7 4.1 16.7 25.9 | fit 2e-04 2e-08 1e-22 2e-32 | last 1e-02 9e-06 1e-12 2e-13 | forbidden 0 | ('flatter or steeper', 0.7)
+lon1 E client 2 30000 | ours first at 8201 | end -0.6 -0.5 9.5 10.8 | fit 8e-01 6e-01 4e-06 1e-01 | last 1e+00 9e-01 2e-05 3e-04 | forbidden 0 | ('lowest 2% of the chance', 2.0)
+lon1 E client 3 30000 | ours first at 7888 | end 0.5 0.7 15.4 9.6 | fit 7e-01 8e-02 3e-15 5e-05 | last 5e-01 8e-02 5e-09 6e-06 | forbidden 0 | ('lowest 10%', 1.25)
+lon1 E client 4 30000 | ours first at 22991 | end 0.2 0.2 -0.0 12.7 | fit 1e-02 3e-03 5e-02 6e-17 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | ('flatter or steeper', 1.07)
+lon1 E client 5 30000 | ours first at 6684 | end 0.4 1.0 10.1 13.2 | fit 5e-02 2e-01 5e-01 4e-11 | last 8e-01 1e-04 8e-14 5e-15 | forbidden 0 | ('last, top_k cut', 4.999999999999999)
+lon1 E client 6 30000 | ours first at 290 | end 106.5 202.8 299.7 299.7 | fit 1e-69 1e-144 0e+00 0e+00 | last 0e+00 0e+00 0e+00 1e-12 | forbidden 0 | ('lowest 10%', 4.999999999999999)
+lon1 F client 1 30000 | ours first at 8511 | end -0.2 0.8 7.7 15.4 | fit 2e-02 1e-03 3e-08 3e-13 | last 2e-01 6e-02 3e-04 2e-06 | forbidden 0 | ('first', 1.25)
+lon1 F client 2 30000 | ours first at None | end -0.5 -0.5 -0.7 -0.7 | fit 6e-02 7e-02 5e-01 1e-01 | last 3e-01 2e-01 3e-02 6e-02 | forbidden 0 | 
+lon1 F client 3 30000 | ours first at None | end -0.2 0.4 -0.5 -0.6 | fit 7e-01 7e-01 2e-01 2e-01 | last 9e-01 6e-01 4e-01 9e-01 | forbidden 0 | 
+lon1 F client 4 30000 | ours first at None | end -0.2 -0.2 -0.2 -0.3 | fit 5e-01 8e-01 1e-01 9e-02 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon1 F client 5 30000 | ours first at None | end -0.4 -0.4 -0.5 -0.4 | fit 5e-01 7e-01 1e+00 1e-01 | last 1e+00 7e-01 1e+00 1e+00 | forbidden 0 | 
+lon1 F client 6 30000 | ours first at None | end -0.4 -0.5 -0.6 -0.6 | fit 6e-01 9e-01 1e+00 8e-01 | last 3e-01 3e-01 3e-02 5e-02 | forbidden 0 | 
+lon1 G client 1 30000 | ours first at None | end -0.3 -0.4 -0.6 -0.7 | fit 8e-01 4e-01 6e-01 6e-01 | last 5e-01 4e-01 8e-01 9e-01 | forbidden 0 | 
+lon1 G client 2 30000 | ours first at None | end -0.6 -0.8 -0.9 -1.0 | fit 5e-02 6e-01 4e-01 6e-01 | last 7e-01 3e-01 4e-01 5e-01 | forbidden 0 | 
+lon1 G client 3 30000 | ours first at None | end -0.3 -0.3 0.0 -0.3 | fit 8e-01 3e-01 4e-01 4e-01 | last 5e-01 8e-01 4e-01 1e+00 | forbidden 0 | 
+lon1 G client 4 30000 | ours first at None | end 0.3 -0.2 -0.3 -0.4 | fit 8e-01 4e-01 2e-01 9e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon1 G client 5 30000 | ours first at None | end -0.0 -0.3 -0.5 -0.6 | fit 2e-01 1e+00 8e-01 6e-01 | last 1e+00 1e+00 6e-01 1e+00 | forbidden 0 | 
+lon1 G client 6 30000 | ours first at None | end -0.3 -0.5 -0.6 -0.6 | fit 1e-01 5e-01 3e-01 3e-01 | last 3e-01 5e-01 9e-01 6e-01 | forbidden 0 | 
+lon1 H client 1 30000 | ours first at 1890 | end 3.2 11.2 27.1 51.1 | fit 1e-04 2e-10 3e-25 1e-38 | last 4e-03 4e-06 8e-13 2e-18 | forbidden 0 | ('flatter or steeper', 1.5)
+lon1 H client 2 30000 | ours first at 3635 | end 1.9 5.9 13.5 37.4 | fit 9e-02 4e-03 1e-09 3e-18 | last 8e-01 2e-01 1e-01 1e-03 | forbidden 0 | ('lowest 10%', 0.5)
+lon1 H client 3 30000 | ours first at None | end -0.2 -0.1 -0.5 -0.5 | fit 2e-01 3e-02 4e-02 4e-02 | last 1e-01 2e-01 3e-01 5e-01 | forbidden 0 | 
+lon1 H client 4 30000 | ours first at None | end -0.3 -0.2 -0.4 -0.4 | fit 1e-01 1e-01 8e-01 9e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon1 H client 5 30000 | ours first at None | end -0.3 -0.4 -0.5 -0.6 | fit 4e-01 9e-01 7e-01 8e-01 | last 9e-01 8e-01 9e-01 7e-01 | forbidden 0 | 
+lon1 H client 6 30000 | ours first at None | end -0.4 -0.5 -0.5 -0.6 | fit 7e-01 7e-01 6e-01 2e-01 | last 8e-01 7e-01 2e-01 6e-01 | forbidden 0 | 
+lon1 I client 1 30000 | ours first at 951 | end 14.9 35.0 88.9 182.0 | fit 2e-01 1e-01 8e-02 5e-01 | last 4e-01 5e-01 4e-01 7e-01 | forbidden 0 | ('last of equals', 0.02)
+lon1 I client 2 30000 | ours first at 656 | end 32.9 70.5 168.2 299.7 | fit 9e-01 3e-01 7e-01 3e-01 | last 3e-01 2e-01 1e-01 8e-01 | forbidden 0 | ('last of equals', 0.02)
+lon1 I client 3 30000 | ours first at 762 | end 17.3 35.5 96.0 197.8 | fit 8e-02 3e-01 4e-02 2e-02 | last 7e-02 8e-01 3e-01 1e-01 | forbidden 0 | ('last of equals', 0.02)
+lon1 I client 4 30000 | ours first at 430 | end 37.8 84.0 212.8 299.7 | fit 6e-02 2e-03 4e-01 4e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | ('last of equals', 0.02)
+lon1 I client 5 30000 | ours first at 648 | end 16.6 36.4 99.9 195.2 | fit 7e-02 2e-02 5e-01 8e-01 | last 5e-01 8e-01 1e+00 9e-01 | forbidden 0 | ('last of equals', 0.02)
+lon1 I client 6 30000 | ours first at 523 | end 30.4 62.5 157.3 299.7 | fit 5e-01 5e-01 9e-01 6e-01 | last 5e-01 8e-01 4e-01 4e-01 | forbidden 0 | ('last of equals', 0.02)
+lon1 J client 1 30000 | ours first at None | end -0.4 -0.5 -0.5 -0.8 | fit 9e-01 6e-01 6e-01 5e-01 | last 7e-01 5e-01 7e-01 8e-01 | forbidden 0 | 
+lon1 J client 2 30000 | ours first at None | end -0.3 -0.6 -0.5 -0.8 | fit 1e+00 4e-01 3e-02 3e-01 | last 4e-01 5e-01 6e-01 1e+00 | forbidden 0 | 
+lon1 J client 3 30000 | ours first at 4212 | end 1.9 4.4 20.2 33.9 | fit 7e-03 8e-06 1e-11 6e-23 | last 3e-03 7e-05 1e-07 1e-16 | forbidden 0 | ('third', 0.5)
+lon1 J client 4 30000 | ours first at None | end -0.3 -0.3 -0.3 -0.4 | fit 7e-01 5e-01 4e-01 5e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon1 J client 5 30000 | ours first at None | end -0.2 -0.4 -0.5 -0.5 | fit 4e-02 8e-02 3e-01 7e-02 | last 1e+00 1e+00 4e-01 7e-02 | forbidden 0 | 
+lon1 J client 6 30000 | ours first at 1314 | end 4.0 12.6 37.4 68.6 | fit 1e-05 8e-11 1e-21 5e-44 | last 2e-04 6e-08 4e-14 1e-29 | forbidden 0 | ('lowest 10%', 0.2)
+lon1 - client 1 30000 | ours first at None | end -0.4 -0.5 -0.6 -0.7 | fit 6e-01 7e-01 4e-01 2e-01 | last 7e-01 4e-01 9e-01 5e-01 | forbidden 0 | 
+lon1 - client 2 30000 | ours first at None | end -0.7 -0.7 -0.9 -1.0 | fit 5e-01 1e-01 4e-01 9e-01 | last 9e-01 7e-01 9e-01 9e-01 | forbidden 0 | 
+lon1 - client 3 30000 | ours first at None | end 0.1 -0.2 -0.0 -0.6 | fit 1e+00 6e-01 2e-01 2e-01 | last 1e+00 6e-01 6e-01 3e-01 | forbidden 0 | 
+lon1 - client 4 30000 | ours first at None | end -0.1 -0.2 -0.3 -0.2 | fit 1e-01 6e-01 7e-01 7e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon1 - client 5 30000 | ours first at None | end -0.3 -0.4 -0.5 -0.6 | fit 2e-01 9e-01 4e-01 4e-01 | last 1e+00 9e-01 1e+00 9e-01 | forbidden 0 | 
+lon1 - client 6 30000 | ours first at None | end -0.4 -0.4 -0.6 -0.6 | fit 7e-01 9e-01 9e-01 6e-01 | last 7e-01 6e-01 1e+00 6e-01 | forbidden 0 | 
+lon2 A client 1 30000 | ours first at None | end -0.4 -0.6 -0.6 -0.7 | fit 6e-01 3e-01 3e-01 1e-01 | last 3e-01 3e-01 6e-01 6e-01 | forbidden 0 | 
+lon2 A client 2 30000 | ours first at 28928 | end -0.4 0.2 0.8 2.2 | fit 2e-01 4e-03 3e-04 4e-05 | last 2e-01 2e-03 2e-03 2e-05 | forbidden 0 | ('last, top_p cut', 0.8)
+lon2 A client 3 30000 | ours first at None | end -0.2 -0.2 0.7 2.8 | fit 6e-02 2e-02 4e-04 4e-04 | last 4e-01 6e-02 1e-02 1e-02 | forbidden 0 | 
+lon2 A client 4 30000 | ours first at 10226 | end -0.1 0.5 3.3 6.4 | fit 8e-02 3e-03 5e-06 2e-09 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | ('lowest 10%', 0.8)
+lon2 A client 5 30000 | ours first at 5579 | end 0.6 4.0 8.0 15.1 | fit 2e-03 7e-07 1e-09 1e-16 | last 1e+00 9e-01 3e-01 5e-01 | forbidden 0 | ('flatter or steeper', 1.07)
+lon2 A client 6 30000 | ours first at None | end -0.4 -0.5 -0.6 -0.1 | fit 5e-01 4e-01 4e-01 5e-02 | last 2e-01 2e-01 3e-01 3e-01 | forbidden 0 | 
+lon2 B client 1 30000 | ours first at None | end -0.1 0.7 -0.6 -0.6 | fit 2e-01 1e-02 6e-02 3e-02 | last 6e-01 3e-01 2e-01 5e-01 | forbidden 0 | 
+lon2 B client 2 30000 | ours first at None | end -0.6 -0.6 -0.4 0.1 | fit 7e-01 6e-01 8e-01 3e-01 | last 9e-01 9e-01 8e-01 5e-01 | forbidden 0 | 
+lon2 B client 3 30000 | ours first at None | end -0.4 -0.5 -0.2 0.9 | fit 5e-01 9e-02 2e-03 5e-05 | last 7e-01 4e-01 7e-02 5e-02 | forbidden 0 | 
+lon2 B client 4 30000 | ours first at None | end 0.2 -0.1 0.0 -0.4 | fit 9e-01 7e-01 3e-01 1e+00 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon2 B client 5 30000 | ours first at 8227 | end 0.6 1.5 3.3 4.7 | fit 9e-04 4e-05 7e-06 4e-08 | last 1e+00 8e-01 6e-01 8e-01 | forbidden 0 | ('flatter or steeper', 0.93)
+lon2 B client 6 30000 | ours first at 7008 | end 0.6 2.9 5.8 24.7 | fit 1e-03 1e-06 4e-10 6e-28 | last 4e-03 1e-04 2e-04 9e-10 | forbidden 0 | ('flatter or steeper', 1.15)
+lon2 C client 1 30000 | ours first at None | end -0.2 -0.4 -0.7 -0.6 | fit 5e-01 8e-01 7e-01 1e-01 | last 1e+00 7e-01 5e-01 7e-01 | forbidden 0 | 
+lon2 C client 2 30000 | ours first at None | end -0.6 -0.6 -0.6 -0.9 | fit 7e-01 9e-01 8e-01 9e-01 | last 7e-01 6e-01 9e-01 8e-01 | forbidden 0 | 
+lon2 C client 3 30000 | ours first at None | end -0.3 -0.4 -0.6 -0.6 | fit 5e-01 6e-01 5e-01 7e-01 | last 1e+00 9e-01 9e-01 6e-01 | forbidden 0 | 
+lon2 C client 4 30000 | ours first at None | end -0.1 -0.0 0.1 0.0 | fit 1e-01 1e-01 4e-01 5e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon2 C client 5 30000 | ours first at None | end -0.2 -0.4 -0.4 -0.4 | fit 2e-01 4e-01 1e-01 3e-02 | last 8e-01 7e-01 5e-01 9e-01 | forbidden 0 | 
+lon2 C client 6 30000 | ours first at None | end -0.3 -0.5 0.9 -0.5 | fit 6e-01 9e-01 8e-01 4e-01 | last 9e-01 9e-01 7e-01 4e-01 | forbidden 0 | 
+lon2 D client 1 30000 | ours first at None | end -0.3 -0.4 -0.6 -0.6 | fit 6e-01 2e-01 4e-01 1e-01 | last 5e-01 5e-01 7e-01 5e-01 | forbidden 0 | 
+lon2 D client 2 30000 | ours first at 1223 | end 13.5 21.3 64.3 139.1 | fit 9e-03 4e-03 9e-04 3e-06 | last 1e-01 3e-02 2e-02 6e-04 | forbidden 0 | ('rank 8 and later', 2.0)
+lon2 D client 3 30000 | ours first at 10214 | end -0.2 0.5 3.1 8.7 | fit 9e-01 1e+00 2e-01 2e-01 | last 9e-01 7e-01 7e-02 8e-02 | forbidden 0 | ('rank 8 and later', 4.999999999999999)
+lon2 D client 4 30000 | ours first at 759 | end 14.4 37.0 95.7 207.6 | fit 6e-02 1e-03 4e-07 1e-11 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | ('rank 8 and later', 2.0)
+lon2 D client 5 30000 | ours first at 1031 | end 16.9 35.3 80.7 168.3 | fit 2e-04 7e-05 7e-07 2e-10 | last 2e-01 4e-01 1e-01 6e-04 | forbidden 0 | ('rank 8 and later', 4.999999999999999)
+lon2 D client 6 30000 | ours first at 2015 | end 4.8 8.7 41.2 101.6 | fit 3e-01 1e+00 6e-01 4e-02 | last 7e-01 1e-01 6e-04 6e-07 | forbidden 0 | ('rank 8 and later', 4.999999999999999)
+lon2 E client 1 30000 | ours first at None | end -0.3 -0.5 -0.4 -0.5 | fit 6e-02 3e-01 8e-01 7e-01 | last 9e-02 4e-01 7e-01 5e-01 | forbidden 0 | 
+lon2 E client 2 30000 | ours first at None | end -0.5 -0.4 -0.9 -0.9 | fit 7e-01 7e-01 1e-01 8e-01 | last 6e-01 9e-01 1e+00 8e-01 | forbidden 0 | 
+lon2 E client 3 30000 | ours first at None | end -0.4 -0.5 -0.6 -0.7 | fit 9e-01 2e-01 4e-01 9e-01 | last 7e-01 4e-01 1e+00 8e-01 | forbidden 0 | 
+lon2 E client 4 30000 | ours first at None | end -0.0 -0.3 -0.3 -0.4 | fit 2e-01 6e-01 8e-01 5e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon2 E client 5 30000 | ours first at None | end -0.1 -0.4 -0.5 -0.5 | fit 1e-01 2e-01 3e-01 3e-01 | last 4e-01 4e-01 1e+00 9e-01 | forbidden 0 | 
+lon2 E client 6 30000 | ours first at None | end -0.4 -0.4 -0.6 -0.6 | fit 3e-01 2e-01 2e-01 5e-01 | last 6e-01 2e-01 2e-01 8e-01 | forbidden 0 | 
+lon2 F client 1 30000 | ours first at None | end -0.4 -0.5 -0.6 -0.6 | fit 7e-01 9e-01 3e-01 4e-01 | last 7e-01 1e+00 3e-01 4e-01 | forbidden 0 | 
+lon2 F client 2 30000 | ours first at None | end -0.6 -0.5 -0.3 -0.1 | fit 9e-01 6e-01 4e-01 9e-02 | last 3e-01 6e-01 9e-01 9e-01 | forbidden 0 | 
+lon2 F client 3 30000 | ours first at None | end -0.4 -0.5 -0.6 -0.6 | fit 6e-01 6e-01 1e+00 4e-01 | last 8e-01 6e-01 5e-01 1e-01 | forbidden 0 | 
+lon2 F client 4 30000 | ours first at None | end 0.0 -0.1 0.1 0.2 | fit 8e-01 8e-01 3e-01 6e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon2 F client 5 30000 | ours first at 6551 | end 0.5 2.6 9.3 20.6 | fit 5e-01 1e-01 2e-02 1e-04 | last 3e-01 8e-02 4e-02 6e-04 | forbidden 0 | ('lowest 2% of the chance', 0.5)
+lon2 F client 6 30000 | ours first at None | end -0.4 -0.5 -0.5 -0.6 | fit 8e-01 9e-01 7e-01 2e-01 | last 5e-01 5e-01 4e-01 1e+00 | forbidden 0 | 
+lon2 G client 1 30000 | ours first at None | end -0.4 -0.4 -0.5 -0.6 | fit 5e-01 1e+00 1e-01 9e-02 | last 9e-01 1e+00 9e-01 6e-01 | forbidden 0 | 
+lon2 G client 2 30000 | ours first at None | end -0.4 -0.6 -0.6 -0.7 | fit 7e-01 5e-01 3e-01 8e-01 | last 4e-01 9e-01 8e-01 2e-01 | forbidden 0 | 
+lon2 G client 3 30000 | ours first at None | end -0.4 -0.0 -0.5 -0.6 | fit 8e-01 1e-01 2e-01 1e-02 | last 6e-01 2e-01 4e-01 2e-02 | forbidden 0 | 
+lon2 G client 4 30000 | ours first at None | end 0.1 -0.1 -0.1 -0.1 | fit 2e-01 9e-01 5e-01 1e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon2 G client 5 30000 | ours first at None | end -0.4 -0.4 -0.5 -0.1 | fit 4e-01 6e-01 4e-01 6e-02 | last 1e+00 6e-01 2e-01 5e-02 | forbidden 0 | 
+lon2 G client 6 30000 | ours first at None | end -0.4 -0.4 -0.6 -0.7 | fit 6e-01 6e-02 3e-01 6e-01 | last 9e-01 6e-01 9e-01 5e-01 | forbidden 0 | 
+lon2 H client 1 30000 | ours first at None | end -0.1 -0.5 -0.4 -0.7 | fit 5e-01 7e-01 8e-01 1e+00 | last 8e-01 7e-01 6e-01 7e-01 | forbidden 0 | 
+lon2 H client 2 30000 | ours first at 14651 | end -0.5 -0.2 2.5 1.9 | fit 9e-01 1e-01 4e-05 6e-06 | last 1e+00 4e-01 9e-01 9e-01 | forbidden 0 | ('lowest 10%', 0.8)
+lon2 H client 3 30000 | ours first at None | end -0.4 -0.4 -0.5 -0.6 | fit 5e-01 2e-01 5e-01 1e-01 | last 9e-01 1e+00 5e-01 2e-01 | forbidden 0 | 
+lon2 H client 4 30000 | ours first at 29040 | end 0.1 0.9 0.4 3.1 | fit 8e-02 1e-04 3e-05 8e-09 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | ('lowest 10%', 0.8)
+lon2 H client 5 30000 | ours first at 28261 | end -0.1 0.1 1.8 2.8 | fit 5e-02 2e-02 3e-04 5e-05 | last 4e-01 5e-01 2e-01 6e-02 | forbidden 0 | ('rank 8 and later', 0.5)
+lon2 H client 6 30000 | ours first at None | end -0.0 1.2 -0.2 0.8 | fit 1e-01 6e-02 5e-02 8e-05 | last 7e-01 3e-01 8e-01 2e-01 | forbidden 0 | 
+lon2 I client 1 30000 | ours first at 5037 | end 1.5 4.8 20.1 35.3 | fit 2e-04 4e-07 8e-23 7e-38 | last 6e-02 2e-04 1e-14 1e-23 | forbidden 0 | ('flatter or steeper', 1.3)
+lon2 I client 2 30000 | ours first at 868 | end 3.8 9.2 37.7 72.5 | fit 3e-06 3e-11 9e-40 3e-72 | last 2e-05 9e-06 5e-16 6e-23 | forbidden 0 | ('flatter or steeper', 1.15)
+lon2 I client 3 30000 | ours first at 2156 | end 4.1 8.8 21.1 58.7 | fit 2e-07 8e-12 9e-24 7e-57 | last 5e-04 2e-05 2e-10 3e-31 | forbidden 0 | ('flatter or steeper', 1.3)
+lon2 I client 4 30000 | ours first at 1301 | end 10.4 21.6 49.4 101.8 | fit 5e-13 6e-23 3e-47 3e-93 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | ('flatter or steeper', 1.15)
+lon2 I client 5 30000 | ours first at 2151 | end 4.4 11.0 29.8 62.6 | fit 1e-06 6e-13 7e-29 6e-56 | last 5e-01 7e-01 6e-01 6e-01 | forbidden 0 | ('flatter or steeper', 1.15)
+lon2 I client 6 30000 | ours first at 1476 | end 6.5 15.0 37.3 79.5 | fit 5e-10 3e-18 1e-39 6e-79 | last 3e-05 7e-09 1e-19 1e-35 | forbidden 0 | ('flatter or steeper', 1.3)
+lon2 J client 1 30000 | ours first at None | end -0.3 -0.4 -0.5 -0.6 | fit 9e-01 6e-01 9e-01 8e-01 | last 3e-01 4e-01 9e-01 7e-01 | forbidden 0 | 
+lon2 J client 2 30000 | ours first at None | end -0.4 -0.2 -0.9 -0.9 | fit 5e-01 3e-01 1e-01 3e-01 | last 1e-01 1e-01 9e-01 6e-01 | forbidden 0 | 
+lon2 J client 3 30000 | ours first at None | end -0.4 -0.5 -0.6 -0.7 | fit 6e-01 9e-01 5e-01 8e-01 | last 3e-01 3e-01 8e-01 6e-01 | forbidden 0 | 
+lon2 J client 4 30000 | ours first at 5242 | end 2.1 5.1 49.8 107.7 | fit 4e-01 2e-01 5e-01 7e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | ('last but one', 0.8)
+lon2 J client 5 30000 | ours first at None | end -0.3 -0.4 -0.6 -0.6 | fit 3e-01 7e-01 8e-01 6e-01 | last 3e-01 7e-01 7e-01 5e-01 | forbidden 0 | 
+lon2 J client 6 30000 | ours first at None | end -0.4 -0.4 -0.4 -0.3 | fit 7e-02 1e-01 3e-01 7e-01 | last 3e-01 7e-01 7e-01 8e-01 | forbidden 0 | 
+lon2 - client 1 30000 | ours first at None | end -0.4 -0.4 -0.6 -0.7 | fit 8e-01 8e-01 3e-02 8e-01 | last 8e-01 9e-01 2e-01 5e-01 | forbidden 0 | 
+lon2 - client 2 30000 | ours first at None | end -0.5 -0.7 -0.8 -0.7 | fit 7e-01 9e-02 5e-01 5e-01 | last 4e-01 5e-01 7e-01 7e-01 | forbidden 0 | 
+lon2 - client 3 30000 | ours first at None | end -0.3 -0.3 0.5 -0.6 | fit 8e-01 7e-01 6e-01 3e-01 | last 9e-01 5e-01 9e-02 3e-01 | forbidden 0 | 
+lon2 - client 4 30000 | ours first at None | end -0.2 -0.3 -0.3 -0.4 | fit 8e-01 7e-01 8e-01 4e-01 | last 2e+00 2e+00 2e+00 2e+00 | forbidden 0 | 
+lon2 - client 5 30000 | ours first at None | end 0.2 -0.4 -0.5 -0.6 | fit 6e-01 1e-01 1e+00 4e-01 | last 3e-01 7e-01 1e+00 7e-01 | forbidden 0 | 
+lon2 - client 6 30000 | ours first at None | end -0.3 -0.5 -0.6 -0.6 | fit 4e-01 3e-01 3e-01 1e-01 | last 2e-01 2e-01 2e-01 1e-01 | forbidden 0 | 
+
+all six clients
+| set, label | forbidden: clients at 3k/6k/15k/30k | last: clients at 3k/6k/15k/30k | fit: clients at 3k/6k/15k/30k | ours: clients at 3k/6k/15k/30k |
+| lon1 A | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon1 B | 0/0/0/0 | 2/2/3/3 | 2/2/2/3 | 2/2/3/3 |
+| lon1 C | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon1 D | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon1 E | 0/0/0/0 | 1/3/5/5 | 2/2/4/5 | 1/2/5/6 |
+| lon1 F | 0/0/0/0 | 0/0/1/1 | 0/0/1/1 | 0/0/1/1 |
+| lon1 G | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon1 H | 0/0/0/0 | 0/1/1/1 | 1/1/2/2 | 1/2/2/2 |
+| lon1 I | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 6/6/6/6 |
+| lon1 J | 0/0/0/0 | 1/2/2/2 | 1/2/2/2 | 1/2/2/2 |
+| lon1 - | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon2 A | 0/0/0/0 | 0/0/0/1 | 0/1/4/4 | 0/1/2/3 |
+| lon2 B | 0/0/0/0 | 0/1/1/1 | 1/2/2/3 | 0/0/2/2 |
+| lon2 C | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon2 D | 0/0/0/0 | 0/0/1/3 | 1/1/3/3 | 4/4/5/5 |
+| lon2 E | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon2 F | 0/0/0/0 | 0/0/0/1 | 0/0/0/1 | 0/0/1/1 |
+| lon2 G | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon2 H | 0/0/0/0 | 0/0/0/0 | 0/1/3/4 | 0/0/1/3 |
+| lon2 I | 0/0/0/0 | 3/4/4/4 | 6/6/6/6 | 5/6/6/6 |
+| lon2 J | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/1/1/1 |
+| lon2 - | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+labels with at least one client, of 20 (correct ones included): forbidden [0, 0, 0, 0]
+labels with at least one client, of 20 (correct ones included): last [4, 6, 8, 10]
+labels with at least one client, of 20 (correct ones included): fit [7, 9, 10, 11]
+labels with at least one client, of 20 (correct ones included): ours [7, 9, 13, 13]
+two counts [4, 6, 8, 10] ours or fit [8, 11, 13, 13]
+
+clients 1 to 3, the kinds that the one-file check sends
+| set, label | forbidden: clients at 3k/6k/15k/30k | last: clients at 3k/6k/15k/30k | fit: clients at 3k/6k/15k/30k | ours: clients at 3k/6k/15k/30k |
+| lon1 A | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon1 B | 0/0/0/0 | 2/2/3/3 | 2/2/2/3 | 2/2/3/3 |
+| lon1 C | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon1 D | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon1 E | 0/0/0/0 | 0/1/3/3 | 1/1/3/2 | 0/1/3/3 |
+| lon1 F | 0/0/0/0 | 0/0/1/1 | 0/0/1/1 | 0/0/1/1 |
+| lon1 G | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon1 H | 0/0/0/0 | 0/1/1/1 | 1/1/2/2 | 1/2/2/2 |
+| lon1 I | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 3/3/3/3 |
+| lon1 J | 0/0/0/0 | 0/1/1/1 | 0/1/1/1 | 0/1/1/1 |
+| lon1 - | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon2 A | 0/0/0/0 | 0/0/0/1 | 0/0/2/2 | 0/0/0/1 |
+| lon2 B | 0/0/0/0 | 0/0/0/0 | 0/0/0/1 | 0/0/0/0 |
+| lon2 C | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon2 D | 0/0/0/0 | 0/0/0/1 | 0/0/1/1 | 1/1/2/2 |
+| lon2 E | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon2 F | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon2 G | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon2 H | 0/0/0/0 | 0/0/0/0 | 0/0/1/1 | 0/0/1/1 |
+| lon2 I | 0/0/0/0 | 2/3/3/3 | 3/3/3/3 | 2/3/3/3 |
+| lon2 J | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+| lon2 - | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 | 0/0/0/0 |
+labels with at least one client, of 20 (correct ones included): forbidden [0, 0, 0, 0]
+labels with at least one client, of 20 (correct ones included): last [2, 5, 6, 8]
+labels with at least one client, of 20 (correct ones included): fit [4, 5, 9, 10]
+labels with at least one client, of 20 (correct ones included): ours [5, 7, 9, 10]
+two counts [2, 5, 6, 8] ours or fit [6, 7, 10, 11]
+finished

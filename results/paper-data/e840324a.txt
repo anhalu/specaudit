@@ -1,0 +1,33 @@
+=== CERT stage=mixed tag=mx35 -> 
+NVIDIA H100 80GB HBM3, 2265 MiB
+vllm 0.35.0: 300,000 tokens or 180 s at each of [30, 150] rows, 24 client processes
+30 rows: judged after 48 s
+
+## About 30 rows: rows reported by the server min 0, median 20.0, max 524; above 64 in 13% of 506 samples; 36.3 s of arrivals, at most 529 requests in flight; counters (with 8 front ends each counts only its own part of a step, so the reported rows are the measure) {'sum': 347522.0, 'bucket': 51846.0, 'count': 52134.0}
+| client | tokens | forbidden or wrong (filter) | first at | sent values ruled out 1,000:1 at | 10,000:1 at | last evidence, log10 | what fits |
+|---|---|---|---|---|---|---|---|
+| greedy | 74,791 | 0  | - | - | - | None | right |
+| greedy, penalties | 28,913 | 0  | - | - | - | None | right |
+| T 0.7, top_p 0.8, top_k 20 | 75,726 | 0  | - | - | - | -1.0 | the values you sent fit |
+| T 1, top_p 0.95 | 28,290 | 0  | - | - | - | -0.98 | the values you sent fit |
+| T 0.2, top_p 0.8 | 45,401 | 31 {'top_p': 31} | 1,281 of its own, 6,597 of all, 8.3 s | 1,355 of its own, 6,671 of all, 8.3 s | 1,355 of its own, 6,671 of all, 8.3 s | -134.83 | ruled out, no tried value fits |
+| T 0.7, min_p 0.05, top_p 0.95 | 30,457 | 0  | - | 266 of its own, 3,420 of all, 8.0 s | 266 of its own, 3,420 of all, 8.0 s | 110.43 | the values you sent are ruled out; what could explain it: the last allowed token is lost, in 50% of the steps where top_p drops nothing; or the filter itself is wrong |
+| seed, T 0.7, top_p 0.9 | 16,535 | 0  | - | - | - | -0.56 | the values you sent fit |
+ACCUSED at 30 rows: yes, first by 'T 0.7, min_p 0.05, top_p 0.95' after 266 of its own, 3,420 of all, 8.0 s; clients: T 0.2, top_p 0.8, T 0.7, min_p 0.05, top_p 0.95
+150 rows: judged after 21 s
+
+## About 150 rows: rows reported by the server min 0, median 200, max 542; above 64 in 81% of 183 samples; 14.9 s of arrivals, at most 547 requests in flight; counters (with 8 front ends each counts only its own part of a step, so the reported rows are the measure) {'sum': 329466.0, 'bucket': 12231.0, 'count': 13215.0}
+| client | tokens | forbidden or wrong (filter) | first at | sent values ruled out 1,000:1 at | 10,000:1 at | last evidence, log10 | what fits |
+|---|---|---|---|---|---|---|---|
+| greedy | 73,712 | 0  | - | - | - | None | right |
+| greedy, penalties | 30,923 | 0  | - | - | - | None | right |
+| T 0.7, top_p 0.8, top_k 20 | 77,936 | 0  | - | - | - | -1.06 | the values you sent fit |
+| T 1, top_p 0.95 | 29,990 | 0  | - | - | - | -0.96 | the values you sent fit |
+| T 0.2, top_p 0.8 | 44,397 | 66 {'top_p': 66} | 246 of its own, 2,760 of all, 1.1 s | 329 of its own, 2,843 of all, 1.1 s | 329 of its own, 2,843 of all, 1.1 s | -274.44 | ruled out, no tried value fits |
+| T 0.7, min_p 0.05, top_p 0.95 | 27,539 | 0  | - | 1,074 of its own, 11,053 of all, 1.8 s | 1,074 of its own, 11,053 of all, 1.8 s | 451.26 | the values you sent are ruled out; what could explain it: the last allowed token is lost, in 90% of the steps where top_p drops nothing; or the filter itself is wrong |
+| seed, T 0.7, top_p 0.9 | 15,738 | 0  | - | - | - | -0.74 | the values you sent fit |
+ACCUSED at 150 rows: yes, first by 'T 0.2, top_p 0.8' after 246 of its own, 2,760 of all, 1.1 s; clients: T 0.2, top_p 0.8, T 0.7, min_p 0.05, top_p 0.95
+
+A right server: 10 groups are watched for ruled-out values, each accused with probability at most 1/1,000 over the whole stream, so at most 1.0% for this run (0.10% at 10,000:1). Forbidden and not-best tokens never come from a right server.
+173 s without the start of the server
+=== done rc=0

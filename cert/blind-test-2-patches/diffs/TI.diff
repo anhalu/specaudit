@@ -1,0 +1,10 @@
+--- a/vllm/entrypoints/openai/chat_completion/protocol.py
++++ b/vllm/entrypoints/openai/chat_completion/protocol.py
+@@ -1136,6 +1136,7 @@
+         return data
+ 
+ 
++# One answer for each conversation.
+ class BatchChatCompletionRequest(OpenAIBaseModel):
+     """Request model for the /v1/chat/completions/batch endpoint.
+ 

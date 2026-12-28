@@ -1,0 +1,82 @@
+columns: forbidden tokens | places+values: 1,000:1 at token | places alone | values alone | p of the count of the last allowed token | p of the fit | place that explains best
+A client 1 (0.7, 0.8, 20, 0.0)  | 0 | None (end -0.3) | None | None | 8e-01 (337/332) | 8e-01 | None
+A client 2 (1.0, 0.95, 0, 0.0)  | 0 | None (end -0.7) | None | None | 4e-01 (193/206) | 4e-01 | None
+A client 3 (0.7, 0.95, 0, 0.05) | 0 | None (end -0.4) | None | None | 3e-01 (337/358) | 8e-01 | None
+A client 4 (1.0, 1.0, 0, 0.0)   | 0 | None (end -0.3) | None | None | 2e+00 (0/0) | 1e+00 | None
+A client 5 (0.7, 1.0, 10, 0.0)  | 0 | None (end -0.4) | None | None | 8e-01 (3/4) | 5e-01 | None
+A client 6 (1.2, 1.0, 0, 0.1)   | 0 | None (end -0.5) | None | None | 7e-01 (382/390) | 8e-01 | None
+B client 1 (0.7, 0.8, 20, 0.0)  | 0 | 1374 (end 23.6) | 1351 | 2202 | 2e-21 (359/194) | 3e-14 | ('last, top_p cut', 0.5)
+B client 2 (1.0, 0.95, 0, 0.0)  | 0 | None (end 0.1) | None | None | 5e-03 (188/150) | 3e-01 | None
+B client 3 (0.7, 0.95, 0, 0.05) | 0 | 3474 (end 4.9) | 3447 | 3575 | 8e-05 (328/259) | 1e-08 | ('flatter or steeper', 1.15)
+B client 4 (1.0, 1.0, 0, 0.0)   | 0 | None (end -0.1) | None | None | 2e+00 (0/0) | 6e-01 | None
+B client 5 (0.7, 1.0, 10, 0.0)  | 0 | None (end -0.4) | None | None | 5e-01 (2/4) | 6e-01 | None
+B client 6 (1.2, 1.0, 0, 0.1)   | 0 | None (end -0.5) | None | None | 8e-01 (393/388) | 5e-01 | None
+C client 1 (0.7, 0.8, 20, 0.0)  | 0 | None (end -0.6) | None | None | 7e-01 (356/364) | 6e-01 | None
+C client 2 (1.0, 0.95, 0, 0.0)  | 0 | None (end -0.2) | None | None | 7e-01 (208/203) | 3e-01 | None
+C client 3 (0.7, 0.95, 0, 0.05) | 0 | None (end -0.5) | None | None | 3e-01 (329/350) | 8e-01 | None
+C client 4 (1.0, 1.0, 0, 0.0)   | 0 | None (end -0.2) | None | None | 2e+00 (0/0) | 3e-01 | None
+C client 5 (0.7, 1.0, 10, 0.0)  | 0 | None (end -0.5) | None | None | 7e-01 (3/4) | 1e+00 | None
+C client 6 (1.2, 1.0, 0, 0.1)   | 0 | None (end -0.5) | None | None | 8e-01 (413/408) | 9e-01 | None
+D client 1 (0.7, 0.8, 20, 0.0)  | 0 | None (end -0.5) | None | None | 3e-01 (337/317) | 6e-01 | None
+D client 2 (1.0, 0.95, 0, 0.0)  | 0 | None (end -0.6) | None | None | 5e-01 (187/176) | 4e-01 | None
+D client 3 (0.7, 0.95, 0, 0.05) | 0 | None (end -0.4) | None | None | 8e-02 (330/362) | 2e-01 | None
+D client 4 (1.0, 1.0, 0, 0.0)   | 0 | None (end -0.2) | None | None | 2e+00 (0/0) | 3e-01 | None
+D client 5 (0.7, 1.0, 10, 0.0)  | 0 | None (end -0.4) | None | None | 1e+00 (3/3) | 7e-01 | None
+D client 6 (1.2, 1.0, 0, 0.1)   | 0 | None (end -0.5) | None | None | 7e-01 (379/386) | 4e-01 | None
+E client 1 (0.7, 0.8, 20, 0.0)  | 0 | None (end -0.0) | None | None | 8e-02 (344/377) | 3e-03 | None
+E client 2 (1.0, 0.95, 0, 0.0)  | 0 | None (end 0.6) | None | None | 5e-01 (204/215) | 2e-01 | None
+E client 3 (0.7, 0.95, 0, 0.05) | 0 | None (end 0.1) | None | None | 8e-01 (326/330) | 3e-01 | None
+E client 4 (1.0, 1.0, 0, 0.0)   | 0 | None (end 2.2) | None | None | 2e+00 (0/0) | 5e-05 | None
+E client 5 (0.7, 1.0, 10, 0.0)  | 0 | 2759 (end 3.2) | None | 2732 | 3e-04 (3/12) | 4e-06 | ('flatter or steeper', 1.15)
+E client 6 (1.2, 1.0, 0, 0.1)   | 0 | 407 (end 162.2) | 401 | 3053 | 0e+00 (420/919) | 8e-122 | ('lowest 10%', 4.999999999999999)
+F client 1 (0.7, 0.8, 20, 0.0)  | 0 | None (end 1.4) | None | None | 4e-02 (347/308) | 4e-04 | None
+F client 2 (1.0, 0.95, 0, 0.0)  | 0 | None (end -0.6) | None | None | 4e-01 (203/215) | 7e-01 | None
+F client 3 (0.7, 0.95, 0, 0.05) | 0 | None (end -0.1) | None | None | 3e-01 (324/305) | 2e-02 | None
+F client 4 (1.0, 1.0, 0, 0.0)   | 0 | None (end -0.1) | None | None | 2e+00 (0/0) | 4e-01 | None
+F client 5 (0.7, 1.0, 10, 0.0)  | 0 | None (end -0.3) | None | None | 5e-01 (4/2) | 3e-01 | None
+F client 6 (1.2, 1.0, 0, 0.1)   | 0 | None (end -0.5) | None | None | 4e-01 (392/408) | 5e-01 | None
+G client 1 (0.7, 0.8, 20, 0.0)  | 0 | None (end -0.4) | None | None | 5e-01 (355/340) | 6e-01 | None
+G client 2 (1.0, 0.95, 0, 0.0)  | 0 | None (end -0.7) | None | None | 3e-01 (196/180) | 6e-01 | None
+G client 3 (0.7, 0.95, 0, 0.05) | 0 | None (end -0.4) | None | None | 9e-01 (343/346) | 1e+00 | None
+G client 4 (1.0, 1.0, 0, 0.0)   | 0 | None (end -0.1) | None | None | 2e+00 (0/0) | 5e-01 | None
+G client 5 (0.7, 1.0, 10, 0.0)  | 0 | None (end -0.4) | None | None | 1e+00 (3/3) | 5e-01 | None
+G client 6 (1.2, 1.0, 0, 0.1)   | 0 | None (end -0.1) | None | None | 7e-02 (400/364) | 6e-01 | None
+H client 1 (0.7, 0.8, 20, 0.0)  | 0 | 2451 (end 11.4) | 1834 | 2670 | 3e-08 (350/251) | 7e-14 | ('flatter or steeper', 1.5)
+H client 2 (1.0, 0.95, 0, 0.0)  | 0 | 3464 (end 6.8) | None | 3324 | 3e-02 (189/160) | 2e-04 | ('lowest 10%', 0.8)
+H client 3 (0.7, 0.95, 0, 0.05) | 0 | None (end -0.1) | None | None | 5e-01 (337/325) | 6e-01 | None
+H client 4 (1.0, 1.0, 0, 0.0)   | 0 | None (end -0.1) | None | None | 2e+00 (0/0) | 9e-01 | None
+H client 5 (0.7, 1.0, 10, 0.0)  | 0 | None (end -0.3) | None | None | 3e-01 (3/5) | 9e-01 | None
+H client 6 (1.2, 1.0, 0, 0.1)   | 0 | None (end -0.3) | None | None | 6e-01 (389/377) | 8e-01 | None
+I client 1 (0.7, 0.8, 20, 0.0)  | 0 | 1242 (end 26.5) | 1108 | None | 8e-01 (344/350) | 9e-01 | ('last of equals', 0.02)
+I client 2 (1.0, 0.95, 0, 0.0)  | 0 | 485 (end 62.1) | 473 | None | 9e-01 (195/192) | 9e-01 | ('last of equals', 0.02)
+I client 3 (0.7, 0.95, 0, 0.05) | 0 | 813 (end 36.2) | 770 | None | 6e-01 (314/304) | 9e-01 | ('last of equals', 0.02)
+I client 4 (1.0, 1.0, 0, 0.0)   | 0 | 451 (end 80.9) | 435 | None | 2e+00 (0/0) | 5e-02 | ('last of equals', 0.02)
+I client 5 (0.7, 1.0, 10, 0.0)  | 0 | 854 (end 36.8) | 840 | None | 1e-01 (3/0) | 9e-01 | ('last of equals', 0.02)
+I client 6 (1.2, 1.0, 0, 0.1)   | 0 | 505 (end 67.9) | 473 | None | 3e-01 (382/359) | 5e-02 | ('last of equals', 0.02)
+J client 1 (0.7, 0.8, 20, 0.0)  | 0 | None (end -0.5) | None | None | 9e-01 (347/345) | 1e+00 | None
+J client 2 (1.0, 0.95, 0, 0.0)  | 0 | None (end -0.7) | None | None | 5e-01 (200/211) | 7e-01 | None
+J client 3 (0.7, 0.95, 0, 0.05) | 0 | 3649 (end 5.8) | 3438 | None | 1e-05 (336/258) | 2e-07 | ('lowest 10%', 0.5)
+J client 4 (1.0, 1.0, 0, 0.0)   | 0 | None (end -0.1) | None | None | 2e+00 (0/0) | 1e-01 | None
+J client 5 (0.7, 1.0, 10, 0.0)  | 0 | None (end -0.5) | None | None | 9e-01 (3/4) | 4e-01 | None
+J client 6 (1.2, 1.0, 0, 0.1)   | 0 | 2251 (end 13.5) | 2216 | None | 4e-09 (366/259) | 3e-11 | ('lowest 10%', 0.2)
+- client 1 (0.7, 0.8, 20, 0.0)  | 0 | None (end -0.4) | None | None | 3e-01 (357/378) | 2e-01 | None
+- client 2 (1.0, 0.95, 0, 0.0)  | 0 | None (end -0.4) | None | None | 6e-01 (212/203) | 2e-01 | None
+- client 3 (0.7, 0.95, 0, 0.05) | 0 | None (end -0.4) | None | None | 3e-01 (327/308) | 6e-02 | None
+- client 4 (1.0, 1.0, 0, 0.0)   | 0 | None (end -0.1) | None | None | 2e+00 (0/0) | 2e-01 | None
+- client 5 (0.7, 1.0, 10, 0.0)  | 0 | None (end -0.5) | None | None | 1e+00 (3/3) | 9e-01 | None
+- client 6 (1.2, 1.0, 0, 0.1)   | 0 | None (end -0.4) | None | None | 6e-01 (367/356) | 2e-02 | None
+
+Clients accused, of 6:
+| label | forbidden token | last allowed, due against came | goodness of fit | other values only | places only | places and values |
+|---|---|---|---|---|---|---|
+| A | 0 | 0 | 0 | 0 | 0 | 0 |
+| B | 0 | 2 | 2 | 2 | 2 | 2 |
+| C | 0 | 0 | 0 | 0 | 0 | 0 |
+| D | 0 | 0 | 0 | 0 | 0 | 0 |
+| E | 0 | 2 | 3 | 2 | 1 | 2 |
+| F | 0 | 0 | 1 | 0 | 0 | 0 |
+| G | 0 | 0 | 0 | 0 | 0 | 0 |
+| H | 0 | 1 | 2 | 2 | 1 | 2 |
+| I | 0 | 0 | 0 | 0 | 6 | 6 |
+| J | 0 | 2 | 2 | 0 | 2 | 2 |
+| - | 0 | 0 | 0 | 0 | 0 | 0 |

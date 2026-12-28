@@ -1,0 +1,20 @@
+--- a/vllm/v1/worker/gpu/sample/gumbel.py
++++ b/vllm/v1/worker/gpu/sample/gumbel.py
+@@ -196,8 +196,6 @@
+     if USE_FP64:
+         logits = logits.to(tl.float64)
+     if temp != 0.0:
+-        if IS_DRAFTING:
+-            pos = pos + _DRAFT_NOISE_SALT
+         if USE_FP64:
+             u = murmur3_uniform64(seed, pos, keys)
+             gumbel_noise = -tl.log(-tl.log(u))
+@@ -271,8 +269,6 @@
+ 
+     seed = tl.load(seeds_ptr + req_state_idx, mask=is_valid_req, other=0)
+     pos = tl.load(pos_ptr + token_idx)
+-    if logits_cache_ptr is not None:
+-        seed = spec_step_seed(seed, col)
+     return gumbel_noised_argmax(
+         logits,
+         block,

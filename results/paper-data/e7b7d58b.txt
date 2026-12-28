@@ -1,0 +1,138 @@
+NVIDIA H100 80GB HBM3, 3869 MiB
+vllm 0.26.0, Qwen3-0.6B, 448 prompts
+1 of 4: ordinary traffic
+2 of 4: requests beside a cut
+3 of 4: the same beside greedy requests, in small and in large batches
+4 of 4: penalties
+
+# WRONG: vllm 0.26.0, model Qwen3-0.6B
+
+Every token was judged against the log-probabilities that the server itself returned for the same step.
+
+| Part | Checked | Wrong |
+|---|---|---|
+| Ordinary traffic | 89,600 tokens in 448 answers | 54 tokens in 54 answers |
+| Requests beside a cut | 56 settings, 64 answers each | 4 settings |
+| The same beside greedy requests, up to 64 rows | 56 settings, 56 answers each | 9 settings |
+| The same beside greedy requests, more than 64 rows | 56 settings, 64 answers each | 10 settings |
+| Presence and frequency penalty, greedy | 64 answers | 0 answers |
+
+Not judged: 225 ordinary tokens too close to a cut; 3, 3 and 3 settings whose scores moved too far between two requests. Time: 40 s.
+
+ANSWERCHECK exit code 1
+# WRONG: vllm 0.26.0, model Qwen3-0.6B
+
+Every token was judged against the log-probabilities that the server itself returned for the same step.
+
+| Part | Checked | Wrong |
+|---|---|---|
+| Ordinary traffic | 89,600 tokens in 448 answers | 54 tokens in 54 answers |
+| Requests beside a cut | 56 settings, 64 answers each | 4 settings |
+| The same beside greedy requests, up to 64 rows | 56 settings, 56 answers each | 9 settings |
+| The same beside greedy requests, more than 64 rows | 56 settings, 64 answers each | 10 settings |
+| Presence and frequency penalty, greedy | 64 answers | 0 answers |
+
+Not judged: 225 ordinary tokens too close to a cut; 3, 3 and 3 settings whose scores moved too far between two requests. Time: 40 s.
+
+## Ordinary traffic returned forbidden tokens
+
+Parameters: temperature 0.7, top_p 0.8, top_k 20. Example: prompt 0, output token 120. **top_p = 0.8, but the better tokens already hold 0.806674 of the probability.**
+
+| Token | Log-probability in the row | Relative to the best, at this temperature | |
+|---|---|---|---|
+| 18805 | -0.3137 | 1.000000 |  |
+| 369 | -1.3137 | 0.239651 | **returned** |
+| 817 | -9.6887 | 0.000002 |  |
+| 18636 | -9.8137 | 0.000001 |  |
+| 315 | -9.8137 | 0.000001 |  |
+| 518 | -10.0637 | 0.000001 |  |
+
+## min-p (alone): forbidden tokens come back
+
+3 of 16 settings. Example: token 264 came 27 times in 64 tries. **min_p = 0.391801, but this token has only 0.391606 times the probability of the best one.**
+
+| Token | Log-probability in the row | Relative to the best, at this temperature | |
+|---|---|---|---|
+| 1105 | -0.8705 | 1.000000 |  |
+| 264 | -1.6205 | 0.391606 | **returned** |
+| 279 | -1.8705 | 0.286505 |  |
+| 1435 | -2.8705 | 0.082085 |  |
+| 1059 | -3.4955 | 0.037581 |  |
+| 220 | -4.3080 | 0.013611 |  |
+
+Repeat it:
+
+```bash
+curl -s http://127.0.0.1:8000/v1/completions -H 'Content-Type: application/json' -d '{"model": "Qwen3-0.6B", "prompt": "A customer\u2019s loyalty card at a store gives", "n": 64, "max_tokens": 1, "ignore_eos": true, "logprobs": 20, "return_tokens_as_token_ids": true, "repetition_penalty": 1.0, "temperature": 0.8, "top_p": 1.0, "top_k": -1, "min_p": 0.3918014586816197, "presence_penalty": 0.0, "frequency_penalty": 0.0}' \
+  | python3 -c "import json, sys, collections; a = json.load(sys.stdin); print(collections.Counter(c['logprobs']['tokens'][-1] for c in a['choices']).most_common())"
+```
+
+## min-p (alone): an allowed token never comes back
+
+1 of 16 settings. Example: token 27874 is allowed and should hold at least 24% of the answers. It never came in 64 tries.
+
+| Token | Log-probability in the row | Relative to the best, at this temperature | |
+|---|---|---|---|
+| 19145 | -1.8400 | 1.000000 |  |
+| 27874 | -1.9650 | 0.855345 | **never returned** |
+| 32466 | -2.4650 | 0.457833 |  |
+| 17163 | -2.9025 | 0.264974 |  |
+| 22502 | -3.2775 | 0.165816 |  |
+| 16523 | -3.7150 | 0.095967 |  |
+
+Repeat it:
+
+```bash
+curl -s http://127.0.0.1:8000/v1/completions -H 'Content-Type: application/json' -d '{"model": "Qwen3-0.6B", "prompt": "Carl\u2019s favorite food is cheese. He ate a sandwich every day this week for lunch and used 2 slices of cheese on each sandwich. He ate cheese and egg omelets for breakfast 3 days in the week using one more slice per omelet than he did per sandwich. He made a big", "n": 64, "max_tokens": 1, "ignore_eos": true, "logprobs": 20, "return_tokens_as_token_ids": true, "repetition_penalty": 1.0, "temperature": 0.8, "top_p": 1.0, "top_k": -1, "min_p": 0.8549176546437689, "presence_penalty": 0.0, "frequency_penalty": 0.0}' \
+  | python3 -c "import json, sys, collections; a = json.load(sys.stdin); print(collections.Counter(c['logprobs']['tokens'][-1] for c in a['choices']).most_common())"
+```
+
+## min-p together with top-p (beside greedy requests, up to 64 rows): an allowed token never comes back
+
+5 of 8 settings. Example: token 1378 is allowed and should hold at least 24% of the answers. It never came in 56 tries.
+
+| Token | Log-probability in the row | Relative to the best, at this temperature | |
+|---|---|---|---|
+| 1156 | -0.6798 | 1.000000 |  |
+| 1378 | -1.3048 | 0.535261 | **never returned** |
+| 2086 | -2.0548 | 0.252840 |  |
+| 61183 | -3.3048 | 0.072440 |  |
+| 4131 | -3.6798 | 0.049787 |  |
+| 9155 | -5.7423 | 0.006330 |  |
+
+Repeat it alone (with a seed, vLLM uses the same kernel as beside greedy requests):
+
+```bash
+curl -s http://127.0.0.1:8000/v1/completions -H 'Content-Type: application/json' -d '{"model": "Qwen3-0.6B", "prompt": "There are 4 snails in one aquarium and 32 snails in another aquarium. The difference between the number of snails in the", "n": 56, "max_tokens": 1, "ignore_eos": true, "logprobs": 20, "return_tokens_as_token_ids": true, "repetition_penalty": 1.0, "temperature": 1.0, "top_p": 0.95, "top_k": -1, "min_p": 0.3455907319781611, "presence_penalty": 0.0, "frequency_penalty": 0.0, "seed": 1}' \
+  | python3 -c "import json, sys, collections; a = json.load(sys.stdin); print(collections.Counter(c['logprobs']['tokens'][-1] for c in a['choices']).most_common())"
+```
+
+## min-p together with top-p (beside greedy requests, more than 64 rows): an allowed token never comes back
+
+1 of 8 settings. Example: token 1416 is allowed and should hold at least 24% of the answers. It never came in 64 tries.
+
+| Token | Log-probability in the row | Relative to the best, at this temperature | |
+|---|---|---|---|
+| 576 | -0.8967 | 1.000000 |  |
+| 1416 | -1.3967 | 0.606531 | **never returned** |
+| 2619 | -2.8967 | 0.135335 |  |
+| 2585 | -3.3967 | 0.082085 |  |
+| 3555 | -3.7717 | 0.056416 |  |
+| 6771 | -3.8967 | 0.049787 |  |
+
+Repeat it alone (with a seed, vLLM uses the same kernel as beside greedy requests):
+
+```bash
+curl -s http://127.0.0.1:8000/v1/completions -H 'Content-Type: application/json' -d '{"model": "Qwen3-0.6B", "prompt": "Jaime is a computer programmer for a company that currently has employed 100 people. Senior programmers are paid $400 more than junior programmers.", "n": 256, "max_tokens": 1, "ignore_eos": true, "logprobs": 20, "return_tokens_as_token_ids": true, "repetition_penalty": 1.0, "temperature": 1.0, "top_p": 0.95, "top_k": -1, "min_p": 0.2865048139372073, "presence_penalty": 0.0, "frequency_penalty": 0.0, "seed": 1}' \
+  | python3 -c "import json, sys, collections; a = json.load(sys.stdin); print(collections.Counter(c['logprobs']['tokens'][-1] for c in a['choices']).most_common())"
+```
+
+## Not checked
+
+Whether the log-probabilities themselves are right (weights, attention, cache, quantization), seeds, how often each allowed token comes, repetition penalty, stop rules, tools and structured output.
+REPEAT the commands of the report
+[('token_id:1105', 47), ('token_id:264', 17)]
+[('token_id:19145', 64)]
+[('token_id:1156', 56)]
+[('token_id:576', 253), ('token_id:1416', 3)]
+=== done rc=0

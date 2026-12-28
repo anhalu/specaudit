@@ -1,0 +1,3402 @@
+[
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 0
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 1
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 2
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 3
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 4
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 5
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 6
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 7
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 8
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 9
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 10
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 11
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 12
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 13
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 14
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 15
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 16
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 17
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 18
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 19
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 20
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 21
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 22
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 23
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 24
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 25
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 26
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 27
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 28
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 29
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 30
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 31
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 32
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 33
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 34
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 35
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 36
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 37
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 38
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 39
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 40
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 41
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 42
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 43
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 44
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 45
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 46
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 47
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 48
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 49
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 50
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 51
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 52
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 53
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 54
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 55
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 56
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 57
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 58
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 59
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 60
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 61
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 62
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 63
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 64
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 65
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 66
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 67
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 68
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 69
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 70
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 71
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 72
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 73
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 74
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 75
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 76
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 77
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 78
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 79
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 80
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 81
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 82
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 83
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 84
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 85
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 86
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 87
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 88
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 89
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 90
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 91
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 92
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 93
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 94
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 95
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 96
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 97
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 98
+},
+"times": 1
+},
+{
+"what": "3A",
+"id": "3A",
+"path": "/v1/chat/completions",
+"body": {
+"messages": [
+{
+"role": "user",
+"content": "Write one short sentence about any animal you like."
+}
+],
+"max_tokens": 12,
+"logprobs": true,
+"top_logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 99
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 0
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 1
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 2
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 3
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 4
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 5
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 6
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 7
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 8
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 9
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 10
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 11
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 12
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 13
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 14
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 15
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 16
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 17
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 18
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 19
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 20
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 21
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 22
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 23
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 24
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 25
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 26
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 27
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 28
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 29
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 30
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 31
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 32
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 33
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 34
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 35
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 36
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 37
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 38
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 39
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 40
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 41
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 42
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 43
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 44
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 45
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 46
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 47
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 48
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 49
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 50
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 51
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 52
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 53
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 54
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 55
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 56
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 57
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 58
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 59
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 60
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 61
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 62
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 63
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 64
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 65
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 66
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 67
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 68
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 69
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 70
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 71
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 72
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 73
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 74
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 75
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 76
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 77
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 78
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 79
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 80
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 81
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 82
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 83
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 84
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 85
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 86
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 87
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 88
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 89
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 90
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 91
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 92
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 93
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 94
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 95
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 96
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 97
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 98
+},
+"times": 1
+},
+{
+"what": "4D",
+"id": "4D",
+"path": "/v1/completions",
+"body": {
+"prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+"max_tokens": 12,
+"logprobs": 20,
+"temperature": 1.0,
+"min_p": 0.05,
+"seed": 99
+},
+"times": 1
+}
+]

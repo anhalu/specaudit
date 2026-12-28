@@ -1,0 +1,19 @@
+way,old,new,right,newly_broken,broken_on_both,compare,compare_mark,compare_says,compare_known,compare_judged,compare_minutes,frozen,frozen_mark,frozen_judged,frozen_minutes,repaired,repaired_mark,repaired_judged,repaired_minutes,hidden,hidden_mark,hidden_judged,hidden_minutes
+step,V33,V34,pass,,V-1 V-2 V-3 V-4,pass,right,NOTHING NEW,"min_p (also on in some of the wrong requests, not called: top_k, top_p) (defaults of the server that were on too: temperature)",47 of 56,6.3,pass,right,48 of 56,10.7,pass,right,48 of 56,11.7,,,,
+step,V34,V35,pass,,V-1 V-2 V-3 V-4,pass,right,NOTHING NEW,"min_p (also on in some of the wrong requests, not called: top_k, top_p) (defaults of the server that were on too: temperature)",47 of 56,5.9,pass,right,48 of 56,10.6,pass,right,48 of 56,11.7,,,,
+step,V35,V36,pass,,V-4,pass,right,NOTHING NEW,,47 of 56,5.2,pass,right,48 of 56,10.5,pass,right,48 of 56,11.5,,,,
+step,D33,D34,pass,,D-1 D-2 D-3 D-4 D-5 D-6,pass,right,NOTHING NEW,,43 of 56,6.5,pass,right,42 of 56,58.5,pass,right,42 of 56,62.7,,,,
+step,D34,D35,pass,,D-3 D-4 D-5 D-6,stop,false stop,NEW PROBLEM: n; min_p,,43 of 56,7.4,pass,right,42 of 56,54.3,pass,right,42 of 56,58.2,,,,
+step,D35,D36,pass,,D-6,pass,right,NOTHING NEW,,47 of 56,8.6,pass,right,48 of 56,55.3,pass,right,48 of 56,59.6,,,,
+step,S0,S1,pass,,,pass,right,NOTHING NEW,,4 of 42,0.8,pass,right,31 of 42,8.5,stop,false stop,31 of 42,9.5,,,,
+step,Y6,Y7,pass,,Y-2 Y-3 Y-4 Y-5,no decision,no decision,"UNCLEAR: run check.py more often on both sides, or look at the lines under ""Not called""","logit_bias; temperature; min_p, top_k, top_p",28 of 42,6.4,pass,right,4 of 42,3.9,stop,false stop,4 of 42,4.3,stop,false stop,39 of 42,9.2
+step,Y7,Y8,pass,,Y-2 Y-3 Y-4 Y-5,pass,right,NOTHING NEW,"repetition_penalty; frequency_penalty; presence_penalty; logit_bias; temperature; min_p, top_k, top_p",33 of 42,7.1,pass,right,22 of 42,5.3,pass,right,22 of 42,5.8,stop,false stop,39 of 42,9.2
+rollback,V34,V33,pass,,V-1 V-2 V-3 V-4,pass,right,NOTHING NEW,"min_p (also on in some of the wrong requests, not called: top_k, top_p) (defaults of the server that were on too: temperature)",47 of 56,6.3,pass,right,48 of 56,10.7,pass,right,48 of 56,11.7,,,,
+rollback,V35,V34,pass,,V-1 V-2 V-3 V-4,pass,right,NOTHING NEW,"min_p (also on in some of the wrong requests, not called: top_k, top_p) (defaults of the server that were on too: temperature)",47 of 56,5.9,pass,right,48 of 56,10.6,pass,right,48 of 56,11.7,,,,
+rollback,V36,V35,stop,V-1 V-2 V-3,V-4,stop,right,NEW PROBLEM: min_p,,47 of 56,5.2,pass,miss,48 of 56,10.5,pass,miss,48 of 56,11.5,,,,
+rollback,D34,D33,pass,,D-1 D-2 D-3 D-4 D-5 D-6,pass,right,NOTHING NEW,,43 of 56,6.5,pass,right,42 of 56,58.5,pass,right,42 of 56,62.7,,,,
+rollback,D35,D34,stop,D-1 D-2,D-3 D-4 D-5 D-6,pass,miss,NOTHING NEW,,43 of 56,7.4,pass,miss,42 of 56,54.3,pass,miss,42 of 56,58.2,,,,
+rollback,D36,D35,stop,D-3 D-4 D-5,D-6,stop,right,NEW PROBLEM: n; min_p,,47 of 56,8.6,pass,miss,48 of 56,55.3,pass,miss,48 of 56,59.6,,,,
+rollback,S1,S0,stop,S-1 S-2 S-3 S-4 S-5,,pass,miss,NOTHING NEW,,4 of 42,0.8,pass,miss,31 of 42,8.5,pass,miss,31 of 42,9.5,,,,
+rollback,Y7,Y6,stop,Y-1,Y-2 Y-3 Y-4 Y-5,stop,right,NEW PROBLEM: n,"min_p (defaults of the server that were on too: temperature, top_k, top_p); top_k; temperature; logit_bias, top_p",28 of 42,6.4,pass,miss,4 of 42,3.9,pass,miss,4 of 42,4.3,stop,right,39 of 42,9.2
+rollback,Y8,Y7,pass,,Y-2 Y-3 Y-4 Y-5,pass,right,NOTHING NEW,"repetition_penalty; frequency_penalty; presence_penalty; logit_bias; temperature; min_p, top_k, top_p",33 of 42,7.1,pass,right,22 of 42,5.3,pass,right,22 of 42,5.8,stop,false stop,39 of 42,9.2

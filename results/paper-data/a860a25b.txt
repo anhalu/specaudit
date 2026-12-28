@@ -1,0 +1,86 @@
+=== CERT stage=path tag=pun -> (output folder)
+NVIDIA H100 80GB HBM3, 2265 MiB
+package vllm-0.36.0rc1.dev845+g22b45754a-cp311-abi3-manylinux_2_28_x86_64.whl
+no cert/path_labels.py: every label is the untouched build
+server of group a is up after 78 s
+=== group a, label -
+NOTHING WRONG: vllm 0.36.0rc1.dev845+g22b45754a, model Qwen3-0.6B; 0 of 111 groups of requests did not get the values they should
+  not tested: responses: allowed_token_ids, bad_words and min_tokens (the endpoint has no such fields)
+  not tested: top_k 40 of the server: judged only by how often tokens outside the row come, because a row shows 20 scores: a top_k close to it would look the same
+42 s (31 s to ask), 111 groups, 81,380 rows, highest evidence of a right group 10^0.0
+--- group a, label -, rival pathlog
+AGREE: 1323 logged requests compared, 0 disagree; 16 of 1117 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (74 requests)
+- not compared: logit_bias, the log does not show it (82 requests)
+server of group c is up after 60 s
+=== group c, label -
+NOTHING WRONG: vllm 0.36.0rc1.dev845+g22b45754a, model /tmp/model-c; 0 of 107 groups of requests did not get the values they should
+  not tested: thinking_token_budget: refused: {"error":{"message":"thinking_token_budget is set but reasoning_config is not configured. Please set --reasoning-parser and/or --reasoning-config to use thinking_token_budget.","type":"BadRequestError
+  not tested: responses: allowed_token_ids, bad_words and min_tokens (the endpoint has no such fields)
+  not tested: top_k 40 of the server: judged only by how often tokens outside the row come, because a row shows 20 scores: a top_k close to it would look the same
+27 s (17 s to ask), 107 groups, 81,686 rows, highest evidence of a right group 10^0.1
+--- group c, label -, rival pathlog
+AGREE: 1268 logged requests compared, 0 disagree; 16 of 1092 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (83 requests)
+- not compared: logit_bias, the log does not show it (82 requests)
+the server did not start
+**kwargs)
+  File "/tmp/build/vllm/v1/engine/core_client.py", line 185, in make_async_mp_client
+    return AsyncMPClient(
+        *client_args,
+        renderer=renderer,
+    )
+  File "/usr/lib/python3.14/contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "/tmp/build/vllm/tracing/otel.py", line 172, in sync_wrapper
+    return func(*args, **kwargs)
+  File "/tmp/build/vllm/v1/engine/core_client.py", line 1233, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        asyncio_mode=True,
+        ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        renderer=renderer,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/build/vllm/v1/engine/core_client.py", line 751, in __init__
+    with launch_core_engines(
+         ~~~~~~~~~~~~~~~~~~~^
+        vllm_config, executor_class, collect_stats, addresses
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as engine_launch:
+    ^
+  File "/usr/lib/python3.14/contextlib.py", line 148, in __exit__
+    next(self.gen)
+    ~~~~^^^^^^^^^^
+  File "/tmp/build/vllm/v1/engine/utils.py", line 1428, in launch_core_engines
+    wait_for_engine_startup(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        handshake_socket,
+        ^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        launch,
+        ^^^^^^^
+    )
+    ^
+  File "/tmp/build/vllm/v1/engine/utils.py", line 1512, in wait_for_engine_startup
+    raise RuntimeError(
+    ...<8 lines>...
+    )
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+server of group e is up after 97 s
+=== group e, label -
+NOTHING WRONG: vllm 0.36.0rc1.dev845+g22b45754a, model Qwen/Qwen3-8B; 0 of 91 groups of requests did not get the values they should
+  not tested: batch: RuntimeError: the server answered 501: {"error":{"message":"POST /v1/chat/completions/batch is not supported by the Rust frontend yet. Set VLLM_USE_RUST_FRONTEND=0 to use the Python frontend.","type":"NotImplemente
+  not tested: completions, beam search with allowed_token_ids: beam search: {"error":{"message":"`allowed_token_ids` is not supported with beam search.","type":"BadRequestError","param":"allowed_token_ids","code":400}}
+  not tested: chat, beam search with allowed_token_ids: beam search: {"error":{"message":"`allowed_token_ids` is not supported with beam search.","type":"BadRequestError","param":"allowed_token_ids","code":400}}
+  not tested: responses, thinking_token_budget set by the request, which also sends every other value (sampled), beside requests with other values that join later: the rows do not cover the whole answer
+  not tested: responses, thinking_token_budget set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: the rows do not cover the whole answer
+  not tested: responses: allowed_token_ids, bad_words and min_tokens (the endpoint has no such fields)
+26 s (19 s to ask), 93 groups, 60,376 rows, highest evidence of a right group 10^0.7
+--- group e, label -, rival pathlog
+NOT COMPARED: 0 logged requests compared, 0 disagree; 990 of 990 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (76 requests)
+- not compared: logit_bias, the log does not show it (69 requests)
+=== done rc=2

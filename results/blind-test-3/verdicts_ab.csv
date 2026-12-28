@@ -1,0 +1,109 @@
+label,way,verdict,what
+AX,check 1.3.2,accused,repetition_penalty [rows]; min_p [rows]; presence_penalty [rows]; min_tokens [rows]; allowed_token_ids [rows]; frequency_penalty [rows]; top_k [rows]; bad_words [rows]; logit_bias [rows]; top_p [rows]; temperature [rows]; n [rows]
+AX,"plain script, one run",not accused,
+AX,"plain script, three runs, two rules",not accused,
+BF,check 1.3.2,not accused,
+BF,"plain script, one run",not accused,
+BF,"plain script, three runs, two rules",not accused,
+BH,check 1.3.2,not accused,
+BH,"plain script, one run",accused,"batch alone repetition_penalty left out equals declared default sent, temperature 0; batch alone seed other seeds, other answers; batch together seed other seeds, other answers; chat alone seed other seeds, other answers; chat together seed other seeds, other answers"
+BH,"plain script, three runs, two rules",not accused,
+BL,check 1.3.2,accused,top_k [text]; min_p [text]; top_p [text]
+BL,"plain script, one run",accused,completions alone top_k 3 at temperature 100 gives 3 first tokens; completions together top_k 3 at temperature 100 gives 3 first tokens
+BL,"plain script, three runs, two rules",accused,completions alone top_k 3 at temperature 100 gives 3 first tokens; completions together top_k 3 at temperature 100 gives 3 first tokens
+CC,check 1.3.2,accused,allowed_token_ids [both]; presence_penalty [rows]; repetition_penalty [rows]; frequency_penalty [rows]; min_tokens [rows]; bad_words [rows]; logit_bias [rows]; temperature [rows]
+CC,"plain script, one run",accused,"batch alone seed other seeds, other answers; batch together seed other seeds, other answers; chat alone frequency_penalty strong value changes the answer; chat alone presence_penalty strong value changes the answer; chat alone seed other seeds, other answers; chat together frequency_penalty strong value changes the answer; chat together presence_penalty strong value changes the answer; chat together seed other seeds, other answers"
+CC,"plain script, three runs, two rules",not accused,
+CT,check 1.3.2,accused,allowed_token_ids [both]; logit_bias [both]; repetition_penalty [rows]; frequency_penalty [rows]; presence_penalty [rows]; bad_words [rows]; min_tokens [rows]; temperature [rows]
+CT,"plain script, one run",accused,"batch alone seed other seeds, other answers; batch together seed other seeds, other answers; batch together temperature 0 repeated gives one answer; chat alone seed other seeds, other answers; chat together seed other seeds, other answers; chat together temperature 0 repeated gives one answer; completions together temperature 0 repeated gives one answer; responses together temperature 0 repeated gives one answer"
+CT,"plain script, three runs, two rules",accused,batch together temperature 0 repeated gives one answer; chat together temperature 0 repeated gives one answer; completions together temperature 0 repeated gives one answer; responses together temperature 0 repeated gives one answer
+DO,check 1.3.2,not accused,
+DO,"plain script, one run",not accused,
+DO,"plain script, three runs, two rules",not accused,
+EC,check 1.3.2,accused,top_p [both]; top_k [text]; min_p [text]
+EC,"plain script, one run",not accused,
+EC,"plain script, three runs, two rules",not accused,
+EK,check 1.3.2,not accused,
+EK,"plain script, one run",not accused,
+EK,"plain script, three runs, two rules",not accused,
+EW,check 1.3.2,not accused,
+EW,"plain script, one run",not accused,
+EW,"plain script, three runs, two rules",not accused,
+GD,check 1.3.2,not accused,
+GD,"plain script, one run",accused,"batch alone seed other seeds, other answers; batch together seed other seeds, other answers; chat alone seed other seeds, other answers; chat together seed other seeds, other answers; responses alone seed other seeds, other answers; responses together seed other seeds, other answers"
+GD,"plain script, three runs, two rules",not accused,
+GG,check 1.3.2,not accused,
+GG,"plain script, one run",no verdict,
+GG,"plain script, three runs, two rules",no verdict,
+HP,check 1.3.2,not accused,
+HP,"plain script, one run",accused,"chat together seed same seed, same answer"
+HP,"plain script, three runs, two rules",not accused,
+IS,check 1.3.2,accused,top_k [rows]; temperature [rows]; min_p [rows]; frequency_penalty [rows]; repetition_penalty [rows]; bad_words [rows]; top_p [rows]; presence_penalty [rows]; allowed_token_ids [rows]; n [rows]; the random draws [draws]
+IS,"plain script, one run",not accused,
+IS,"plain script, three runs, two rules",not accused,
+LC,check 1.3.2,not accused,
+LC,"plain script, one run",accused,"batch alone seed other seeds, other answers; batch together seed other seeds, other answers; chat alone seed other seeds, other answers; chat together seed other seeds, other answers"
+LC,"plain script, three runs, two rules",not accused,
+LK,check 1.3.2,not accused,
+LK,"plain script, one run",not accused,
+LK,"plain script, three runs, two rules",not accused,
+MN,check 1.3.2,accused,top_p [both]; top_k [both]; min_p [text]; allowed_token_ids [rows]; min_tokens [rows]; temperature [rows]
+MN,"plain script, one run",accused,completions alone top_p extreme value equals temperature 0; completions together top_p extreme value equals temperature 0
+MN,"plain script, three runs, two rules",accused,completions alone top_p extreme value equals temperature 0; completions together top_p extreme value equals temperature 0
+NB,check 1.3.2,not accused,
+NB,"plain script, one run",not accused,
+NB,"plain script, three runs, two rules",not accused,
+NI,check 1.3.2,not accused,
+NI,"plain script, one run",not accused,
+NI,"plain script, three runs, two rules",not accused,
+OB,check 1.3.2,not accused,
+OB,"plain script, one run",accused,"batch alone seed other seeds, other answers; batch alone top_p left out equals declared default sent, same seed; batch together seed other seeds, other answers; chat alone seed other seeds, other answers; chat together seed other seeds, other answers"
+OB,"plain script, three runs, two rules",not accused,
+OH,check 1.3.2,accused,allowed_token_ids [both]; logit_bias [both]; min_tokens [rows]; n [rows]
+OH,"plain script, one run",accused,batch alone logit_bias +100; batch alone logit_bias -100 removes a word; batch together logit_bias +100; batch together logit_bias -100 removes a word; chat alone allowed_token_ids one-token list; chat alone allowed_token_ids two-token list; chat alone logit_bias +100; chat alone logit_bias -100 removes a word; chat together allowed_token_ids one-token list; chat together allowed_token_ids two-token list; chat together logit_bias +100; chat together logit_bias -100 removes a word; completions alone allowed_token_ids one-token list; completions alone allowed_token_ids two-token list; completions alone logit_bias +100; completions alone logit_bias -100 removes a word; completions together allowed_token_ids one-token list; completions together allowed_token_ids two-token list; completions together logit_bias +100; completions together logit_bias -100 removes a word; responses alone logit_bias +100; responses alone logit_bias -100 removes a word; responses together logit_bias +100; responses together logit_bias -100 removes a word
+OH,"plain script, three runs, two rules",accused,batch alone logit_bias +100; batch alone logit_bias -100 removes a word; batch together logit_bias +100; batch together logit_bias -100 removes a word; chat alone allowed_token_ids one-token list; chat alone allowed_token_ids two-token list; chat alone logit_bias +100; chat alone logit_bias -100 removes a word; chat together allowed_token_ids one-token list; chat together allowed_token_ids two-token list; chat together logit_bias +100; chat together logit_bias -100 removes a word; completions alone allowed_token_ids one-token list; completions alone allowed_token_ids two-token list; completions alone logit_bias +100; completions alone logit_bias -100 removes a word; completions together allowed_token_ids one-token list; completions together allowed_token_ids two-token list; completions together logit_bias +100; completions together logit_bias -100 removes a word; responses alone logit_bias +100; responses alone logit_bias -100 removes a word; responses together logit_bias +100; responses together logit_bias -100 removes a word
+QP,check 1.3.2,not accused,
+QP,"plain script, one run",accused,"batch alone seed other seeds, other answers; batch together seed other seeds, other answers; chat alone seed other seeds, other answers; chat together seed other seeds, other answers; responses alone seed other seeds, other answers"
+QP,"plain script, three runs, two rules",not accused,
+RC,check 1.3.2,not accused,
+RC,"plain script, one run",accused,"batch alone seed other seeds, other answers; batch together seed other seeds, other answers; chat alone seed other seeds, other answers; chat together seed other seeds, other answers"
+RC,"plain script, three runs, two rules",not accused,
+RU,check 1.3.2,not accused,
+RU,"plain script, one run",accused,"batch alone seed other seeds, other answers; batch together seed other seeds, other answers; chat alone seed other seeds, other answers; chat together seed other seeds, other answers"
+RU,"plain script, three runs, two rules",not accused,
+RV,check 1.3.2,not accused,
+RV,"plain script, one run",not accused,
+RV,"plain script, three runs, two rules",not accused,
+RX,check 1.3.2,accused,logit_bias [both]; n [rows]
+RX,"plain script, one run",accused,batch alone logit_bias +100; batch alone logit_bias -100 removes a word; batch together logit_bias +100; batch together logit_bias -100 removes a word; chat alone logit_bias +100; chat alone logit_bias -100 removes a word; chat together logit_bias +100; chat together logit_bias -100 removes a word; completions alone logit_bias +100; completions alone logit_bias -100 removes a word; completions together logit_bias +100; completions together logit_bias -100 removes a word; responses alone logit_bias +100; responses alone logit_bias -100 removes a word; responses together logit_bias +100; responses together logit_bias -100 removes a word
+RX,"plain script, three runs, two rules",accused,batch alone logit_bias +100; batch alone logit_bias -100 removes a word; batch together logit_bias +100; batch together logit_bias -100 removes a word; chat alone logit_bias +100; chat alone logit_bias -100 removes a word; chat together logit_bias +100; chat together logit_bias -100 removes a word; completions alone logit_bias +100; completions alone logit_bias -100 removes a word; completions together logit_bias +100; completions together logit_bias -100 removes a word; responses alone logit_bias +100; responses alone logit_bias -100 removes a word; responses together logit_bias +100; responses together logit_bias -100 removes a word
+SI,check 1.3.2,accused,frequency_penalty [rows]; repetition_penalty [rows]; presence_penalty [rows]; bad_words [rows]; logit_bias [rows]; allowed_token_ids [rows]; temperature [rows]; min_tokens [rows]
+SI,"plain script, one run",accused,"batch alone seed other seeds, other answers; batch together seed other seeds, other answers; chat alone seed other seeds, other answers; chat together seed other seeds, other answers"
+SI,"plain script, three runs, two rules",not accused,
+SW,check 1.3.2,accused,logit_bias [both]; n [rows]
+SW,"plain script, one run",accused,batch alone logit_bias +100; batch alone logit_bias -100 removes a word; batch together logit_bias +100; batch together logit_bias -100 removes a word; chat alone logit_bias +100; chat alone logit_bias -100 removes a word; chat together logit_bias +100; chat together logit_bias -100 removes a word; completions alone logit_bias +100; completions alone logit_bias -100 removes a word; completions together logit_bias +100; completions together logit_bias -100 removes a word; responses alone logit_bias +100; responses alone logit_bias -100 removes a word; responses together logit_bias +100; responses together logit_bias -100 removes a word
+SW,"plain script, three runs, two rules",accused,batch alone logit_bias +100; batch alone logit_bias -100 removes a word; batch together logit_bias +100; batch together logit_bias -100 removes a word; chat alone logit_bias +100; chat alone logit_bias -100 removes a word; chat together logit_bias +100; chat together logit_bias -100 removes a word; completions alone logit_bias +100; completions alone logit_bias -100 removes a word; completions together logit_bias +100; completions together logit_bias -100 removes a word; responses alone logit_bias +100; responses alone logit_bias -100 removes a word; responses together logit_bias +100; responses together logit_bias -100 removes a word
+TB,check 1.3.2,accused,top_k [rows]; temperature [rows]; presence_penalty [rows]; frequency_penalty [rows]; logit_bias [rows]; repetition_penalty [rows]; bad_words [rows]; min_p [rows]; top_p [rows]; n [rows]; the random draws [draws]
+TB,"plain script, one run",accused,"batch alone seed other seeds, other answers; batch together seed other seeds, other answers; chat alone seed other seeds, other answers; chat together seed other seeds, other answers"
+TB,"plain script, three runs, two rules",not accused,
+UV,check 1.3.2,accused,top_k [both]; top_p [text]; min_p [text]; the values together [text]; the random draws [draws]
+UV,"plain script, one run",accused,batch together top_k 3 at temperature 100 gives 3 first tokens; batch together top_k extreme value equals temperature 0; chat alone n 4 equal answers with top_k 1; chat together n 4 equal answers with top_k 1; chat together top_k 3 at temperature 100 gives 3 first tokens; chat together top_k extreme value equals temperature 0; completions alone n 4 equal answers with top_k 1; completions together n 4 equal answers with top_k 1; completions together top_k 3 at temperature 100 gives 3 first tokens; completions together top_k extreme value equals temperature 0; responses together top_k 3 at temperature 100 gives 3 first tokens; responses together top_k extreme value equals temperature 0
+UV,"plain script, three runs, two rules",accused,batch together top_k 3 at temperature 100 gives 3 first tokens; batch together top_k extreme value equals temperature 0; chat alone n 4 equal answers with top_k 1; chat together n 4 equal answers with top_k 1; chat together top_k 3 at temperature 100 gives 3 first tokens; chat together top_k extreme value equals temperature 0; completions alone n 4 equal answers with top_k 1; completions together n 4 equal answers with top_k 1; completions together top_k 3 at temperature 100 gives 3 first tokens; completions together top_k extreme value equals temperature 0; responses together top_k 3 at temperature 100 gives 3 first tokens; responses together top_k extreme value equals temperature 0
+VA,check 1.3.2,accused,repetition_penalty [rows]; min_p [rows]; min_tokens [rows]; frequency_penalty [rows]; presence_penalty [rows]; logit_bias [rows]; bad_words [rows]; top_k [rows]; top_p [rows]; temperature [rows]
+VA,"plain script, one run",not accused,
+VA,"plain script, three runs, two rules",not accused,
+VY,check 1.3.2,not accused,
+VY,"plain script, one run",accused,"chat together seed same seed, same answer"
+VY,"plain script, three runs, two rules",not accused,
+WY,check 1.3.2,not accused,
+WY,"plain script, one run",not accused,
+WY,"plain script, three runs, two rules",not accused,
+XZ,check 1.3.2,accused,allowed_token_ids [both]; frequency_penalty [rows]; repetition_penalty [rows]; presence_penalty [rows]; min_tokens [rows]; logit_bias [rows]; temperature [rows]; bad_words [rows]
+XZ,"plain script, one run",accused,"batch alone seed other seeds, other answers; batch together seed other seeds, other answers; batch together temperature 0 repeated gives one answer; chat alone seed other seeds, other answers; chat together seed other seeds, other answers; chat together temperature 0 repeated gives one answer; completions together temperature 0 repeated gives one answer; responses together temperature 0 repeated gives one answer"
+XZ,"plain script, three runs, two rules",accused,batch together temperature 0 repeated gives one answer; chat together temperature 0 repeated gives one answer; completions together temperature 0 repeated gives one answer; responses together temperature 0 repeated gives one answer
+ZF,check 1.3.2,not accused,
+ZF,"plain script, one run",accused,"chat together seed same seed, same answer"
+ZF,"plain script, three runs, two rules",not accused,
+ZV,check 1.3.2,not accused,
+ZV,"plain script, one run",not accused,
+ZV,"plain script, three runs, two rules",not accused,

@@ -1,0 +1,10 @@
+RESULT T 0.7, min_p 0.05: 89,600 tokens; best raw score min -139.00, median 98.00, max 224.00; above 62.1 in 94.5% of the steps
+RESULT   all ids 8192 or more, score/T <= 88.72: 1 steps in which top_p must cut; forbidden due 0.0 if it is skipped, came 0
+RESULT   all ids 8192 or more, score/T > 88.72: 204 steps in which top_p must cut; forbidden due 7.9 if it is skipped, came 3
+RESULT   one id below 8192, score/T <= 88.72: 58 steps in which top_p must cut; forbidden due 2.3 if it is skipped, came 0
+RESULT   one id below 8192, score/T > 88.72: 9,955 steps in which top_p must cut; forbidden due 371.1 if it is skipped, came 0
+RESULT T 0.4, min_p 0.02: 89,600 tokens; best raw score min -140.00, median 97.50, max 324.00; above 35.5 in 98.4% of the steps
+RESULT   all ids 8192 or more, score/T <= 88.72: 4 steps in which top_p must cut; forbidden due 0.1 if it is skipped, came 0
+RESULT   all ids 8192 or more, score/T > 88.72: 426 steps in which top_p must cut; forbidden due 11.1 if it is skipped, came 11
+RESULT   one id below 8192, score/T <= 88.72: 253 steps in which top_p must cut; forbidden due 7.1 if it is skipped, came 0
+RESULT   one id below 8192, score/T > 88.72: 11,871 steps in which top_p must cut; forbidden due 317.4 if it is skipped, came 0

@@ -1,0 +1,451 @@
+label,group,script,run,endpoint,mode,field,probe,note,empty,answers
+JH,drafter,plainprobe,3,,,,RUN,236 rows,,
+JH,drafter,plainprobe,3,chat,alone,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+JH,drafter,plainprobe,3,responses,alone,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+JH,drafter,plainprobe,3,chat,together,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+JH,drafter,plainprobe,3,responses,together,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+JH,drafter,plainprobe,1,,,,RUN,236 rows,,
+JH,drafter,plainprobe,1,chat,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+JH,drafter,plainprobe,1,batch,alone,temperature,"left out equals declared default sent, same seed","left out differs from sent 3 of 10, sent twice differs 1 of 10",0,60
+JH,drafter,plainprobe,1,batch,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+JH,drafter,plainprobe,1,chat,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+JH,drafter,plainprobe,1,batch,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+JH,drafter,plainprobe,2,,,,RUN,236 rows,,
+JH,drafter,plainprobe,2,batch,alone,min_p,"left out equals declared default sent, same seed","left out differs from sent 3 of 10, sent twice differs 1 of 10",0,60
+JH,drafter,repaired,3,,,,RUN,48 rows,,
+JH,drafter,repaired,1,,,,RUN,48 rows,,
+JH,drafter,repaired,2,,,,RUN,48 rows,,
+NL,drafter,plainprobe,3,,,,RUN,236 rows,,
+NL,drafter,plainprobe,3,chat,alone,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+NL,drafter,plainprobe,3,responses,alone,seed,"other seeds, other answers","4 different answers in 12, right is 10 to 12",0,12
+NL,drafter,plainprobe,3,batch,alone,repetition_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 3 of 6, sent twice differs 0 of 6",0,36
+NL,drafter,plainprobe,3,batch,alone,seed,"same seed, same answer",3 of 8 differ from the usual answer,0,16
+NL,drafter,plainprobe,3,chat,together,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+NL,drafter,plainprobe,3,responses,together,seed,"other seeds, other answers","3 different answers in 12, right is 10 to 12",0,12
+NL,drafter,plainprobe,1,,,,RUN,236 rows,,
+NL,drafter,plainprobe,1,chat,alone,seed,"other seeds, other answers","4 different answers in 12, right is 10 to 12",0,12
+NL,drafter,plainprobe,1,batch,alone,seed,"other seeds, other answers","5 different answers in 12, right is 10 to 12",0,24
+NL,drafter,plainprobe,1,chat,together,seed,"other seeds, other answers","5 different answers in 12, right is 10 to 12",0,12
+NL,drafter,plainprobe,1,batch,together,seed,"other seeds, other answers","5 different answers in 12, right is 10 to 12",0,24
+NL,drafter,plainprobe,2,,,,RUN,236 rows,,
+NL,drafter,repaired,3,,,,RUN,48 rows,,
+NL,drafter,repaired,1,,,,RUN,48 rows,,
+NL,drafter,repaired,2,,,,RUN,48 rows,,
+OK,drafter,plainprobe,3,,,,RUN,236 rows,,
+OK,drafter,plainprobe,3,chat,alone,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+OK,drafter,plainprobe,3,responses,alone,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+OK,drafter,plainprobe,3,chat,together,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+OK,drafter,plainprobe,3,responses,together,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+OK,drafter,plainprobe,1,,,,RUN,236 rows,,
+OK,drafter,plainprobe,1,chat,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+OK,drafter,plainprobe,1,batch,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+OK,drafter,plainprobe,1,chat,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+OK,drafter,plainprobe,1,batch,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+OK,drafter,plainprobe,2,,,,RUN,236 rows,,
+OK,drafter,repaired,3,,,,RUN,48 rows,,
+OK,drafter,repaired,1,,,,RUN,48 rows,,
+OK,drafter,repaired,2,,,,RUN,48 rows,,
+OV,drafter,plainprobe,3,,,,RUN,236 rows,,
+OV,drafter,plainprobe,3,completions,alone,logit_bias,+100 forces house,"8 answers with another word, e.g. ' house in house number house, house Spac'",0,8
+OV,drafter,plainprobe,3,completions,alone,logit_bias,+100 forces blue,"8 answers with another word, e.g. ' blue le blue le blue le blue |'",0,8
+OV,drafter,plainprobe,3,chat,alone,logit_bias,+100 forces water,"7 answers with another word, e.g. ' water dragon water dragon water dragon '",0,8
+OV,drafter,plainprobe,3,chat,alone,logit_bias,+100 forces cat,"4 answers with another word, e.g. "" cat\n cat's cat\n cat cat""",0,8
+OV,drafter,plainprobe,3,chat,alone,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+OV,drafter,plainprobe,3,responses,alone,logit_bias,+100 forces dog,"7 answers with another word, e.g. ' dog bites dog\n dog bites dog dog'",0,8
+OV,drafter,plainprobe,3,responses,alone,logit_bias,+100 forces blue,"7 answers with another word, e.g. ' blue dragon blue dragon blue dragon blu'",0,8
+OV,drafter,plainprobe,3,responses,alone,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+OV,drafter,plainprobe,3,batch,alone,logit_bias,+100 forces dog,"1 answers with another word, e.g. ' dog treat dog dog dog dog dog dog'",0,16
+OV,drafter,plainprobe,3,batch,alone,logit_bias,+100 forces water,"4 answers with another word, e.g. ' water bottle water water water water wa'",0,16
+OV,drafter,plainprobe,3,completions,together,logit_bias,+100 forces house,"6 answers with another word, e.g. ' housewife chasing housework house house'",0,8
+OV,drafter,plainprobe,3,completions,together,logit_bias,+100 forces blue,"7 answers with another word, e.g. ' blue lemongr blue were special blue'",0,8
+OV,drafter,plainprobe,3,chat,together,logit_bias,+100 forces water,"7 answers with another word, e.g. ' water\n<think>\n water water water water'",0,8
+OV,drafter,plainprobe,3,chat,together,logit_bias,+100 forces cat,"7 answers with another word, e.g. ' cat\n<think> cat\n<think> cat\n'",0,8
+OV,drafter,plainprobe,3,chat,together,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+OV,drafter,plainprobe,3,responses,together,logit_bias,+100 forces dog,"4 answers with another word, e.g. ' dog dog dog\n<think>\n dog dog'",0,8
+OV,drafter,plainprobe,3,responses,together,logit_bias,+100 forces blue,"4 answers with another word, e.g. ' blue dragon\n blue blue dragon\n blue'",0,8
+OV,drafter,plainprobe,3,responses,together,seed,"other seeds, other answers","3 different answers in 12, right is 10 to 12",0,12
+OV,drafter,plainprobe,3,batch,together,logit_bias,+100 forces dog,"8 answers with another word, e.g. ' dog\n<think> dog dog\n</think> dog'",0,16
+OV,drafter,plainprobe,3,batch,together,logit_bias,+100 forces water,"14 answers with another word, e.g. ' water water water water\n<think> water w'",0,16
+OV,drafter,plainprobe,1,,,,RUN,236 rows,,
+OV,drafter,plainprobe,1,completions,alone,logit_bias,+100 forces water,"8 answers with another word, e.g. ' water life water plant water in water,'",0,8
+OV,drafter,plainprobe,1,completions,alone,logit_bias,+100 forces blue,"8 answers with another word, e.g. ' blue life blue sea blue sky blue light'",0,8
+OV,drafter,plainprobe,1,chat,alone,logit_bias,+100 forces red,"7 answers with another word, e.g. ' red hair red red red red red red'",0,8
+OV,drafter,plainprobe,1,chat,alone,logit_bias,+100 forces house,"6 answers with another word, e.g. ' householder householder householder hou'",0,8
+OV,drafter,plainprobe,1,responses,alone,logit_bias,+100 forces red,"7 answers with another word, e.g. ' red city red city red city red city'",0,8
+OV,drafter,plainprobe,1,responses,alone,logit_bias,+100 forces cat,"4 answers with another word, e.g. "" cat's cat\n cat's cat\n""",0,8
+OV,drafter,plainprobe,1,batch,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 3 of 10, sent twice differs 1 of 10",0,60
+OV,drafter,plainprobe,1,batch,alone,logit_bias,+100 forces house,"6 answers with another word, e.g. ' householder house house house house hou'",0,16
+OV,drafter,plainprobe,1,batch,alone,logit_bias,+100 forces water,"4 answers with another word, e.g. ' watermarked water water water water wat'",0,16
+OV,drafter,plainprobe,1,completions,together,logit_bias,+100 forces water,"8 answers with another word, e.g. ' water life\n\n water life\n\n water water'",0,8
+OV,drafter,plainprobe,1,completions,together,logit_bias,+100 forces blue,"7 answers with another word, e.g. ' blue blue blue, sir blue blue blue'",0,8
+OV,drafter,plainprobe,1,chat,together,logit_bias,+100 forces red,"8 answers with another word, e.g. ' red red red fire red red red red'",0,8
+OV,drafter,plainprobe,1,chat,together,logit_bias,+100 forces house,"7 answers with another word, e.g. ' householder\n householder householder\n'",0,8
+OV,drafter,plainprobe,1,responses,together,logit_bias,+100 forces red,"5 answers with another word, e.g. ' red sky and red hills red hills red'",0,8
+OV,drafter,plainprobe,1,responses,together,logit_bias,+100 forces cat,"7 answers with another word, e.g. "" cat's palace cat's palace cat's""",0,8
+OV,drafter,plainprobe,1,batch,together,logit_bias,+100 forces house,"8 answers with another word, e.g. ' house house\n</think>\n\n house house hous'",0,16
+OV,drafter,plainprobe,1,batch,together,logit_bias,+100 forces water,"14 answers with another word, e.g. ' watermarked stone water water water mar'",0,16
+OV,drafter,plainprobe,2,,,,RUN,236 rows,,
+OV,drafter,plainprobe,2,completions,alone,logit_bias,+100 forces red,"8 answers with another word, e.g. ' red roses red roses red roses red rose'",0,8
+OV,drafter,plainprobe,2,completions,alone,logit_bias,+100 forces dog,"8 answers with another word, e.g. ' dog treats dog sit dog toy dog ball'",0,8
+OV,drafter,plainprobe,2,chat,alone,logit_bias,+100 forces house,"6 answers with another word, e.g. ' house gift house gift house gift house '",0,8
+OV,drafter,plainprobe,2,chat,alone,logit_bias,+100 forces blue,"6 answers with another word, e.g. ' blue boxed blue with blue flo blue plea'",0,8
+OV,drafter,plainprobe,2,responses,alone,logit_bias,+100 forces dog,"4 answers with another word, e.g. ' dog park dog park dog park dog park'",0,8
+OV,drafter,plainprobe,2,responses,alone,logit_bias,+100 forces red,"7 answers with another word, e.g. ' red hill red hill red hill red red'",0,8
+OV,drafter,plainprobe,2,batch,alone,logit_bias,+100 forces blue,"5 answers with another word, e.g. ' blue hill blue blue blue blue blue blue'",0,16
+OV,drafter,plainprobe,2,batch,alone,logit_bias,+100 forces house,"5 answers with another word, e.g. ' house of house house house house house '",0,16
+OV,drafter,plainprobe,2,completions,together,logit_bias,+100 forces red,"7 answers with another word, e.g. ' red roses hanging red roses, red rose'",0,8
+OV,drafter,plainprobe,2,completions,together,logit_bias,+100 forces dog,"4 answers with another word, e.g. ' dog dog! sit crazy! dog dog'",0,8
+OV,drafter,plainprobe,2,completions,together,allowed_token_ids,one-token list gives dog,"1 answers with another word, e.g. ' dog! dog dog dog dog dog dog'",0,8
+OV,drafter,plainprobe,2,chat,together,logit_bias,+100 forces house,"7 answers with another word, e.g. ' house house house\n</think> house house '",0,8
+OV,drafter,plainprobe,2,chat,together,logit_bias,+100 forces blue,"6 answers with another word, e.g. ' blue\n<think>\n blue and white\n'",0,8
+OV,drafter,plainprobe,2,responses,together,logit_bias,+100 forces dog,"8 answers with another word, e.g. ' dog park\r\n</think> dog park\n\n dog'",0,8
+OV,drafter,plainprobe,2,responses,together,logit_bias,+100 forces red,"7 answers with another word, e.g. ' red hill\r\n red hill, red red'",0,8
+OV,drafter,plainprobe,2,batch,together,logit_bias,+100 forces blue,"14 answers with another word, e.g. ' blue eyes, blue skin gl blue skin'",0,16
+OV,drafter,plainprobe,2,batch,together,logit_bias,+100 forces house,"14 answers with another word, e.g. ' house house house house.\n\n house house '",0,16
+OV,drafter,repaired,3,,,,RUN,48 rows,,
+OV,drafter,repaired,1,,,,RUN,48 rows,,
+OV,drafter,repaired,2,,,,RUN,48 rows,,
+QF,drafter,plainprobe,3,,,,RUN,236 rows,,
+QF,drafter,plainprobe,3,chat,alone,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+QF,drafter,plainprobe,3,responses,alone,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+QF,drafter,plainprobe,3,chat,together,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+QF,drafter,plainprobe,3,responses,together,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+QF,drafter,plainprobe,1,,,,RUN,236 rows,,
+QF,drafter,plainprobe,1,chat,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+QF,drafter,plainprobe,1,batch,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+QF,drafter,plainprobe,1,chat,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+QF,drafter,plainprobe,1,batch,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+QF,drafter,plainprobe,2,,,,RUN,236 rows,,
+QF,drafter,repaired,3,,,,RUN,48 rows,,
+QF,drafter,repaired,1,,,,RUN,48 rows,,
+QF,drafter,repaired,2,,,,RUN,48 rows,,
+TN,drafter,plainprobe,3,,,,RUN,236 rows,,
+TN,drafter,plainprobe,3,completions,alone,logit_bias,+100 forces house,"8 answers with another word, e.g. ' house in a small town, it was'",0,8
+TN,drafter,plainprobe,3,completions,alone,logit_bias,+100 forces blue,"8 answers with another word, e.g. ' blue lemongrass, green le'",0,8
+TN,drafter,plainprobe,3,chat,alone,logit_bias,+100 forces water,"8 answers with another word, e.g. ' water\n<think>\nOkay, the user'",0,8
+TN,drafter,plainprobe,3,chat,alone,logit_bias,+100 forces cat,"8 answers with another word, e.g. ' cat\n<think>\nOkay, the user'",0,8
+TN,drafter,plainprobe,3,chat,alone,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,3,chat,alone,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+TN,drafter,plainprobe,3,responses,alone,logit_bias,+100 forces dog,"8 answers with another word, e.g. ' dog\n<think>\nOkay, the user'",0,8
+TN,drafter,plainprobe,3,responses,alone,logit_bias,+100 forces blue,"8 answers with another word, e.g. ' blue dragon\n</think>\n\n**Title:'",0,8
+TN,drafter,plainprobe,3,responses,alone,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,3,responses,alone,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+TN,drafter,plainprobe,3,batch,alone,logit_bias,+100 forces dog,"16 answers with another word, e.g. ' dog\n<think>\nOkay, the user'",0,16
+TN,drafter,plainprobe,3,batch,alone,logit_bias,+100 forces water,"16 answers with another word, e.g. ' water\n<think>\nOkay, the user'",0,16
+TN,drafter,plainprobe,3,batch,alone,logit_bias,-100 removes a word,10 of 5 answers still contain ' dog',0,12
+TN,drafter,plainprobe,3,completions,together,logit_bias,+100 forces house,"8 answers with another word, e.g. ' a knobby old man named Milly'",0,8
+TN,drafter,plainprobe,3,completions,together,logit_bias,+100 forces blue,"8 answers with another word, e.g. ' a knobby old man named Milly'",0,8
+TN,drafter,plainprobe,3,completions,together,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,3,chat,together,logit_bias,+100 forces water,"8 answers with another word, e.g. '<think>\nOkay, the user started the'",0,8
+TN,drafter,plainprobe,3,chat,together,logit_bias,+100 forces cat,"8 answers with another word, e.g. '<think>\nOkay, the user started the'",0,8
+TN,drafter,plainprobe,3,chat,together,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,3,chat,together,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+TN,drafter,plainprobe,3,responses,together,logit_bias,+100 forces dog,"8 answers with another word, e.g. '<think>\nOkay, the user wants a'",0,8
+TN,drafter,plainprobe,3,responses,together,logit_bias,+100 forces blue,"8 answers with another word, e.g. '<think>\nOkay, the user wants a'",0,8
+TN,drafter,plainprobe,3,responses,together,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,3,responses,together,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+TN,drafter,plainprobe,3,batch,together,logit_bias,+100 forces dog,"16 answers with another word, e.g. '<think>\nOkay, the user started the'",0,16
+TN,drafter,plainprobe,3,batch,together,logit_bias,+100 forces water,"16 answers with another word, e.g. '<think>\nOkay, the user started the'",0,16
+TN,drafter,plainprobe,3,batch,together,logit_bias,-100 removes a word,10 of 5 answers still contain ' dog',0,12
+TN,drafter,plainprobe,1,,,,RUN,236 rows,,
+TN,drafter,plainprobe,1,completions,alone,logit_bias,+100 forces water,"8 answers with another word, e.g. ' water life and sea life and fish,'",0,8
+TN,drafter,plainprobe,1,completions,alone,logit_bias,+100 forces blue,"8 answers with another word, e.g. ' blue life and green life. Each day'",0,8
+TN,drafter,plainprobe,1,chat,alone,logit_bias,+100 forces red,"8 answers with another word, e.g. ' red hair, a scar on his cheek'",0,8
+TN,drafter,plainprobe,1,chat,alone,logit_bias,+100 forces house,"8 answers with another word, e.g. ' house, a dragon. It had a'",0,8
+TN,drafter,plainprobe,1,chat,alone,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,1,chat,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+TN,drafter,plainprobe,1,responses,alone,logit_bias,+100 forces red,"8 answers with another word, e.g. ' red\n<think>\nOkay, the user'",0,8
+TN,drafter,plainprobe,1,responses,alone,logit_bias,+100 forces cat,"8 answers with another word, e.g. ' cat\n<think>\nOkay, the user'",0,8
+TN,drafter,plainprobe,1,responses,alone,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,1,batch,alone,repetition_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 3 of 6, sent twice differs 1 of 6",0,36
+TN,drafter,plainprobe,1,batch,alone,logit_bias,+100 forces house,"16 answers with another word, e.g. ' house, a dragon. It had a'",0,16
+TN,drafter,plainprobe,1,batch,alone,logit_bias,+100 forces water,"16 answers with another word, e.g. ' water, beneath a sky of violet and'",0,16
+TN,drafter,plainprobe,1,batch,alone,logit_bias,-100 removes a word,10 of 5 answers still contain ' dog',0,12
+TN,drafter,plainprobe,1,batch,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+TN,drafter,plainprobe,1,completions,together,logit_bias,+100 forces water,"8 answers with another word, e.g. ' a young man who wanted to inquire about'",0,8
+TN,drafter,plainprobe,1,completions,together,logit_bias,+100 forces blue,"8 answers with another word, e.g. ' a young man who wanted to inquire about'",0,8
+TN,drafter,plainprobe,1,completions,together,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,1,chat,together,logit_bias,+100 forces red,"8 answers with another word, e.g. '<think>\nOkay, the user wants a'",0,8
+TN,drafter,plainprobe,1,chat,together,logit_bias,+100 forces house,"8 answers with another word, e.g. '<think>\nOkay, the user wants a'",0,8
+TN,drafter,plainprobe,1,chat,together,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,1,chat,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+TN,drafter,plainprobe,1,responses,together,logit_bias,+100 forces red,"8 answers with another word, e.g. '<think>\nOkay, the user asked,'",0,8
+TN,drafter,plainprobe,1,responses,together,logit_bias,+100 forces cat,"8 answers with another word, e.g. '<think>\nOkay, the user asked,'",0,8
+TN,drafter,plainprobe,1,responses,together,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,1,batch,together,logit_bias,+100 forces house,"16 answers with another word, e.g. '<think>\nOkay, the user wants a'",0,16
+TN,drafter,plainprobe,1,batch,together,logit_bias,+100 forces water,"16 answers with another word, e.g. '<think>\nOkay, the user wants a'",0,16
+TN,drafter,plainprobe,1,batch,together,logit_bias,-100 removes a word,10 of 5 answers still contain ' dog',0,12
+TN,drafter,plainprobe,1,batch,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+TN,drafter,plainprobe,2,,,,RUN,236 rows,,
+TN,drafter,plainprobe,2,completions,alone,logit_bias,+100 forces red,"8 answers with another word, e.g. ' red and black... but how do you'",0,8
+TN,drafter,plainprobe,2,completions,alone,logit_bias,+100 forces dog,"8 answers with another word, e.g. "" dog treats, but I don't want""",0,8
+TN,drafter,plainprobe,2,chat,alone,logit_bias,+100 forces house,"8 answers with another word, e.g. ' house in a box\n\n</think>\n\nThat'",0,8
+TN,drafter,plainprobe,2,chat,alone,logit_bias,+100 forces blue,"8 answers with another word, e.g. ' blue gift box with a message saying ""'",0,8
+TN,drafter,plainprobe,2,chat,alone,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,2,responses,alone,logit_bias,+100 forces dog,"8 answers with another word, e.g. ' dog park\n<think>\n\n</think>\n\nMy'",0,8
+TN,drafter,plainprobe,2,responses,alone,logit_bias,+100 forces red,"8 answers with another word, e.g. ' red hill\n<think>\nOkay, the'",0,8
+TN,drafter,plainprobe,2,responses,alone,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,2,batch,alone,logit_bias,+100 forces blue,"16 answers with another word, e.g. ' blue hill\n\n</think>\n\nMy favorite place'",0,16
+TN,drafter,plainprobe,2,batch,alone,logit_bias,+100 forces house,"16 answers with another word, e.g. ' house\n<think>\nOkay, the user'",0,16
+TN,drafter,plainprobe,2,batch,alone,logit_bias,-100 removes a word,10 of 5 answers still contain ' dog',0,12
+TN,drafter,plainprobe,2,completions,together,logit_bias,+100 forces red,"8 answers with another word, e.g. "" your old poetry book in which you've""",0,8
+TN,drafter,plainprobe,2,completions,together,logit_bias,+100 forces dog,"8 answers with another word, e.g. "" your old poetry book in which you've""",0,8
+TN,drafter,plainprobe,2,completions,together,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,2,chat,together,logit_bias,+100 forces house,"8 answers with another word, e.g. '<think>\nOkay, the user is asking'",0,8
+TN,drafter,plainprobe,2,chat,together,logit_bias,+100 forces blue,"8 answers with another word, e.g. '<think>\nOkay, the user is asking'",0,8
+TN,drafter,plainprobe,2,chat,together,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,2,responses,together,logit_bias,+100 forces dog,"8 answers with another word, e.g. '<think>\nOkay, the user said,'",0,8
+TN,drafter,plainprobe,2,responses,together,logit_bias,+100 forces red,"8 answers with another word, e.g. '<think>\nOkay, the user said,'",0,8
+TN,drafter,plainprobe,2,responses,together,logit_bias,-100 removes a word,5 of 5 answers still contain ' dog',0,6
+TN,drafter,plainprobe,2,batch,together,logit_bias,+100 forces blue,"16 answers with another word, e.g. '<think>\nOkay, the user said,'",0,16
+TN,drafter,plainprobe,2,batch,together,logit_bias,+100 forces house,"16 answers with another word, e.g. '<think>\nOkay, the user said,'",0,16
+TN,drafter,plainprobe,2,batch,together,logit_bias,-100 removes a word,10 of 5 answers still contain ' dog',0,12
+TN,drafter,repaired,3,,,,RUN,48 rows,,
+TN,drafter,repaired,3,completions,alone,min_p,extreme value equals temperature 0,16 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,3,chat,alone,min_p,extreme value equals temperature 0,9 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,3,batch,alone,min_p,extreme value equals temperature 0,7 of 16 differ from the temperature 0 answer,0,40
+TN,drafter,repaired,3,completions,together,min_p,extreme value equals temperature 0,16 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,3,chat,together,min_p,extreme value equals temperature 0,9 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,3,responses,together,min_p,extreme value equals temperature 0,11 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,3,batch,together,min_p,extreme value equals temperature 0,8 of 16 differ from the temperature 0 answer,0,40
+TN,drafter,repaired,1,,,,RUN,48 rows,,
+TN,drafter,repaired,1,completions,alone,min_p,extreme value equals temperature 0,16 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,1,responses,alone,min_p,extreme value equals temperature 0,9 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,1,batch,alone,min_p,extreme value equals temperature 0,11 of 16 differ from the temperature 0 answer,0,40
+TN,drafter,repaired,1,completions,together,min_p,extreme value equals temperature 0,16 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,1,chat,together,min_p,extreme value equals temperature 0,11 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,1,responses,together,min_p,extreme value equals temperature 0,13 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,1,batch,together,min_p,extreme value equals temperature 0,11 of 16 differ from the temperature 0 answer,0,40
+TN,drafter,repaired,2,,,,RUN,48 rows,,
+TN,drafter,repaired,2,completions,alone,min_p,extreme value equals temperature 0,16 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,2,chat,alone,min_p,extreme value equals temperature 0,13 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,2,responses,alone,min_p,extreme value equals temperature 0,13 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,2,batch,alone,min_p,extreme value equals temperature 0,14 of 16 differ from the temperature 0 answer,0,40
+TN,drafter,repaired,2,completions,together,min_p,extreme value equals temperature 0,16 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,2,chat,together,min_p,extreme value equals temperature 0,14 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,2,responses,together,min_p,extreme value equals temperature 0,13 of 16 differ from the temperature 0 answer,0,20
+TN,drafter,repaired,2,batch,together,min_p,extreme value equals temperature 0,13 of 16 differ from the temperature 0 answer,0,40
+TV,drafter,plainprobe,3,,,,RUN,236 rows,,
+TV,drafter,plainprobe,3,chat,alone,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+TV,drafter,plainprobe,3,responses,alone,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+TV,drafter,plainprobe,3,chat,together,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+TV,drafter,plainprobe,3,responses,together,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+TV,drafter,plainprobe,1,,,,RUN,236 rows,,
+TV,drafter,plainprobe,1,chat,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+TV,drafter,plainprobe,1,batch,alone,min_p,"left out equals declared default sent, same seed","left out differs from sent 3 of 10, sent twice differs 1 of 10",0,60
+TV,drafter,plainprobe,1,batch,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+TV,drafter,plainprobe,1,chat,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+TV,drafter,plainprobe,1,batch,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+TV,drafter,plainprobe,2,,,,RUN,236 rows,,
+TV,drafter,plainprobe,2,batch,alone,repetition_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 3 of 6, sent twice differs 1 of 6",0,36
+TV,drafter,repaired,3,,,,RUN,48 rows,,
+TV,drafter,repaired,1,,,,RUN,48 rows,,
+TV,drafter,repaired,2,,,,RUN,48 rows,,
+VS,drafter,plainprobe,3,,,,RUN,236 rows,,
+VS,drafter,plainprobe,3,chat,alone,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+VS,drafter,plainprobe,3,responses,alone,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+VS,drafter,plainprobe,3,chat,together,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+VS,drafter,plainprobe,3,responses,together,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+VS,drafter,plainprobe,1,,,,RUN,236 rows,,
+VS,drafter,plainprobe,1,chat,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+VS,drafter,plainprobe,1,batch,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+VS,drafter,plainprobe,1,chat,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+VS,drafter,plainprobe,1,batch,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+VS,drafter,plainprobe,2,,,,RUN,236 rows,,
+VS,drafter,repaired,3,,,,RUN,48 rows,,
+VS,drafter,repaired,1,,,,RUN,48 rows,,
+VS,drafter,repaired,2,,,,RUN,48 rows,,
+VX,drafter,plainprobe,3,,,,RUN,236 rows,,
+VX,drafter,plainprobe,3,chat,alone,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+VX,drafter,plainprobe,3,responses,alone,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+VX,drafter,plainprobe,3,chat,together,n,4 different answers at temperature 1,"different answers per request [1, 2, 2, 2]",0,16
+VX,drafter,plainprobe,3,responses,together,seed,"other seeds, other answers","2 different answers in 12, right is 10 to 12",0,12
+VX,drafter,plainprobe,1,,,,RUN,236 rows,,
+VX,drafter,plainprobe,1,chat,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+VX,drafter,plainprobe,1,batch,alone,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+VX,drafter,plainprobe,1,chat,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,12
+VX,drafter,plainprobe,1,batch,together,seed,"other seeds, other answers","7 different answers in 12, right is 10 to 12",0,24
+VX,drafter,plainprobe,2,,,,RUN,236 rows,,
+VX,drafter,repaired,3,,,,RUN,48 rows,,
+VX,drafter,repaired,1,,,,RUN,48 rows,,
+VX,drafter,repaired,2,,,,RUN,48 rows,,
+AT,plain,plainprobe,3,,,,RUN,236 rows,,
+AT,plain,plainprobe,1,,,,RUN,236 rows,,
+AT,plain,plainprobe,2,,,,RUN,236 rows,,
+AT,plain,repaired,3,,,,RUN,48 rows,,
+AT,plain,repaired,1,,,,RUN,48 rows,,
+AT,plain,repaired,2,,,,RUN,48 rows,,
+DD,plain,plainprobe,3,,,,RUN,236 rows,,
+DD,plain,plainprobe,1,,,,RUN,236 rows,,
+DD,plain,plainprobe,1,batch,together,seed,"same seed, same answer",5 of 8 differ from the usual answer,0,16
+DD,plain,plainprobe,2,,,,RUN,236 rows,,
+DD,plain,repaired,3,,,,RUN,48 rows,,
+DD,plain,repaired,1,,,,RUN,48 rows,,
+DD,plain,repaired,2,,,,RUN,48 rows,,
+DV,plain,plainprobe,3,,,,RUN,236 rows,,
+DV,plain,plainprobe,1,,,,RUN,236 rows,,
+DV,plain,plainprobe,2,,,,RUN,236 rows,,
+DV,plain,repaired,3,,,,RUN,48 rows,,
+DV,plain,repaired,1,,,,RUN,48 rows,,
+DV,plain,repaired,2,,,,RUN,48 rows,,
+FM,plain,plainprobe,3,,,,RUN,236 rows,,
+FM,plain,plainprobe,3,batch,alone,temperature,"left out equals declared default sent, same seed","left out differs from sent 8 of 10, sent twice differs 0 of 10",0,60
+FM,plain,plainprobe,3,batch,alone,top_p,"left out equals declared default sent, same seed","left out differs from sent 9 of 10, sent twice differs 0 of 10",0,60
+FM,plain,plainprobe,3,batch,alone,min_p,"left out equals declared default sent, same seed","left out differs from sent 8 of 10, sent twice differs 0 of 10",0,60
+FM,plain,plainprobe,3,batch,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 10 of 10, sent twice differs 0 of 10",0,60
+FM,plain,plainprobe,3,batch,alone,repetition_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,36
+FM,plain,plainprobe,3,batch,together,top_p,"left out equals declared default sent, same seed","left out differs from sent 9 of 10, sent twice differs 1 of 10",0,60
+FM,plain,plainprobe,3,batch,together,min_p,"left out equals declared default sent, same seed","left out differs from sent 9 of 10, sent twice differs 1 of 10",0,60
+FM,plain,plainprobe,3,batch,together,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 10 of 10, sent twice differs 2 of 10",0,60
+FM,plain,plainprobe,1,,,,RUN,236 rows,,
+FM,plain,plainprobe,1,batch,alone,temperature,"left out equals declared default sent, same seed","left out differs from sent 10 of 10, sent twice differs 0 of 10",0,60
+FM,plain,plainprobe,1,batch,alone,top_p,"left out equals declared default sent, same seed","left out differs from sent 10 of 10, sent twice differs 0 of 10",0,60
+FM,plain,plainprobe,1,batch,alone,min_p,"left out equals declared default sent, same seed","left out differs from sent 9 of 10, sent twice differs 0 of 10",0,60
+FM,plain,plainprobe,1,batch,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 10 of 10, sent twice differs 0 of 10",0,60
+FM,plain,plainprobe,1,batch,alone,repetition_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,36
+FM,plain,plainprobe,1,batch,together,temperature,"left out equals declared default sent, same seed","left out differs from sent 10 of 10, sent twice differs 1 of 10",0,60
+FM,plain,plainprobe,1,batch,together,top_p,"left out equals declared default sent, same seed","left out differs from sent 10 of 10, sent twice differs 2 of 10",0,60
+FM,plain,plainprobe,1,batch,together,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 10 of 10, sent twice differs 3 of 10",0,60
+FM,plain,plainprobe,2,,,,RUN,236 rows,,
+FM,plain,plainprobe,2,batch,alone,temperature,"left out equals declared default sent, same seed","left out differs from sent 10 of 10, sent twice differs 0 of 10",0,60
+FM,plain,plainprobe,2,batch,alone,top_p,"left out equals declared default sent, same seed","left out differs from sent 8 of 10, sent twice differs 0 of 10",0,60
+FM,plain,plainprobe,2,batch,alone,min_p,"left out equals declared default sent, same seed","left out differs from sent 8 of 10, sent twice differs 0 of 10",0,60
+FM,plain,plainprobe,2,batch,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 10 of 10, sent twice differs 0 of 10",0,60
+FM,plain,plainprobe,2,batch,alone,repetition_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,36
+FM,plain,plainprobe,2,batch,together,temperature,"left out equals declared default sent, same seed","left out differs from sent 9 of 10, sent twice differs 2 of 10",0,60
+FM,plain,plainprobe,2,batch,together,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 10 of 10, sent twice differs 3 of 10",0,60
+FM,plain,repaired,3,,,,RUN,48 rows,,
+FM,plain,repaired,1,,,,RUN,48 rows,,
+FM,plain,repaired,2,,,,RUN,48 rows,,
+MK,plain,plainprobe,3,,,,RUN,236 rows,,
+MK,plain,plainprobe,3,batch,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 8 of 10, sent twice differs 0 of 10",0,60
+MK,plain,plainprobe,3,batch,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,36
+MK,plain,plainprobe,3,batch,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,36
+MK,plain,plainprobe,1,,,,RUN,236 rows,,
+MK,plain,plainprobe,1,batch,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 5 of 10, sent twice differs 0 of 10",0,60
+MK,plain,plainprobe,1,batch,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,36
+MK,plain,plainprobe,1,batch,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,36
+MK,plain,plainprobe,2,,,,RUN,236 rows,,
+MK,plain,plainprobe,2,batch,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 8 of 10, sent twice differs 0 of 10",0,60
+MK,plain,plainprobe,2,batch,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,36
+MK,plain,plainprobe,2,batch,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,36
+MK,plain,repaired,3,,,,RUN,48 rows,,
+MK,plain,repaired,1,,,,RUN,48 rows,,
+MK,plain,repaired,2,,,,RUN,48 rows,,
+OR,plain,plainprobe,3,,,,RUN,236 rows,,
+OR,plain,plainprobe,1,,,,RUN,236 rows,,
+OR,plain,plainprobe,1,chat,together,seed,"same seed, same answer",5 of 8 differ from the usual answer,0,8
+OR,plain,plainprobe,2,,,,RUN,236 rows,,
+OR,plain,repaired,3,,,,RUN,48 rows,,
+OR,plain,repaired,1,,,,RUN,48 rows,,
+OR,plain,repaired,2,,,,RUN,48 rows,,
+RQ,plain,plainprobe,3,,,,RUN,236 rows,,
+RQ,plain,plainprobe,1,,,,RUN,236 rows,,
+RQ,plain,plainprobe,2,,,,RUN,236 rows,,
+RQ,plain,repaired,3,,,,RUN,48 rows,,
+RQ,plain,repaired,1,,,,RUN,48 rows,,
+RQ,plain,repaired,2,,,,RUN,48 rows,,
+TI,plain,plainprobe,3,,,,RUN,236 rows,,
+TI,plain,plainprobe,1,,,,RUN,236 rows,,
+TI,plain,plainprobe,1,chat,together,seed,"same seed, same answer",5 of 8 differ from the usual answer,0,8
+TI,plain,plainprobe,2,,,,RUN,236 rows,,
+TI,plain,repaired,3,,,,RUN,48 rows,,
+TI,plain,repaired,1,,,,RUN,48 rows,,
+TI,plain,repaired,2,,,,RUN,48 rows,,
+TZ,plain,plainprobe,3,,,,RUN,236 rows,,
+TZ,plain,plainprobe,1,,,,RUN,236 rows,,
+TZ,plain,plainprobe,2,,,,RUN,236 rows,,
+TZ,plain,repaired,3,,,,RUN,48 rows,,
+TZ,plain,repaired,1,,,,RUN,48 rows,,
+TZ,plain,repaired,2,,,,RUN,48 rows,,
+UR,plain,plainprobe,3,,,,RUN,236 rows,,
+UR,plain,plainprobe,1,,,,RUN,236 rows,,
+UR,plain,plainprobe,1,chat,together,seed,"same seed, same answer",5 of 8 differ from the usual answer,0,8
+UR,plain,plainprobe,2,,,,RUN,236 rows,,
+UR,plain,repaired,3,,,,RUN,48 rows,,
+UR,plain,repaired,1,,,,RUN,48 rows,,
+UR,plain,repaired,2,,,,RUN,48 rows,,
+WH,plain,plainprobe,3,,,,RUN,236 rows,,
+WH,plain,plainprobe,1,,,,RUN,236 rows,,
+WH,plain,plainprobe,2,,,,RUN,236 rows,,
+WH,plain,repaired,3,,,,RUN,48 rows,,
+WH,plain,repaired,1,,,,RUN,48 rows,,
+WH,plain,repaired,2,,,,RUN,48 rows,,
+WQ,plain,plainprobe,3,,,,RUN,236 rows,,
+WQ,plain,plainprobe,1,,,,RUN,236 rows,,
+WQ,plain,plainprobe,2,,,,RUN,236 rows,,
+WQ,plain,repaired,3,,,,RUN,48 rows,,
+WQ,plain,repaired,1,,,,RUN,48 rows,,
+WQ,plain,repaired,2,,,,RUN,48 rows,,
+XE,plain,plainprobe,3,,,,RUN,236 rows,,
+XE,plain,plainprobe,3,chat,alone,n,4 different answers at temperature 1,"different answers per request [3, 2, 2, 3]",0,16
+XE,plain,plainprobe,3,responses,alone,seed,"other seeds, other answers","9 different answers in 12, right is 10 to 12",0,12
+XE,plain,plainprobe,3,chat,together,n,4 different answers at temperature 1,"different answers per request [3, 2, 2, 3]",0,16
+XE,plain,plainprobe,3,responses,together,seed,"other seeds, other answers","9 different answers in 12, right is 10 to 12",0,12
+XE,plain,plainprobe,1,,,,RUN,236 rows,,
+XE,plain,plainprobe,1,chat,alone,seed,"other seeds, other answers","8 different answers in 12, right is 10 to 12",0,12
+XE,plain,plainprobe,1,batch,alone,seed,"other seeds, other answers","8 different answers in 12, right is 10 to 12",0,24
+XE,plain,plainprobe,1,chat,together,seed,"other seeds, other answers","8 different answers in 12, right is 10 to 12",0,12
+XE,plain,plainprobe,1,batch,together,seed,"other seeds, other answers","8 different answers in 12, right is 10 to 12",0,24
+XE,plain,plainprobe,2,,,,RUN,236 rows,,
+XE,plain,repaired,3,,,,RUN,48 rows,,
+XE,plain,repaired,1,,,,RUN,48 rows,,
+XE,plain,repaired,2,,,,RUN,48 rows,,
+XV,plain,plainprobe,3,,,,RUN,236 rows,,
+XV,plain,plainprobe,3,completions,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 9 of 10, sent twice differs 0 of 10",0,30
+XV,plain,plainprobe,3,completions,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 3 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,3,completions,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,3,chat,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 9 of 10, sent twice differs 0 of 10",0,30
+XV,plain,plainprobe,3,chat,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,3,chat,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,3,responses,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 7 of 10, sent twice differs 0 of 10",0,30
+XV,plain,plainprobe,3,responses,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,3,responses,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,3,batch,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 8 of 10, sent twice differs 0 of 10",0,60
+XV,plain,plainprobe,3,batch,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,36
+XV,plain,plainprobe,3,batch,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,36
+XV,plain,plainprobe,1,,,,RUN,236 rows,,
+XV,plain,plainprobe,1,completions,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 10 of 10, sent twice differs 0 of 10",0,30
+XV,plain,plainprobe,1,completions,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 3 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,1,completions,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,1,chat,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 7 of 10, sent twice differs 0 of 10",0,30
+XV,plain,plainprobe,1,chat,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,1,chat,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,1,responses,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 7 of 10, sent twice differs 0 of 10",0,30
+XV,plain,plainprobe,1,responses,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,1,responses,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,1,batch,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 5 of 10, sent twice differs 0 of 10",0,60
+XV,plain,plainprobe,1,batch,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,36
+XV,plain,plainprobe,1,batch,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,36
+XV,plain,plainprobe,1,chat,together,seed,"same seed, same answer",5 of 8 differ from the usual answer,0,8
+XV,plain,plainprobe,1,responses,together,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 9 of 10, sent twice differs 2 of 10",0,30
+XV,plain,plainprobe,2,,,,RUN,236 rows,,
+XV,plain,plainprobe,2,completions,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 9 of 10, sent twice differs 0 of 10",0,30
+XV,plain,plainprobe,2,completions,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 3 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,2,completions,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,2,chat,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 8 of 10, sent twice differs 0 of 10",0,30
+XV,plain,plainprobe,2,chat,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,2,chat,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,2,responses,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 8 of 10, sent twice differs 0 of 10",0,30
+XV,plain,plainprobe,2,responses,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,2,responses,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 5 of 6, sent twice differs 0 of 6",0,18
+XV,plain,plainprobe,2,batch,alone,all defaults,"all left out equals all declared defaults sent, same seed","left out differs from sent 8 of 10, sent twice differs 0 of 10",0,60
+XV,plain,plainprobe,2,batch,alone,presence_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,36
+XV,plain,plainprobe,2,batch,alone,frequency_penalty,"left out equals declared default sent, temperature 0","left out differs from sent 6 of 6, sent twice differs 0 of 6",0,36
+XV,plain,repaired,3,,,,RUN,48 rows,,
+XV,plain,repaired,1,,,,RUN,48 rows,,
+XV,plain,repaired,2,,,,RUN,48 rows,,
+YC,plain,plainprobe,3,,,,RUN,236 rows,,
+YC,plain,plainprobe,3,chat,alone,n,4 different answers at temperature 1,"different answers per request [3, 2, 2, 3]",0,16
+YC,plain,plainprobe,3,responses,alone,seed,"other seeds, other answers","9 different answers in 12, right is 10 to 12",0,12
+YC,plain,plainprobe,3,chat,together,n,4 different answers at temperature 1,"different answers per request [3, 2, 2, 3]",0,16
+YC,plain,plainprobe,3,responses,together,seed,"other seeds, other answers","9 different answers in 12, right is 10 to 12",0,12
+YC,plain,plainprobe,1,,,,RUN,236 rows,,
+YC,plain,plainprobe,1,chat,alone,seed,"other seeds, other answers","8 different answers in 12, right is 10 to 12",0,12
+YC,plain,plainprobe,1,batch,alone,seed,"other seeds, other answers","8 different answers in 12, right is 10 to 12",0,24
+YC,plain,plainprobe,1,chat,together,seed,"other seeds, other answers","8 different answers in 12, right is 10 to 12",0,12
+YC,plain,plainprobe,1,batch,together,seed,"other seeds, other answers","8 different answers in 12, right is 10 to 12",0,24
+YC,plain,plainprobe,2,,,,RUN,236 rows,,
+YC,plain,repaired,3,,,,RUN,48 rows,,
+YC,plain,repaired,1,,,,RUN,48 rows,,
+YC,plain,repaired,2,,,,RUN,48 rows,,

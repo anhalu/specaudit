@@ -1,0 +1,55 @@
+=== CERT stage=around tag=sa-around -> 
+NVIDIA H100 80GB HBM3, 2265 MiB
+vllm 0.35.0, 16 settings, 150 requests of traffic, prepared in 1 s
+round 1 A traffic: 28 forbidden tokens, 10.3 s | 1625 steps, 1403 with up to 64 tokens, mean 39 | running min 2 median 91 max 246, share up to 64: 0.12, only our own: 0.71, waiting up to 0 (34 samples, longest gap 2.06 s) | 203 fillers ended, all 96 together 0 times
+round 1 A settings, n 64: lost 8 + 7 of 8 + 8, came 0 of 182 and 21 of 175, 2.0 s | 292 steps, 185 with up to 64 tokens, mean 132 | running min 0 median 33 max 455, share up to 64: 0.71, only our own: None, waiting up to 190 (7 samples, longest gap 0.41 s) | 26 fillers ended, all 96 together 0 times
+round 1 B traffic: 42 forbidden tokens, 7.7 s | 201 steps, 1 with up to 64 tokens, mean 171
+round 1 B settings, n 128: lost 8 + 7 of 8 + 8, came 12 of 363 and 37 of 349, 9.1 s | 32 steps, 11 with up to 64 tokens, mean 1444
+round 1 B settings, n 56: lost 0 + 7 of 8 + 8, came 167 of 159 and 22 of 153, 0.8 s | 32 steps, 12 with up to 64 tokens, mean 632
+round 1 C traffic: 0 forbidden tokens, 5.5 s | 736 steps, 524 with up to 64 tokens, mean 47
+round 1 C settings, n 128: lost 0 + 0 of 8 + 8, came 359 of 363 and 339 of 349, 1.2 s | 32 steps, 14 with up to 64 tokens, mean 1444
+round 1 C settings, n 56: lost 0 + 0 of 8 + 8, came 171 of 159 and 155 of 153, 0.7 s | 30 steps, 7 with up to 64 tokens, mean 674
+round 2 B traffic: 34 forbidden tokens, 6.0 s | 730 steps, 523 with up to 64 tokens, mean 47
+round 2 B settings, n 128: lost 8 + 7 of 8 + 8, came 4 of 364 and 40 of 349, 1.2 s | 32 steps, 11 with up to 64 tokens, mean 1444
+round 2 B settings, n 56: lost 0 + 7 of 8 + 8, came 164 of 159 and 14 of 153, 0.8 s | 32 steps, 13 with up to 64 tokens, mean 632
+round 2 C traffic: 0 forbidden tokens, 5.4 s | 788 steps, 581 with up to 64 tokens, mean 44
+round 2 C settings, n 128: lost 0 + 0 of 8 + 8, came 345 of 364 and 313 of 349, 1.2 s | 32 steps, 10 with up to 64 tokens, mean 1444
+round 2 C settings, n 56: lost 0 + 0 of 8 + 8, came 158 of 159 and 146 of 153, 0.8 s | 32 steps, 14 with up to 64 tokens, mean 632
+round 2 A traffic: 25 forbidden tokens, 7.4 s | 2320 steps, 1990 with up to 64 tokens, mean 26 | running min 10 median 44 max 60, share up to 64: 1.0, only our own: 1.0, waiting up to 0 (4 samples, longest gap 4.89 s) | 140 fillers ended, all 96 together 0 times
+round 2 A settings, n 64: lost 8 + 7 of 8 + 8, came 0 of 182 and 19 of 175, 3.1 s | 665 steps, 588 with up to 64 tokens, mean 71 | running min 0 median 51 max 500, share up to 64: 0.8, only our own: None, waiting up to 306 (5 samples, longest gap 1.3 s) | 92 fillers ended, all 96 together 0 times
+round 3 C traffic: 0 forbidden tokens, 5.8 s | 749 steps, 543 with up to 64 tokens, mean 46
+round 3 C settings, n 128: lost 0 + 0 of 8 + 8, came 338 of 364 and 364 of 349, 1.1 s | 32 steps, 11 with up to 64 tokens, mean 1444
+round 3 C settings, n 56: lost 0 + 0 of 8 + 8, came 162 of 159 and 150 of 153, 0.7 s | 32 steps, 8 with up to 64 tokens, mean 632
+round 3 A traffic: 42 forbidden tokens, 7.0 s | 2649 steps, 2184 with up to 64 tokens, mean 25 | running min 13 median 25 max 54, share up to 64: 1.0, only our own: 1.0, waiting up to 0 (3 samples, longest gap 4.89 s) | 144 fillers ended, all 96 together 0 times
+round 3 A settings, n 64: lost 8 + 7 of 8 + 8, came 0 of 182 and 22 of 175, 2.6 s | 1078 steps, 985 with up to 64 tokens, mean 43 | running min 4 median 48 max 426, share up to 64: 0.67, only our own: None, waiting up to 180 (3 samples, longest gap 1.61 s) | 84 fillers ended, all 96 together 0 times
+round 3 B traffic: 23 forbidden tokens, 5.9 s | 1066 steps, 864 with up to 64 tokens, mean 32
+round 3 B settings, n 128: lost 8 + 7 of 8 + 8, came 6 of 363 and 38 of 349, 1.2 s | 32 steps, 14 with up to 64 tokens, mean 1444
+round 3 B settings, n 56: lost 0 + 7 of 8 + 8, came 152 of 159 and 14 of 153, 0.8 s | 32 steps, 11 with up to 64 tokens, mean 632
+round 4 A traffic: 0 forbidden tokens, 8.0 s | 2879 steps, 2715 with up to 64 tokens, mean 20 | running min 40 median 49 max 68, share up to 64: 0.67, only our own: 1.0, waiting up to 0 (3 samples, longest gap 5.05 s) | 115 fillers ended, all 96 together 0 times
+round 4 A settings, n 64: lost 8 + 7 of 8 + 8, came 0 of 182 and 16 of 175, 3.0 s | 1160 steps, 1026 with up to 64 tokens, mean 46 | running min 0 median 26 max 300, share up to 64: 0.6, only our own: None, waiting up to 0 (5 samples, longest gap 1.32 s) | 112 fillers ended, all 96 together 0 times
+round 4 C traffic: 0 forbidden tokens, 5.5 s | 968 steps, 756 with up to 64 tokens, mean 35
+round 4 C settings, n 128: lost 0 + 0 of 8 + 8, came 362 of 363 and 345 of 349, 1.1 s | 32 steps, 10 with up to 64 tokens, mean 1444
+round 4 C settings, n 56: lost 0 + 0 of 8 + 8, came 156 of 159 and 150 of 153, 0.7 s | 32 steps, 10 with up to 64 tokens, mean 632
+round 4 B traffic: 25 forbidden tokens, 6.0 s | 987 steps, 779 with up to 64 tokens, mean 35
+round 4 B settings, n 128: lost 8 + 7 of 8 + 8, came 13 of 364 and 43 of 349, 1.2 s | 32 steps, 9 with up to 64 tokens, mean 1444
+round 4 B settings, n 56: lost 0 + 7 of 8 + 8, came 158 of 159 and 16 of 153, 0.8 s | 32 steps, 9 with up to 64 tokens, mean 632
+round 5 B traffic: 33 forbidden tokens, 5.6 s | 1030 steps, 822 with up to 64 tokens, mean 33
+round 5 B settings, n 128: lost 8 + 7 of 8 + 8, came 2 of 363 and 44 of 349, 1.1 s | 32 steps, 13 with up to 64 tokens, mean 1444
+round 5 B settings, n 56: lost 0 + 7 of 8 + 8, came 183 of 159 and 22 of 153, 0.8 s | 31 steps, 9 with up to 64 tokens, mean 652
+round 5 A traffic: 17 forbidden tokens, 8.5 s | 2197 steps, 1881 with up to 64 tokens, mean 28 | running min 0 median 8 max 41, share up to 64: 1.0, only our own: 1.0, waiting up to 0 (4 samples, longest gap 6.56 s) | 132 fillers ended, all 96 together 0 times
+round 5 A settings, n 64: lost 8 + 7 of 8 + 8, came 0 of 182 and 22 of 175, 3.6 s | 758 steps, 638 with up to 64 tokens, mean 61 | running min 0 median 253 max 417, share up to 64: 0.4, only our own: None, waiting up to 11 (5 samples, longest gap 1.69 s) | 77 fillers ended, all 96 together 0 times
+round 5 C traffic: 0 forbidden tokens, 6.2 s | 265 steps, 62 with up to 64 tokens, mean 129
+round 5 C settings, n 128: lost 0 + 0 of 8 + 8, came 333 of 364 and 362 of 349, 1.1 s | 32 steps, 13 with up to 64 tokens, mean 1444
+round 5 C settings, n 56: lost 0 + 0 of 8 + 8, came 142 of 159 and 159 of 153, 0.7 s | 32 steps, 8 with up to 64 tokens, mean 632
+
+ALL ROUNDS
+A traffic: 28, 25, 42, 0, 17
+A settings, n 64: 8+7, 8+7, 8+7, 8+7, 8+7
+B traffic: 42, 34, 23, 25, 33
+B settings, n 128: 8+7, 8+7, 8+7, 8+7, 8+7
+B settings, n 56: 0+7, 0+7, 0+7, 0+7, 0+7
+C traffic: 0, 0, 0, 0, 0
+C settings, n 128: 0+0, 0+0, 0+0, 0+0, 0+0
+C settings, n 56: 0+0, 0+0, 0+0, 0+0, 0+0
+205 s without the start of the server
+=== done rc=0

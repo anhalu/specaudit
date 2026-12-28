@@ -1,0 +1,24 @@
+vllm 0.35.0: WRONG
+  -> Scores are off for: top-p 1.
+  -> In a large batch a filter keeps the wrong set of tokens (see the lines above).
+  seeded answers beside a cut     0 of 64 wrong (noise rule: hash)  
+  scores after the parameters     1 of 192 wrong  top-p 1
+  filters, batch of 256           17 of 256 wrong  min-p with top-p 16, top-p 1
+  filters, batch of 48            0 of 48 wrong  
+  40 greedy tokens with a penalty 0 of 150 wrong  
+  heavy, default path             0 of 28 settings wrong  
+  heavy, beside greedy            2 of 28 settings wrong  minp+topp inside 2
+  time: 6 s to compute, 53 s for one engine start, of which 10 s of requests, 2 s to judge
+
+RESULT {"what": "check", "engine": "vllm", "version": "0.35.0", "verdict": "wrong", "wrong": {"seeded": 0, "scores": 1, "full batch": 17, "small batch": 0, "history": 0, "heavy, default path": 0, "heavy, beside greedy": 2}, "noise": "hash", "compute": 6, "engine_seconds": 53, "requests": 9.6}
+vllm 0.36.0rc1.dev408+g28813522c: NOTHING WRONG FOUND
+  seeded answers beside a cut     0 of 64 wrong (noise rule: hash)  
+  scores after the parameters     0 of 192 wrong  
+  filters, batch of 256           0 of 256 wrong  
+  filters, batch of 48            0 of 48 wrong  
+  40 greedy tokens with a penalty 0 of 150 wrong  
+  heavy, default path             0 of 28 settings wrong  
+  heavy, beside greedy            0 of 28 settings wrong  
+  time: 5 s to compute, 53 s for one engine start, of which 1 s of requests, 1 s to judge
+
+RESULT {"what": "check", "engine": "vllm", "version": "0.36.0rc1.dev408+g28813522c", "verdict": "nothing", "wrong": {"seeded": 0, "scores": 0, "full batch": 0, "small batch": 0, "history": 0, "heavy, default path": 0, "heavy, beside greedy": 0}, "noise": "hash", "compute": 5, "engine_seconds": 53, "requests": 1.3}

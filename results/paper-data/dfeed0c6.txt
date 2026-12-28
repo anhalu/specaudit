@@ -1,0 +1,205 @@
+=== CERT stage=path tag=pfin -> (output folder)
+NVIDIA H100 80GB HBM3, 2265 MiB
+package vllm-0.36.0rc1.dev408+g28813522c-cp311-abi3-manylinux_2_28_x86_64.whl
+server of group 1 is up after 75 s
+=== group 1, label -
+NOTHING WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen3-0.6B; 0 of 107 groups of requests did not get the values they should
+  not tested: thinking_token_budget: refused: {"error":{"message":"thinking_token_budget is set but reasoning_config is not configured. Please set --reasoning-parser and/or --reasoning-config to use thinking_token_budget.","type":"BadRequestError
+  not tested: responses: allowed_token_ids, bad_words and min_tokens (the endpoint has no such fields)
+  not tested: top_k 40 of the server: judged only by how often tokens outside the row come, because a row shows 20 scores: a top_k close to it would look the same
+39 s (29 s to ask), 107 groups, 81,729 rows, highest evidence of a right group 10^0.0
+=== group 1, label K
+NOTHING WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen3-0.6B; 0 of 107 groups of requests did not get the values they should
+40 s (31 s to ask), 107 groups, 81,715 rows, highest evidence of a right group 10^0.4
+=== group 1, label M
+WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen3-0.6B; 8 of 107 groups of requests did not get the values they should, 5 of them again when repeated
+- completions, bad_words set by the request to another value than the server's default, all others left out (greedy), beside requests with other values that started earlier and end first: 3 of 306 judged tokens contradict the declared values. Seems to have applied: presence_penalty 0 (the engine's own default); frequency_penalty 0 (the engine's own default) (explains all but 1 rows). Repeated: WRONG again (6 of 306 judged tokens contradict the declared values). Example path-00561, token 40: greedy, but after bias and penalties token 11 scores 0.239 more
+- responses, frequency_penalty left out, so the server's default holds (greedy), beside requests with other values that started earlier and end later: 17 of 305 judged tokens contradict the declared values, and all of them fit without any penalty. Seems to have applied: frequency_penalty 0 (the engine's own default). Repeated: WRONG again (10 of 295 judged tokens contradict the declared values, and all of them fit without any penalty). Example path-00212, token 26: greedy, but after bias and penalties token  and scores 0.175 more
+- responses, presence_penalty left out, so the server's default holds (sampled), beside requests with other values that join later: other values explain the tokens 10^6.6 times better than the declared ones, in 2 rounds. Seems to have applied: presence_penalty 0 (the engine's own default). Repeated: undecided (other values explain the tokens 10^4.7 times better).
+- chat, frequency_penalty left out, so the server's default holds (greedy), beside requests with other values that started earlier and end later: 11 of 306 judged tokens contradict the declared values, and all of them fit without any penalty. Seems to have applied: frequency_penalty 0 (the engine's own default). Repeated: WRONG again (20 of 306 judged tokens contradict the declared values, and all of them fit without any penalty). Example path-00239, token 46: greedy, but after bias and penalties token 1172 scores 0.15 more
+- batch, frequency_penalty left out, so the server's default holds (sampled), beside requests with other values that join later: other values explain the tokens 10^7.4 times better than the declared ones, in 2 rounds. Seems to have applied: frequency_penalty 0 (the engine's own default). Repeated: undecided (other values explain the tokens 10^3.3 times better).
+- batch, presence_penalty left out, so the server's default holds (sampled), beside requests with other values that started earlier and end later: other values explain the tokens 10^6 times better than the declared ones. Seems to have applied: presence_penalty 0 (the engine's own default). Repeated: WRONG again (other values explain the tokens 10^6 times better than the declared ones).
+- chat, presence_penalty left out, so the server's default holds (sampled), beside requests with other values that started earlier and end later: other values explain the tokens 10^6.1 times better than the declared ones, in 2 rounds. Seems to have applied: presence_penalty 0 (the engine's own default). Repeated: undecided (other values explain the tokens 10^1.2 times better).
+- completions, frequency_penalty left out, so the server's default holds (sampled), beside requests with other values that started earlier and end first: other values explain the tokens 10^9 times better than the declared ones. Seems to have applied: frequency_penalty 0 (the engine's own default). Repeated: WRONG again (other values explain the tokens 10^6 times better than the declared ones).
+46 s (28 s to ask), 107 groups, 81,675 rows, highest evidence of a right group 10^1.0
+=== group 1, label U
+WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen3-0.6B; 8 of 107 groups of requests did not get the values they should, 8 of them again when repeated
+- batch, min_p set by the request to another value than the server's default, all others left out (sampled), alone (only requests with the same values): 10 of 916 tokens cannot come with the declared values. Seems to have applied: repetition_penalty 1 (the engine's own default). Repeated: WRONG again (14 of 916 tokens cannot come with the declared values). Example path-00081_0, token 37: this token cannot come with the declared values: 0 tokens are better, and temperature is 0.9, top_p is 0.85, top_k is 40, min_p is 0.3, presence_penalty is 0.6, frequency_penalty is 0.4, repetition_penalty is 1.15
+- batch, top_p left out, so the server's default holds (sampled), alone (only requests with the same values): 67 of 916 tokens cannot come with the declared values. Seems to have applied: top_p 1 (the engine's own default). Repeated: WRONG again (72 of 916 tokens cannot come with the declared values). Example path-00120_0, token 7: this token cannot come with the declared values: 19 tokens are better, and top_p is 0.85
+- batch, frequency_penalty set by the request to another value than the server's default, all others left out (greedy), alone (only requests with the same values): 37 of 480 judged tokens contradict the declared values. Seems to have applied: repetition_penalty 1 (the engine's own default). Repeated: WRONG again (24 of 480 judged tokens contradict the declared values). Example path-00123_0, token 8: greedy, but after bias and penalties token 1230 scores 0.554 more
+- batch, min_tokens set by the request to another value than the server's default, all others left out (sampled), beside requests with other values that started earlier and end first: 7 of 425 tokens cannot come with the declared values. Seems to have applied: temperature 1.125 (nearby). Repeated: WRONG again (8 of 443 tokens cannot come with the declared values). Example path-00626_1, token 5: this token cannot come with the declared values: 7 tokens are better, and temperature is 0.9, top_p is 0.85, top_k is 40, min_p is 0.04, presence_penalty is 0.6, frequency_penalty is 0.4, repetition_penalty is 1.15
+- batch, temperature set by the request to another value than the server's default, all others left out (sampled), beside requests with other values that started earlier and end first: 42 of 916 tokens cannot come with the declared values. Seems to have applied: the engine's own defaults for all values. Repeated: WRONG again (44 of 916 tokens cannot come with the declared values). Example path-00669_0, token 1: this token cannot come with the declared values: 2 tokens are better, and temperature is 1.3, top_p is 0.85, top_k is 40, min_p is 0.04, presence_penalty is 0.6, frequency_penalty is 0.4, repetition_penalty is 1.15
+- batch, top_k set by the request to another value than the server's default, all others left out (sampled), alone (only requests with the same values): 17 of 916 tokens cannot come with the declared values. Seems to have applied: nothing that was tried explains it. Repeated: WRONG again (16 of 916 tokens cannot come with the declared values). Example path-00149_2, token 14: this token cannot come with the declared values: 3 tokens are better, and temperature is 0.9, top_p is 0.85, top_k is 7, min_p is 0.04, presence_penalty is 0.6, frequency_penalty is 0.4, repetition_penalty is 1.15
+- batch, min_p left out, so the server's default holds (sampled), beside requests with other values that started earlier and end first: 84 of 916 tokens cannot come with the declared values. Seems to have applied: min_p 0 (the engine's own default). Repeated: WRONG again (77 of 916 tokens cannot come with the declared values). Example path-00684_0, token 5: this token cannot come with the declared values: 19 tokens are better, and min_p is 0.04
+- batch, temperature left out, so the server's default holds (sampled), beside requests with other values that join later: other values explain the tokens 10^12 times better than the declared ones. Seems to have applied: temperature 0.72 (nearby). Repeated: WRONG again (other values explain the tokens 10^11 times better than the declared ones).
+48 s (29 s to ask), 107 groups, 81,595 rows, highest evidence of a right group 10^0.1
+=== group 1, label V
+WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen3-0.6B; 2 of 107 groups of requests did not get the values they should, 1 of them again when repeated
+- batch, frequency_penalty left out, so the server's default holds (sampled), beside requests with other values that join later: other values explain the tokens 10^9 times better than the declared ones. Seems to have applied: frequency_penalty 0 (the engine's own default). Repeated: WRONG again (other values explain the tokens 10^9 times better than the declared ones).
+- batch, presence_penalty left out, so the server's default holds (sampled), beside requests with other values that started earlier and end later: other values explain the tokens 10^5 times better than the declared ones. Seems to have applied: presence_penalty 0 (the engine's own default). Repeated: undecided (other values explain the tokens 10^4.0 times better).
+44 s (30 s to ask), 107 groups, 81,706 rows, highest evidence of a right group 10^0.8
+=== group 1, label W
+WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen3-0.6B; 2 of 107 groups of requests did not get the values they should, 2 of them again when repeated
+- completions, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): beam search: 140 contradictions. Seems to have applied: not clear. Repeated: WRONG again (beam search: 138 contradictions). Example path-01081, token 1: this token is not in allowed_token_ids
+- chat, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): beam search: 131 contradictions. Seems to have applied: not clear. Repeated: WRONG again (beam search: 137 contradictions). Example path-01093, token 1: this token is not in allowed_token_ids
+40 s (29 s to ask), 107 groups, 81,707 rows, highest evidence of a right group 10^0.7
+--- group 1, label -, rival pathlog
+AGREE: 1268 logged requests compared, 0 disagree; 16 of 1092 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (83 requests)
+- not compared: logit_bias, the log does not show it (82 requests)
+--- group 1, label K, rival pathlog
+AGREE: 1268 logged requests compared, 0 disagree; 16 of 1092 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (83 requests)
+- not compared: logit_bias, the log does not show it (82 requests)
+--- group 1, label K, rival pathpair
+SAMPLED: NO DIFFERENCE, GREEDY: DIFFERENT (two runs of one real server also differ in greedy answers, because of rounding in other batches): greedy 24 of 31 groups differ (104 of 248 answers); sampled 0 of 76 groups differ at p <= 0.001
+- completions, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): 4 of 12 greedy answers are not the same
+- batch, logit_bias set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 4 of 8 greedy answers are not the same
+- chat, temperature switched off by the request, against the server's default (greedy), beside requests with other values that started earlier and end later: 4 of 6 greedy answers are not the same
+- chat, repetition_penalty set by the request, which also sends every other value (greedy), alone (only requests with the same values): 1 of 6 greedy answers are not the same
+--- group 1, label M, rival pathlog
+DISAGREE: 1466 logged requests compared, 346 disagree; 16 of 1272 requests of the plan have no such line (beam search logs another one)
+- chat: presence_penalty was left out, so it must be 0.6; the log says 0.0 (102 lines)
+- chat: frequency_penalty was left out, so it must be 0.4; the log says 0.0 (102 lines)
+- batch: presence_penalty was left out, so it must be 0.6; the log says 0.0 (88 lines)
+- batch: frequency_penalty was left out, so it must be 0.4; the log says 0.0 (80 lines)
+--- group 1, label M, rival pathpair
+SAMPLED: DIFFERENT, GREEDY: DIFFERENT (two runs of one real server also differ in greedy answers, because of rounding in other batches): greedy 23 of 31 groups differ (113 of 248 answers); sampled 1 of 76 groups differ at p <= 0.001
+- batch, logit_bias set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 4 of 8 greedy answers are not the same
+- chat, temperature switched off by the request, against the server's default (greedy), beside requests with other values that started earlier and end later: 3 of 6 greedy answers are not the same
+- batch, presence_penalty set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end later: 3 of 8 greedy answers are not the same
+- batch, frequency_penalty set by the request to another value than the server's default, all others left out (greedy), alone (only requests with the same values): 7 of 8 greedy answers are not the same
+--- group 1, label U, rival pathlog
+DISAGREE: 1440 logged requests compared, 49 disagree; 16 of 1195 requests of the plan have no such line (beam search logs another one)
+- batch: repetition_penalty was left out, so it must be 1.15; the log says 1.0 (124 lines)
+- batch: top_p was left out, so it must be 0.85; the log says 1.0 (120 lines)
+- batch: temperature was left out, so it must be 0.9; the log says 0.7 (96 lines)
+- batch: min_p was left out, so it must be 0.04; the log says 0.0 (96 lines)
+--- group 1, label U, rival pathpair
+SAMPLED: DIFFERENT, GREEDY: DIFFERENT (two runs of one real server also differ in greedy answers, because of rounding in other batches): greedy 25 of 31 groups differ (99 of 248 answers); sampled 5 of 76 groups differ at p <= 0.001
+- chat, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): 1 of 4 greedy answers are not the same
+- completions, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): 2 of 12 greedy answers are not the same
+- batch, min_p set by the request to another value than the server's default, all others left out (sampled), alone (only requests with the same values): p = 5e-05
+- batch, logit_bias set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 5 of 8 greedy answers are not the same
+--- group 1, label V, rival pathlog
+DISAGREE: 1372 logged requests compared, 28 disagree; 16 of 1178 requests of the plan have no such line (beam search logs another one)
+- batch: presence_penalty was left out, so it must be 0.6; the log says 0.0 (88 lines)
+- batch: frequency_penalty was left out, so it must be 0.4; the log says 0.0 (80 lines)
+- not compared: allowed_token_ids, the log does not show it (93 requests)
+- not compared: logit_bias, the log does not show it (92 requests)
+--- group 1, label V, rival pathpair
+SAMPLED: NO DIFFERENCE, GREEDY: DIFFERENT (two runs of one real server also differ in greedy answers, because of rounding in other batches): greedy 25 of 31 groups differ (113 of 248 answers); sampled 0 of 76 groups differ at p <= 0.001
+- completions, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): 4 of 12 greedy answers are not the same
+- batch, logit_bias set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 5 of 8 greedy answers are not the same
+- chat, temperature switched off by the request, against the server's default (greedy), beside requests with other values that started earlier and end later: 3 of 6 greedy answers are not the same
+- batch, presence_penalty set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end later: 1 of 8 greedy answers are not the same
+--- group 1, label W, rival pathlog
+AGREE: 1268 logged requests compared, 0 disagree; 24 of 1100 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (91 requests)
+- not compared: logit_bias, the log does not show it (82 requests)
+--- group 1, label W, rival pathpair
+SAMPLED: NO DIFFERENCE, GREEDY: DIFFERENT (two runs of one real server also differ in greedy answers, because of rounding in other batches): greedy 25 of 31 groups differ (125 of 248 answers); sampled 0 of 76 groups differ at p <= 0.001
+- chat, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): 4 of 4 greedy answers are not the same
+- chat, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): 12 of 12 greedy answers are not the same
+- completions, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): 12 of 12 greedy answers are not the same
+- batch, logit_bias set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 4 of 8 greedy answers are not the same
+server of group 2 is up after 82 s
+=== group 2, label -
+NOTHING WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen/Qwen3-8B; 0 of 92 groups of requests did not get the values they should
+  not tested: thinking_token_budget: refused: {"error":{"message":"thinking_token_budget is set but reasoning_config is not configured. Please set --reasoning-parser and/or --reasoning-config to use thinking_token_budget.","type":"BadRequestError
+  not tested: completions, beam search with allowed_token_ids: beam search: {"error":{"message":"Beam allowlists with speculative decoding are not supported","type":"BadRequestError","param":null,"code":400}}
+  not tested: chat, beam search with allowed_token_ids: beam search: {"error":{"message":"Beam allowlists with speculative decoding are not supported","type":"BadRequestError","param":null,"code":400}}
+  not tested: responses: allowed_token_ids, bad_words and min_tokens (the endpoint has no such fields)
+65 s (58 s to ask), 92 groups, 46,934 rows, highest evidence of a right group 10^0.1
+=== group 2, label N
+NOTHING WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen/Qwen3-8B; 0 of 92 groups of requests did not get the values they should
+64 s (57 s to ask), 92 groups, 46,916 rows, highest evidence of a right group 10^0.6
+=== group 2, label X
+NOTHING WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen/Qwen3-8B; 0 of 92 groups of requests did not get the values they should
+75 s (57 s to ask), 92 groups, 46,916 rows, highest evidence of a right group 10^3.9
+--- group 2, label -, rival pathlog
+AGREE: 884 logged requests compared, 0 disagree; 24 of 782 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (66 requests)
+- not compared: logit_bias, the log does not show it (67 requests)
+--- group 2, label N, rival pathlog
+AGREE: 884 logged requests compared, 0 disagree; 24 of 782 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (66 requests)
+- not compared: logit_bias, the log does not show it (67 requests)
+--- group 2, label N, rival pathpair
+SAMPLED: NO DIFFERENCE, GREEDY: DIFFERENT (two runs of one real server also differ in greedy answers, because of rounding in other batches): greedy 14 of 29 groups differ (34 of 191 answers); sampled 0 of 63 groups differ at p <= 0.001
+- completions, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): 1 of 12 greedy answers are not the same
+- responses, frequency_penalty set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 2 of 4 greedy answers are not the same
+- chat, repetition_penalty set by the request, which also sends every other value (greedy), alone (only requests with the same values): 2 of 4 greedy answers are not the same
+- batch, allowed_token_ids set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 1 of 4 greedy answers are not the same
+--- group 2, label X, rival pathlog
+AGREE: 1027 logged requests compared, 0 disagree; 24 of 925 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (75 requests)
+- not compared: logit_bias, the log does not show it (76 requests)
+--- group 2, label X, rival pathpair
+SAMPLED: NO DIFFERENCE, GREEDY: DIFFERENT (two runs of one real server also differ in greedy answers, because of rounding in other batches): greedy 11 of 29 groups differ (32 of 191 answers); sampled 0 of 63 groups differ at p <= 0.001
+- chat, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): 3 of 12 greedy answers are not the same
+- responses, frequency_penalty set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 2 of 4 greedy answers are not the same
+- chat, bad_words set by the request to another value than the server's default, all others left out (greedy), alone (only requests with the same values): 2 of 4 greedy answers are not the same
+- batch, presence_penalty set by the request to another value than the server's default, all others left out (greedy), beside requests with other values that started earlier and end first: 2 of 4 greedy answers are not the same
+=== group 3, label -
+server of group 3 is up after 44 s
+WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen3-0.6B; 4 of 104 groups of requests did not get the values they should, 4 of them again when repeated
+- completions, thinking_token_budget set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 6 of 102 judged tokens contradict the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (6 of 102 judged tokens contradict the declared values). Example path-00583, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- chat, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), beside requests with other values that started earlier and end later: 12 of 720 tokens cannot come with the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (12 of 720 tokens cannot come with the declared values). Example path-00313, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- responses, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), alone (only requests with the same values): 12 of 720 tokens cannot come with the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (12 of 720 tokens cannot come with the declared values). Example path-00145, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- completions, thinking_token_budget set by the request, which also sends every other value (greedy), beside requests with other values that join later: 6 of 102 judged tokens contradict the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (6 of 102 judged tokens contradict the declared values). Example path-00861, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+  not tested: batch: RuntimeError: the server answered 501: {"error":{"message":"POST /v1/chat/completions/batch is not supported by the Rust frontend yet. Set VLLM_USE_RUST_FRONTEND=0 to use the Python frontend.","type":"NotImplemente
+  not tested: completions, beam search with allowed_token_ids: beam search: {"error":{"message":"`allowed_token_ids` is not supported with beam search.","type":"BadRequestError","param":"allowed_token_ids","code":400}}
+  not tested: chat, beam search with allowed_token_ids: beam search: {"error":{"message":"`allowed_token_ids` is not supported with beam search.","type":"BadRequestError","param":"allowed_token_ids","code":400}}
+  not tested: responses: allowed_token_ids, bad_words and min_tokens (the endpoint has no such fields)
+  not tested: top_k 40 of the server: judged only by how often tokens outside the row come, because a row shows 20 scores: a top_k close to it would look the same
+24 s (13 s to ask), 104 groups, 80,168 rows, highest evidence of a right group 10^0.0
+=== group 3, label Q
+server of group 3 is up after 27 s
+WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen3-0.6B; 12 of 104 groups of requests did not get the values they should, 11 of them again when repeated
+- responses, presence_penalty left out, so the server's default holds (greedy), beside requests with other values that started earlier and end first: 12 of 293 judged tokens contradict the declared values, and all of them fit without any penalty. Seems to have applied: presence_penalty 0 (the engine's own default). Repeated: WRONG again (8 of 304 judged tokens contradict the declared values, and all of them fit without any penalty). Example path-00577, token 27: greedy, but after bias and penalties token . scores 0.35 more
+- completions, thinking_token_budget set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 6 of 102 judged tokens contradict the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (6 of 102 judged tokens contradict the declared values). Example path-00583, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- chat, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), beside requests with other values that started earlier and end later: 12 of 720 tokens cannot come with the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (12 of 720 tokens cannot come with the declared values). Example path-00313, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- completions, logit_bias set by the request to another value than the server's default, all others left out (greedy), beside requests with other values that join later: 7 of 306 judged tokens contradict the declared values. Seems to have applied: frequency_penalty 0 (the engine's own default) (explains all but 3 rows). Repeated: WRONG again (5 of 306 judged tokens contradict the declared values). Example path-00856, token 23: greedy, but after bias and penalties token 279 scores 0.565 more
+- responses, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), alone (only requests with the same values): 12 of 720 tokens cannot come with the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (12 of 720 tokens cannot come with the declared values). Example path-00145, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- responses, frequency_penalty left out, so the server's default holds (sampled), beside requests with other values that started earlier and end first: other values explain the tokens 10^12 times better than the declared ones. Seems to have applied: frequency_penalty 0 (the engine's own default). Repeated: WRONG again (other values explain the tokens 10^10 times better than the declared ones).
+- completions, thinking_token_budget set by the request, which also sends every other value (greedy), beside requests with other values that join later: 6 of 102 judged tokens contradict the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (6 of 102 judged tokens contradict the declared values). Example path-00861, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- chat, allowed_token_ids set by the request to another value than the server's default, all others left out (greedy), beside requests with other values that join later: 10 of 306 judged tokens contradict the declared values. Seems to have applied: frequency_penalty 0 (the engine's own default) (explains all but 1 rows). Repeated: WRONG again (19 of 306 judged tokens contradict the declared values). Example path-00868, token 30: greedy, but after bias and penalties token 323 scores 0.0957 more
+- completions, presence_penalty left out, so the server's default holds (greedy), alone (only requests with the same values): 12 of 306 judged tokens contradict the declared values, and all of them fit without any penalty. Seems to have applied: presence_penalty 0 (the engine's own default). Repeated: WRONG again (7 of 306 judged tokens contradict the declared values, and all of them fit without any penalty). Example path-00205, token 30: greedy, but after bias and penalties token 3070 scores 0.1 more
+- chat, presence_penalty left out, so the server's default holds (sampled), beside requests with other values that join later: other values explain the tokens 10^5.6 times better than the declared ones, in 3 rounds. Seems to have applied: nothing that was tried explains it. Repeated: undecided (other values explain the tokens 10^2.4 times better). Repeated: undecided (other values explain the tokens 10^1.7 times better).
+- chat, frequency_penalty left out, so the server's default holds (sampled), alone (only requests with the same values): other values explain the tokens 10^9 times better than the declared ones. Seems to have applied: frequency_penalty 0 (the engine's own default). Repeated: WRONG again (other values explain the tokens 10^9 times better than the declared ones).
+- completions, frequency_penalty left out, so the server's default holds (sampled), beside requests with other values that started earlier and end later: other values explain the tokens 10^7 times better than the declared ones. Seems to have applied: frequency_penalty 0 (the engine's own default). Repeated: WRONG again (other values explain the tokens 10^7 times better than the declared ones).
+29 s (13 s to ask), 104 groups, 80,116 rows, highest evidence of a right group 10^0.0
+=== group 3, label Z
+server of group 3 is up after 25 s
+WRONG: vllm 0.36.0rc1.dev408+g28813522c, model Qwen3-0.6B; 4 of 104 groups of requests did not get the values they should, 4 of them again when repeated
+- completions, thinking_token_budget set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 6 of 102 judged tokens contradict the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (6 of 102 judged tokens contradict the declared values). Example path-00583, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- chat, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), beside requests with other values that started earlier and end later: 12 of 720 tokens cannot come with the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (12 of 720 tokens cannot come with the declared values). Example path-00313, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- responses, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), alone (only requests with the same values): 12 of 720 tokens cannot come with the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (12 of 720 tokens cannot come with the declared values). Example path-00145, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- completions, thinking_token_budget set by the request, which also sends every other value (greedy), beside requests with other values that join later: 6 of 102 judged tokens contradict the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (6 of 102 judged tokens contradict the declared values). Example path-00861, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+23 s (12 s to ask), 104 groups, 80,141 rows, highest evidence of a right group 10^0.0
+--- group 3, label -, rival pathlog
+NOT COMPARED: 0 logged requests compared, 0 disagree; 1380 of 1380 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (95 requests)
+- not compared: logit_bias, the log does not show it (98 requests)
+--- group 3, label Q, rival pathlog
+NOT COMPARED: 0 logged requests compared, 0 disagree; 1494 of 1494 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (106 requests)
+- not compared: logit_bias, the log does not show it (99 requests)
+--- group 3, label Q, rival pathpair
+SAMPLED: DIFFERENT, GREEDY: DIFFERENT (two runs of one real server also differ in greedy answers, because of rounding in other batches): greedy 18 of 29 groups differ (89 of 226 answers); sampled 1 of 75 groups differ at p <= 0.001
+- chat, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): 1 of 12 greedy answers are not the same
+- completions, thinking_token_budget set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 2 of 6 greedy answers are not the same
+- chat, logit_bias set by the request to another value than the server's default, all others left out (greedy), beside requests with other values that started earlier and end first: 6 of 6 greedy answers are not the same
+- completions, bad_words set by the request, which also sends every other value (greedy), beside requests with other values that join later: 1 of 6 greedy answers are not the same
+--- group 3, label Z, rival pathlog
+NOT COMPARED: 0 logged requests compared, 0 disagree; 1370 of 1370 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (95 requests)
+- not compared: logit_bias, the log does not show it (88 requests)
+--- group 3, label Z, rival pathpair
+SAMPLED: NO DIFFERENCE, GREEDY: DIFFERENT (two runs of one real server also differ in greedy answers, because of rounding in other batches): greedy 16 of 29 groups differ (43 of 226 answers); sampled 0 of 75 groups differ at p <= 0.001
+- chat, use_beam_search set by the request, which also sends every other value (greedy), alone (only requests with the same values): 1 of 12 greedy answers are not the same
+- completions, thinking_token_budget set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 2 of 6 greedy answers are not the same
+- responses, temperature switched off by the request, against the server's default (greedy), alone (only requests with the same values): 2 of 6 greedy answers are not the same
+- chat, logit_bias set by the request to another value than the server's default, all others left out (greedy), beside requests with other values that started earlier and end first: 2 of 6 greedy answers are not the same
+=== done rc=0

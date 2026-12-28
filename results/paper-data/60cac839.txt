@@ -1,0 +1,11 @@
+sglang 1.0.0: WRONG
+  -> Scores are off for: frequency penalty 9, presence penalty 8, repetition penalty 10.
+  -> Penalties count the wrong tokens when many requests run together.
+  seeded answers beside a cut     13 of 64 wrong (noise rule: rank)  frequency penalty 4, presence penalty 4, repetition penalty 5
+  scores after the parameters     27 of 128 wrong  frequency penalty 9, presence penalty 8, repetition penalty 10
+  40 greedy tokens with a penalty 19 of 148 wrong  frequency penalty 8, presence penalty 8, repetition penalty 3
+  heavy, default path             0 of 28 settings wrong  
+  heavy, beside greedy            0 of 28 settings wrong  
+  time: 5 s to compute, 87 s for one engine start, of which 17 s of requests, 1 s to judge
+
+RESULT {"what": "check", "engine": "sglang", "version": "1.0.0", "verdict": "wrong", "wrong": {"seeded": 13, "scores": 27, "history": 19, "heavy, default path": 0, "heavy, beside greedy": 0}, "noise": "rank", "compute": 5, "engine_seconds": 87, "requests": 16.7}

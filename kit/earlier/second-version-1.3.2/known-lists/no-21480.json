@@ -1,0 +1,9 @@
+{"about": "A Dynamo front end without PR 21480: Responses takes these values and does not pass them on.",
+ "losses": [
+  {"name": "top_k at Responses", "value": "top_k", "endpoints": ["responses"], "when": "set", "applied": "not applied", "report": "Dynamo PR 21480"},
+  {"name": "min_p at Responses", "value": "min_p", "endpoints": ["responses"], "when": "set", "applied": "not applied", "report": "Dynamo PR 21480"},
+  {"name": "presence_penalty at Responses", "value": "presence_penalty", "endpoints": ["responses"], "when": "set", "applied": "not applied", "report": "Dynamo PR 21480"},
+  {"name": "frequency_penalty at Responses", "value": "frequency_penalty", "endpoints": ["responses"], "when": "set", "applied": "not applied", "report": "Dynamo PR 21480"},
+  {"name": "repetition_penalty at Responses", "value": "repetition_penalty", "endpoints": ["responses"], "when": "set", "applied": "not applied", "report": "Dynamo PR 21480"},
+  {"name": "logit_bias at Responses", "value": "logit_bias", "endpoints": ["responses"], "when": "set", "applied": "not applied", "report": "Dynamo PR 21480"},
+  {"name": "seed at Responses", "value": "seed", "endpoints": ["responses"], "when": "set", "applied": "not applied", "report": "Dynamo PR 21480"}]}

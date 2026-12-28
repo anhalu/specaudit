@@ -1,0 +1,154 @@
+
+== raw/mixed-traffic/vllm-0.35.0/sums-150.json.gz | 0.35.0
+  T 0.7, top_p 0.8, top_k 20                 own   77,936 forbidden    0 | first forbidden None | 1000:1 with None (end -1.06) | WITHOUT the line None (end -1.06)
+  T 1, top_p 0.95                            own   29,990 forbidden    0 | first forbidden None | 1000:1 with None (end -0.96) | WITHOUT the line None (end -0.96)
+  T 0.2, top_p 0.8                           own   44,397 forbidden   66 | first forbidden (329, 2843, 1.1) | 1000:1 with None (end -274.44) | WITHOUT the line None (end -274.44)
+  T 0.7, min_p 0.05, top_p 0.95              own   27,539 forbidden    0 | first forbidden None | 1000:1 with (1074, 11053, 1.8) (end 451.26) | WITHOUT the line (6074, 53752, 4.4) (end 15.01)
+  seed, T 0.7, top_p 0.9                     own   15,738 forbidden    0 | first forbidden None | 1000:1 with None (end -0.74) | WITHOUT the line None (end -0.74)
+
+== raw/mixed-traffic/vllm-0.35.0/sums-30.json.gz | 0.35.0
+  T 0.7, top_p 0.8, top_k 20                 own   75,726 forbidden    0 | first forbidden None | 1000:1 with None (end -1.0) | WITHOUT the line None (end -1.0)
+  T 1, top_p 0.95                            own   28,290 forbidden    0 | first forbidden None | 1000:1 with None (end -0.98) | WITHOUT the line None (end -0.98)
+  T 0.2, top_p 0.8                           own   45,401 forbidden   31 | first forbidden (1355, 6671, 8.3) | 1000:1 with None (end -134.83) | WITHOUT the line None (end -134.83)
+  T 0.7, min_p 0.05, top_p 0.95              own   30,457 forbidden    0 | first forbidden None | 1000:1 with (266, 3420, 8.0) (end 110.43) | WITHOUT the line (4673, 33872, 9.4) (end 1.91)
+  seed, T 0.7, top_p 0.9                     own   16,535 forbidden    0 | first forbidden None | 1000:1 with None (end -0.56) | WITHOUT the line None (end -0.56)
+
+== raw/mixed-traffic/sglang-1.0.1/sums-150.json.gz | 1.0.1
+  T 0.7, top_p 0.8, top_k 20                 own   77,211 forbidden    0 | first forbidden None | 1000:1 with None (end -0.92) | WITHOUT the line None (end -0.92)
+  T 1, top_p 0.95                            own   29,663 forbidden    0 | first forbidden None | 1000:1 with None (end -1.23) | WITHOUT the line None (end -1.23)
+  T 0.2, top_p 0.8                           own   44,578 forbidden    0 | first forbidden None | 1000:1 with None (end -0.21) | WITHOUT the line None (end -0.21)
+  T 0.7, min_p 0.05, top_p 0.95              own   30,281 forbidden    0 | first forbidden None | 1000:1 with None (end -0.58) | WITHOUT the line None (end -0.44)
+  seed, T 0.7, top_p 0.9                     own   16,664 forbidden    0 | first forbidden None | 1000:1 with None (end -1.21) | WITHOUT the line None (end -1.21)
+
+== raw/mixed-traffic/sglang-1.0.1/sums-30.json.gz | 1.0.1
+  T 0.7, top_p 0.8, top_k 20                 own   78,414 forbidden    0 | first forbidden None | 1000:1 with None (end -0.75) | WITHOUT the line None (end -0.75)
+  T 1, top_p 0.95                            own   30,680 forbidden    0 | first forbidden None | 1000:1 with None (end -1.24) | WITHOUT the line None (end -1.24)
+  T 0.2, top_p 0.8                           own   44,310 forbidden    0 | first forbidden None | 1000:1 with None (end -0.67) | WITHOUT the line None (end -0.67)
+  T 0.7, min_p 0.05, top_p 0.95              own   31,598 forbidden    0 | first forbidden None | 1000:1 with None (end -0.49) | WITHOUT the line None (end -0.35)
+  seed, T 0.7, top_p 0.9                     own   15,402 forbidden    0 | first forbidden None | 1000:1 with None (end -1.18) | WITHOUT the line None (end -1.18)
+
+== raw/mixed-traffic/sglang-1.0.0/sums-150.json.gz | 1.0.0
+  T 0.7, top_p 0.8, top_k 20                 own   75,704 forbidden    0 | first forbidden None | 1000:1 with None (end -0.8) | WITHOUT the line None (end -0.8)
+  T 1, top_p 0.95                            own   29,363 forbidden    0 | first forbidden None | 1000:1 with None (end -1.23) | WITHOUT the line None (end -1.23)
+  T 0.2, top_p 0.8                           own   48,800 forbidden    0 | first forbidden None | 1000:1 with None (end -1.08) | WITHOUT the line None (end -1.08)
+  T 0.7, min_p 0.05, top_p 0.95              own   28,567 forbidden    0 | first forbidden None | 1000:1 with None (end -0.58) | WITHOUT the line None (end -0.44)
+  seed, T 0.7, top_p 0.9                     own   15,614 forbidden    0 | first forbidden None | 1000:1 with None (end -1.2) | WITHOUT the line None (end -1.2)
+
+== raw/mixed-traffic/sglang-1.0.0/sums-30.json.gz | 1.0.0
+  T 0.7, top_p 0.8, top_k 20                 own   75,297 forbidden    0 | first forbidden None | 1000:1 with None (end -0.75) | WITHOUT the line None (end -0.75)
+  T 1, top_p 0.95                            own   28,602 forbidden    0 | first forbidden None | 1000:1 with None (end -1.23) | WITHOUT the line None (end -1.23)
+  T 0.2, top_p 0.8                           own   45,441 forbidden    0 | first forbidden None | 1000:1 with None (end -0.67) | WITHOUT the line None (end -0.67)
+  T 0.7, min_p 0.05, top_p 0.95              own   32,303 forbidden    0 | first forbidden None | 1000:1 with None (end -0.47) | WITHOUT the line None (end -0.33)
+  seed, T 0.7, top_p 0.9                     own   16,265 forbidden    0 | first forbidden None | 1000:1 with None (end -0.49) | WITHOUT the line None (end -0.49)
+
+== raw/mixed-traffic/vllm-0.26.0/sums-150.json.gz | 0.26.0
+  T 0.7, top_p 0.8, top_k 20                 own   77,879 forbidden   74 | first forbidden (2629, 10163, 2.0) | 1000:1 with None (end -185.15) | WITHOUT the line None (end -185.15)
+  T 1, top_p 0.95                            own   29,475 forbidden    0 | first forbidden None | 1000:1 with None (end -0.99) | WITHOUT the line None (end -0.99)
+  T 0.2, top_p 0.8                           own   44,409 forbidden   89 | first forbidden (234, 2606, 1.1) | 1000:1 with None (end -336.1) | WITHOUT the line None (end -336.1)
+  T 0.7, min_p 0.05, top_p 0.95              own   27,783 forbidden    0 | first forbidden None | 1000:1 with (363, 3948, 1.2) (end 507.63) | WITHOUT the line (7128, 59752, 3.9) (end 16.34)
+  seed, T 0.7, top_p 0.9                     own   15,492 forbidden    4 | first forbidden (2445, 31187, 2.9) | 1000:1 with None (end -9.79) | WITHOUT the line None (end -9.79)
+
+== raw/mixed-traffic/vllm-0.26.0/sums-30.json.gz | 0.26.0
+  T 0.7, top_p 0.8, top_k 20                 own   75,256 forbidden   68 | first forbidden (1509, 5225, 11.8) | 1000:1 with None (end -175.23) | WITHOUT the line None (end -175.23)
+  T 1, top_p 0.95                            own   30,007 forbidden    0 | first forbidden None | 1000:1 with None (end -1.0) | WITHOUT the line None (end -1.0)
+  T 0.2, top_p 0.8                           own   45,436 forbidden   73 | first forbidden (1775, 16282, 12.6) | 1000:1 with None (end -303.76) | WITHOUT the line None (end -303.76)
+  T 0.7, min_p 0.05, top_p 0.95              own   31,203 forbidden    0 | first forbidden None | 1000:1 with (207, 2362, 11.5) (end 490.88) | WITHOUT the line (1069, 9797, 12.2) (end 15.52)
+  seed, T 0.7, top_p 0.9                     own   14,971 forbidden    1 | first forbidden (14082, 267226, 30.5) | 1000:1 with None (end -2.72) | WITHOUT the line None (end -2.72)
+
+== raw/mixed-traffic/build-19-dec/sums-150.json.gz | 0.36.0rc1.dev408+g28813522c
+  T 0.7, top_p 0.8, top_k 20                 own   77,905 forbidden    0 | first forbidden None | 1000:1 with None (end -1.12) | WITHOUT the line None (end -1.12)
+  T 1, top_p 0.95                            own   29,284 forbidden    0 | first forbidden None | 1000:1 with None (end -0.94) | WITHOUT the line None (end -0.94)
+  T 0.2, top_p 0.8                           own   44,527 forbidden    0 | first forbidden None | 1000:1 with None (end -0.6) | WITHOUT the line None (end -0.6)
+  T 0.7, min_p 0.05, top_p 0.95              own   28,039 forbidden    0 | first forbidden None | 1000:1 with None (end -0.65) | WITHOUT the line None (end -0.55)
+  seed, T 0.7, top_p 0.9                     own   15,492 forbidden    0 | first forbidden None | 1000:1 with None (end -0.45) | WITHOUT the line None (end -0.45)
+
+== raw/mixed-traffic/build-19-dec/sums-30.json.gz | 0.36.0rc1.dev408+g28813522c
+  T 0.7, top_p 0.8, top_k 20                 own   76,888 forbidden    0 | first forbidden None | 1000:1 with None (end -1.09) | WITHOUT the line None (end -1.09)
+  T 1, top_p 0.95                            own   26,932 forbidden    0 | first forbidden None | 1000:1 with None (end -1.22) | WITHOUT the line None (end -1.22)
+  T 0.2, top_p 0.8                           own   44,845 forbidden    0 | first forbidden None | 1000:1 with None (end -0.55) | WITHOUT the line None (end -0.55)
+  T 0.7, min_p 0.05, top_p 0.95              own   30,827 forbidden    0 | first forbidden None | 1000:1 with None (end -0.62) | WITHOUT the line None (end -0.53)
+  seed, T 0.7, top_p 0.9                     own   16,558 forbidden    0 | first forbidden None | 1000:1 with None (end -0.75) | WITHOUT the line None (end -0.75)
+
+== raw/mixed-traffic/vllm-0.35.0-part-asks/share-0.01/sums-150.json.gz | 0.35.0
+  T 0.7, top_p 0.8, top_k 20                 own    4,203 forbidden    0 | first forbidden None | 1000:1 with None (end -0.33) | WITHOUT the line None (end -0.33)
+  T 1, top_p 0.95                            own    2,402 forbidden    0 | first forbidden None | 1000:1 with None (end -0.61) | WITHOUT the line None (end -0.61)
+  T 0.2, top_p 0.8                           own    2,244 forbidden    5 | first forbidden (752, 857263, 43.4) | 1000:1 with None (end -20.99) | WITHOUT the line None (end -20.99)
+  T 0.7, min_p 0.05, top_p 0.95              own    1,459 forbidden    0 | first forbidden None | 1000:1 with (382, 787098, 39.2) (end 10.99) | WITHOUT the line None (end 0.28)
+  seed, T 0.7, top_p 0.9                     own      753 forbidden    0 | first forbidden None | 1000:1 with None (end -0.22) | WITHOUT the line None (end -0.22)
+
+== raw/mixed-traffic/vllm-0.35.0-part-asks/share-0.1/sums-150.json.gz | 0.35.0
+  T 0.7, top_p 0.8, top_k 20                 own   16,512 forbidden    0 | first forbidden None | 1000:1 with None (end -0.79) | WITHOUT the line None (end -0.79)
+  T 1, top_p 0.95                            own    6,769 forbidden    0 | first forbidden None | 1000:1 with None (end -1.12) | WITHOUT the line None (end -1.12)
+  T 0.2, top_p 0.8                           own    8,948 forbidden   17 | first forbidden (2217, 154333, 13.1) | 1000:1 with None (end -71.24) | WITHOUT the line None (end -71.24)
+  T 0.7, min_p 0.05, top_p 0.95              own    4,884 forbidden    0 | first forbidden None | 1000:1 with (221, 39583, 5.8) (end 97.25) | WITHOUT the line (2019, 281374, 19.4) (end 5.38)
+  seed, T 0.7, top_p 0.9                     own    3,102 forbidden    0 | first forbidden None | 1000:1 with None (end -0.07) | WITHOUT the line None (end -0.07)
+
+== raw/mixed-traffic/build-19-dec-part-asks/share-0.01/sums-150.json.gz | 0.36.0rc1.dev408+g28813522c
+  T 0.7, top_p 0.8, top_k 20                 own    3,725 forbidden    0 | first forbidden None | 1000:1 with None (end -0.53) | WITHOUT the line None (end -0.53)
+  T 1, top_p 0.95                            own    2,402 forbidden    0 | first forbidden None | 1000:1 with None (end -0.75) | WITHOUT the line None (end -0.75)
+  T 0.2, top_p 0.8                           own    2,244 forbidden    0 | first forbidden None | 1000:1 with None (end -0.13) | WITHOUT the line None (end -0.13)
+  T 0.7, min_p 0.05, top_p 0.95              own    1,202 forbidden    0 | first forbidden None | 1000:1 with None (end -0.27) | WITHOUT the line None (end -0.18)
+  seed, T 0.7, top_p 0.9                     own      753 forbidden    0 | first forbidden None | 1000:1 with None (end -0.25) | WITHOUT the line None (end -0.25)
+
+== raw/mixed-traffic/build-19-dec-part-asks/share-0.1/sums-150.json.gz | 0.36.0rc1.dev408+g28813522c
+  T 0.7, top_p 0.8, top_k 20                 own   15,762 forbidden    0 | first forbidden None | 1000:1 with None (end -0.76) | WITHOUT the line None (end -0.76)
+  T 1, top_p 0.95                            own    6,395 forbidden    0 | first forbidden None | 1000:1 with None (end -0.93) | WITHOUT the line None (end -0.93)
+  T 0.2, top_p 0.8                           own    8,917 forbidden    0 | first forbidden None | 1000:1 with None (end -0.11) | WITHOUT the line None (end -0.11)
+  T 0.7, min_p 0.05, top_p 0.95              own    4,903 forbidden    0 | first forbidden None | 1000:1 with None (end -0.39) | WITHOUT the line None (end -0.3)
+  seed, T 0.7, top_p 0.9                     own    3,640 forbidden    0 | first forbidden None | 1000:1 with None (end -0.04) | WITHOUT the line None (end -0.04)
+
+== run-gmsmk/share-0.1a/sums-150.json.gz | 0.35.0
+  T 0.7, top_p 0.8, top_k 20                 own    4,809 forbidden    0 | first forbidden None | 1000:1 with None (end -0.66) | WITHOUT the line None (end -0.66)
+  T 1, top_p 0.95                            own    1,586 forbidden    0 | first forbidden None | 1000:1 with None (end -0.65) | WITHOUT the line None (end -0.65)
+  T 0.2, top_p 0.8                           own    2,484 forbidden    5 | first forbidden (81, 25560, 2.6) | 1000:1 with None (end -21.37) | WITHOUT the line None (end -21.37)
+  T 0.7, min_p 0.05, top_p 0.95              own    3,621 forbidden    0 | first forbidden None | 1000:1 with (491, 13469, 2.0) (end 58.72) | WITHOUT the line None (end 1.04)
+  seed, T 0.7, top_p 0.9                     own    1,350 forbidden    0 | first forbidden None | 1000:1 with None (end -0.35) | WITHOUT the line None (end -0.35)
+  T 0.7, min_p 0.05, top_p 0.95, top_k 40    own    2,139 forbidden    0 | first forbidden None | 1000:1 with (232, 3052, 1.1) (end 45.75) | WITHOUT the line None (end 0.3)
+
+== run-gm35/share-0.1a/sums-150.json.gz | 0.35.0
+  T 0.7, top_p 0.8, top_k 20                 own   10,399 forbidden    0 | first forbidden None | 1000:1 with None (end -0.73) | WITHOUT the line None (end -0.73)
+  T 1, top_p 0.95                            own    3,286 forbidden    0 | first forbidden None | 1000:1 with None (end -0.59) | WITHOUT the line None (end -0.59)
+  T 0.2, top_p 0.8                           own    3,875 forbidden    0 | first forbidden None | 1000:1 with None (end -0.15) | WITHOUT the line None (end -0.15)
+  T 0.7, min_p 0.05, top_p 0.95              own    5,281 forbidden    0 | first forbidden None | 1000:1 with (1040, 16994, 6.3) (end 46.81) | WITHOUT the line None (end 2.21)
+  seed, T 0.7, top_p 0.9                     own    2,384 forbidden    0 | first forbidden None | 1000:1 with None (end -0.29) | WITHOUT the line None (end -0.29)
+  T 0.7, min_p 0.05, top_p 0.95, top_k 40    own    4,495 forbidden    0 | first forbidden None | 1000:1 with (351, 33214, 8.2) (end 45.07) | WITHOUT the line (2139, 213068, 33.1) (end 9.1)
+
+== run-gm35/share-0.1b/sums-150.json.gz | 0.35.0
+  T 0.7, top_p 0.8, top_k 20                 own   10,730 forbidden    0 | first forbidden None | 1000:1 with None (end -0.52) | WITHOUT the line None (end -0.52)
+  T 1, top_p 0.95                            own    2,369 forbidden    0 | first forbidden None | 1000:1 with None (end -0.6) | WITHOUT the line None (end -0.6)
+  T 0.2, top_p 0.8                           own    5,318 forbidden    5 | first forbidden (2093, 121928, 20.1) | 1000:1 with None (end -14.29) | WITHOUT the line None (end -14.29)
+  T 0.7, min_p 0.05, top_p 0.95              own    2,575 forbidden    0 | first forbidden None | 1000:1 with (984, 119002, 19.7) (end 16.41) | WITHOUT the line None (end 1.82)
+  seed, T 0.7, top_p 0.9                     own    1,242 forbidden    0 | first forbidden None | 1000:1 with None (end -0.26) | WITHOUT the line None (end -0.26)
+  T 0.7, min_p 0.05, top_p 0.95, top_k 40    own    5,162 forbidden    0 | first forbidden None | 1000:1 with (418, 30449, 7.8) (end 55.28) | WITHOUT the line None (end -0.07)
+
+== run-gm35/share-0.1c/sums-150.json.gz | 0.35.0
+  T 0.7, top_p 0.8, top_k 20                 own    7,499 forbidden    0 | first forbidden None | 1000:1 with None (end -0.39) | WITHOUT the line None (end -0.39)
+  T 1, top_p 0.95                            own    4,788 forbidden    0 | first forbidden None | 1000:1 with None (end -0.54) | WITHOUT the line None (end -0.54)
+  T 0.2, top_p 0.8                           own    4,869 forbidden    1 | first forbidden (4612, 380803, 54.7) | 1000:1 with None (end -4.83) | WITHOUT the line None (end -4.83)
+  T 0.7, min_p 0.05, top_p 0.95              own    2,651 forbidden    0 | first forbidden None | 1000:1 with (442, 88210, 14.2) (end 29.84) | WITHOUT the line (2651, 371411, 53.7) (end 3.11)
+  seed, T 0.7, top_p 0.9                     own    1,449 forbidden    0 | first forbidden None | 1000:1 with None (end -0.25) | WITHOUT the line None (end -0.25)
+  T 0.7, min_p 0.05, top_p 0.95, top_k 40    own    3,025 forbidden    0 | first forbidden None | 1000:1 with (580, 106549, 18.5) (end 30.52) | WITHOUT the line (1520, 223746, 34.5) (end 5.12)
+
+== run-gmcl/share-0.1a/sums-150.json.gz | 0.36.0rc1.dev408+g28813522c
+  T 0.7, top_p 0.8, top_k 20                 own   10,399 forbidden    0 | first forbidden None | 1000:1 with None (end -0.54) | WITHOUT the line None (end -0.54)
+  T 1, top_p 0.95                            own    3,286 forbidden    0 | first forbidden None | 1000:1 with None (end -0.78) | WITHOUT the line None (end -0.78)
+  T 0.2, top_p 0.8                           own    3,875 forbidden    0 | first forbidden None | 1000:1 with None (end -0.17) | WITHOUT the line None (end -0.17)
+  T 0.7, min_p 0.05, top_p 0.95              own    5,281 forbidden    0 | first forbidden None | 1000:1 with None (end -0.35) | WITHOUT the line None (end -0.25)
+  seed, T 0.7, top_p 0.9                     own    2,384 forbidden    0 | first forbidden None | 1000:1 with None (end -0.28) | WITHOUT the line None (end -0.28)
+  T 0.7, min_p 0.05, top_p 0.95, top_k 40    own    4,495 forbidden    0 | first forbidden None | 1000:1 with None (end -0.33) | WITHOUT the line None (end -0.25)
+
+== run-gmcl/share-0.1b/sums-150.json.gz | 0.36.0rc1.dev408+g28813522c
+  T 0.7, top_p 0.8, top_k 20                 own   10,832 forbidden    0 | first forbidden None | 1000:1 with None (end -0.43) | WITHOUT the line None (end -0.43)
+  T 1, top_p 0.95                            own    2,369 forbidden    0 | first forbidden None | 1000:1 with None (end -0.78) | WITHOUT the line None (end -0.78)
+  T 0.2, top_p 0.8                           own    5,560 forbidden    0 | first forbidden None | 1000:1 with None (end -0.17) | WITHOUT the line None (end -0.17)
+  T 0.7, min_p 0.05, top_p 0.95              own    2,575 forbidden    0 | first forbidden None | 1000:1 with None (end -0.32) | WITHOUT the line None (end -0.23)
+  seed, T 0.7, top_p 0.9                     own    1,242 forbidden    0 | first forbidden None | 1000:1 with None (end -0.26) | WITHOUT the line None (end -0.26)
+  T 0.7, min_p 0.05, top_p 0.95, top_k 40    own    5,162 forbidden    0 | first forbidden None | 1000:1 with None (end -0.38) | WITHOUT the line None (end -0.28)
+
+== run-gmcl/share-0.1c/sums-150.json.gz | 0.36.0rc1.dev408+g28813522c
+  T 0.7, top_p 0.8, top_k 20                 own    7,499 forbidden    0 | first forbidden None | 1000:1 with None (end -0.34) | WITHOUT the line None (end -0.34)
+  T 1, top_p 0.95                            own    4,599 forbidden    0 | first forbidden None | 1000:1 with None (end -0.58) | WITHOUT the line None (end -0.58)
+  T 0.2, top_p 0.8                           own    4,612 forbidden    0 | first forbidden None | 1000:1 with None (end -0.06) | WITHOUT the line None (end -0.06)
+  T 0.7, min_p 0.05, top_p 0.95              own    2,651 forbidden    0 | first forbidden None | 1000:1 with None (end -0.32) | WITHOUT the line None (end -0.22)
+  seed, T 0.7, top_p 0.9                     own    1,449 forbidden    0 | first forbidden None | 1000:1 with None (end -0.25) | WITHOUT the line None (end -0.25)
+  T 0.7, min_p 0.05, top_p 0.95, top_k 40    own    3,025 forbidden    0 | first forbidden None | 1000:1 with None (end -0.32) | WITHOUT the line None (end -0.23)

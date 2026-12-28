@@ -1,0 +1,16 @@
+vLLM 0.26.0 (e54e5fe1) to 0.35.0 (870ff9be), compare() and explain() of kit/answercheck.py 255256ac on the two saved results
+
+GO
+
+new:
+nothing
+
+known:
+- min_p together with top_p loses the last allowed token. Affected: requests with min_p and top_p in one batch of more than 64 rows with a greedy or seeded request. Seen in ordinary traffic with temperature 0.7, top_p 0.95, min_p 0.05, top_k 40 (beside greedy requests, more than 64 rows); 1 setting beside a cut (beside greedy requests, more than 64 rows).
+
+gone:
+- top_p lets forbidden tokens through. Affected: requests with top_p. Seen in ordinary traffic with temperature 0.7, top_p 0.8, top_k 20; ordinary traffic with temperature 0.7, top_p 0.95, min_p 0.05, top_k 40.
+- min_p lets forbidden tokens through. Affected: requests with min_p. Seen in ordinary traffic with temperature 0.7, top_p 0.95, min_p 0.05, top_k 40; 3 settings beside a cut; 3 settings beside a cut (beside greedy requests, up to 64 rows); 3 settings beside a cut (beside greedy requests, more than 64 rows).
+- min_p drops allowed tokens. Affected: requests with min_p. Seen in 2 settings beside a cut; 2 settings beside a cut (beside greedy requests, up to 64 rows); 2 settings beside a cut (beside greedy requests, more than 64 rows).
+- min_p together with top_p loses the last allowed token. Affected: requests with min_p and top_p in one batch of up to 64 rows with a greedy or seeded request. Seen in 7 settings beside a cut (beside greedy requests, up to 64 rows).
+- no value fits: presence or frequency penalty is applied wrongly. Affected: requests with presence_penalty or frequency_penalty. Seen in greedy requests with penalties.

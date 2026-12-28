@@ -1,0 +1,15 @@
+name,log,requests,with_seed,seed_values_used_again,saved_verdict,frozen,v1_3,v1_3_2,kinds,wrong_frozen,wrong_1_3,wrong_1_3_2,kinds_changed,left_out_repeated_seed,thin,tokens,first_s_1_3,first_s_1_3_2,first_s_frozen,first_request_in_log_s,requests_of_stream
+"vLLM 0.35.0, Qwen3-0.6B at 30 rows",raw/mixed-traffic/vllm-0.35.0_rate30,1718,90,0,,WRONG,WRONG,WRONG,7,2,2,2,0,0,0,300113,9.7,9.7,9.7,-0.0,1718
+"vLLM 0.35.0, Qwen3-0.6B at 150 rows",raw/mixed-traffic/vllm-0.35.0_rate150,1718,91,0,,WRONG,WRONG,WRONG,7,2,2,2,0,0,0,300235,2.0,2.0,2.0,-0.0,1718
+SGLang 1.0.1 at 30 rows,raw/mixed-traffic/sglang-1.0.1_rate30,1719,85,0,,nothing wrong,nothing wrong,nothing wrong,7,0,0,0,0,0,0,300082,,,,-0.0,1719
+SGLang 1.0.1 at 150 rows,raw/mixed-traffic/sglang-1.0.1_rate150,1706,93,0,,nothing wrong,nothing wrong,nothing wrong,7,0,0,0,0,0,0,300020,,,,-0.0,1706
+SGLang 1.0.0 at 30 rows,raw/mixed-traffic/sglang-1.0.0_rate30,1711,90,0,,nothing wrong,nothing wrong,nothing wrong,7,0,0,0,0,0,0,300063,,,,-0.0,1711
+SGLang 1.0.0 at 150 rows,raw/mixed-traffic/sglang-1.0.0_rate150,1737,92,0,,nothing wrong,nothing wrong,nothing wrong,7,0,0,0,0,0,0,300067,,,,0.0,1737
+"vLLM 0.26.0, Qwen3-0.6B at 30 rows",raw/mixed-traffic/vllm-0.26.0_rate30,1715,85,0,,WRONG,WRONG,WRONG,7,5,5,5,0,0,0,300169,15.2,15.2,15.2,-0.0,1715
+"vLLM 0.26.0, Qwen3-0.6B at 150 rows",raw/mixed-traffic/vllm-0.26.0_rate150,1712,90,0,,WRONG,WRONG,WRONG,7,5,5,5,0,0,0,300007,2.2,2.2,2.2,-0.0,1712
+"build of 19 Dec, Qwen3-0.6B at 30 rows",raw/mixed-traffic/build-19-dec_rate30,1723,92,0,,nothing wrong,nothing wrong,nothing wrong,7,0,0,0,0,0,0,300056,,,,0.0,1723
+"build of 19 Dec, Qwen3-0.6B at 150 rows",raw/mixed-traffic/build-19-dec_rate150,1713,90,0,,nothing wrong,nothing wrong,nothing wrong,7,0,0,0,0,0,0,300084,,,,0.0,1713
+"vLLM 0.35.0, Qwen3-0.6B at 150 rows (1% ask)",raw/mixed-traffic/vllm-0.35.0-part-asks_share-0.01_rate150,117,5,0,,WRONG,WRONG,WRONG,7,2,2,2,0,0,4,18914,43.4,43.4,43.4,2.2,11453
+"vLLM 0.35.0, Qwen3-0.6B at 150 rows (10% ask)",raw/mixed-traffic/vllm-0.35.0-part-asks_share-0.1_rate150,350,18,0,,WRONG,WRONG,WRONG,7,2,2,2,0,0,2,62053,6.7,6.7,6.7,0.02,3443
+"build of 19 Dec, Qwen3-0.6B at 150 rows (1% ask)",raw/mixed-traffic/build-19-dec-part-asks_share-0.01_rate150,113,5,0,,nothing wrong,nothing wrong,nothing wrong,7,0,0,0,0,0,4,18065,,,,2.2,11453
+"build of 19 Dec, Qwen3-0.6B at 150 rows (10% ask)",raw/mixed-traffic/build-19-dec-part-asks_share-0.1_rate150,345,22,0,,nothing wrong,nothing wrong,nothing wrong,7,0,0,0,0,0,2,61440,,,,0.01,3433

@@ -1,0 +1,1 @@
+Counts known when section 9 of the rules was written (state 2026-12-26 17:58 UTC, in list order up to the first unfinished entry): kept before 7, inside 6, drafter 1 (of 73 tested in the drafter place).

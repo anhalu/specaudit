@@ -1,0 +1,18 @@
+step V33 V34 | nothing new | NOTHING NEW | known: min_p (also on in some of the wrong requests, not called: top_k, top_p) (defaults of the server that were on too: temperature) | frozen pass 0 | repaired pass 0 | hidden   | judged 47 of 56 / 48 of 56 /  | 6.3 11.7
+step V34 V35 | nothing new | NOTHING NEW | known: min_p (also on in some of the wrong requests, not called: top_k, top_p) (defaults of the server that were on too: temperature) | frozen pass 0 | repaired pass 0 | hidden   | judged 47 of 56 / 48 of 56 /  | 5.9 11.7
+step V35 V36 | nothing new | NOTHING NEW | known:  | frozen pass 0 | repaired pass 0 | hidden   | judged 47 of 56 / 48 of 56 /  | 5.2 11.5
+step D33 D34 | nothing new | NOTHING NEW | known:  | frozen pass 0 | repaired pass 0 | hidden   | judged 43 of 56 / 42 of 56 /  | 6.5 62.7
+step D34 D35 | new problem | NEW PROBLEM: n; min_p | known:  | frozen pass 0 | repaired pass 0 | hidden   | judged 43 of 56 / 42 of 56 /  | 7.4 58.2
+step D35 D36 | nothing new | NOTHING NEW | known:  | frozen pass 0 | repaired pass 0 | hidden   | judged 47 of 56 / 48 of 56 /  | 8.6 59.6
+step S0 S1 | nothing new | NOTHING NEW | known:  | frozen pass 0 | repaired stop 2 | hidden   | judged 4 of 42 / 31 of 42 /  | 0.8 9.5
+step Y6 Y7 | unclear | UNCLEAR: run check.py more often on both sides, or look at the lines under "Not called" | known: logit_bias; temperature; min_p, top_k, top_p | frozen pass 0 | repaired stop 2 | hidden stop 2 | judged 28 of 42 / 4 of 42 / 39 of 42 | 6.4 4.3
+step Y7 Y8 | nothing new | NOTHING NEW | known: repetition_penalty; frequency_penalty; presence_penalty; logit_bias; temperature; min_p, top_k, top_p | frozen pass 0 | repaired pass 0 | hidden stop 1 | judged 33 of 42 / 22 of 42 / 39 of 42 | 7.1 5.8
+rollback V34 V33 | nothing new | NOTHING NEW | known: min_p (also on in some of the wrong requests, not called: top_k, top_p) (defaults of the server that were on too: temperature) | frozen pass 0 | repaired pass 0 | hidden   | judged 47 of 56 / 48 of 56 /  | 6.3 11.7
+rollback V35 V34 | nothing new | NOTHING NEW | known: min_p (also on in some of the wrong requests, not called: top_k, top_p) (defaults of the server that were on too: temperature) | frozen pass 0 | repaired pass 0 | hidden   | judged 47 of 56 / 48 of 56 /  | 5.9 11.7
+rollback V36 V35 | new problem | NEW PROBLEM: min_p | known:  | frozen pass 0 | repaired pass 0 | hidden   | judged 47 of 56 / 48 of 56 /  | 5.2 11.5
+rollback D34 D33 | nothing new | NOTHING NEW | known:  | frozen pass 0 | repaired pass 0 | hidden   | judged 43 of 56 / 42 of 56 /  | 6.5 62.7
+rollback D35 D34 | nothing new | NOTHING NEW | known:  | frozen pass 0 | repaired pass 0 | hidden   | judged 43 of 56 / 42 of 56 /  | 7.4 58.2
+rollback D36 D35 | new problem | NEW PROBLEM: n; min_p | known:  | frozen pass 0 | repaired pass 0 | hidden   | judged 47 of 56 / 48 of 56 /  | 8.6 59.6
+rollback S1 S0 | nothing new | NOTHING NEW | known:  | frozen pass 0 | repaired pass 0 | hidden   | judged 4 of 42 / 31 of 42 /  | 0.8 9.5
+rollback Y7 Y6 | new problem | NEW PROBLEM: n | known: min_p (defaults of the server that were on too: temperature, top_k, top_p); top_k; temperature; logit_bias, top_p | frozen pass 0 | repaired pass 0 | hidden stop 9 | judged 28 of 42 / 4 of 42 / 39 of 42 | 6.4 4.3
+rollback Y8 Y7 | nothing new | NOTHING NEW | known: repetition_penalty; frequency_penalty; presence_penalty; logit_bias; temperature; min_p, top_k, top_p | frozen pass 0 | repaired pass 0 | hidden stop 4 | judged 33 of 42 / 22 of 42 / 39 of 42 | 7.1 5.8

@@ -1,0 +1,24 @@
+--- a/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py
++++ b/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
++import copy
+ from collections.abc import Iterable, Iterator
+ from typing import Any
+ 
+@@ -288,9 +289,13 @@
+             expanded_local_pos,
+             seq_lens_upper_bound_np,
+         )
++        verify_logits = draft_logits
++        if draft_logits is not None:
++            verify_logits = copy.copy(draft_logits)
++            verify_logits.values = torch.empty_like(draft_logits.values[:1]).expand_as(draft_logits.values)
+         sampled, num_sampled = rejection_sample(
+             processed_logits,
+-            draft_logits,
++            verify_logits,
+             draft_sampled,
+             cu_num_logits,
+             pos,

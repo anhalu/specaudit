@@ -1,0 +1,16 @@
+=== CERT stage=path tag=pund -> (output folder)
+NVIDIA H100 80GB HBM3, 2265 MiB
+package vllm-0.36.0rc1.dev845+g22b45754a-cp311-abi3-manylinux_2_28_x86_64.whl
+no cert/path_labels.py: every label is the untouched build
+server of group d is up after 92 s
+=== group d, label -
+NOTHING WRONG: vllm 0.36.0rc1.dev845+g22b45754a, model Qwen/Qwen3-8B; 0 of 96 groups of requests did not get the values they should
+  not tested: completions, beam search with allowed_token_ids: beam search: {"error":{"message":"Beam allowlists with speculative decoding are not supported","type":"BadRequestError","param":null,"code":400}}
+  not tested: chat, beam search with allowed_token_ids: beam search: {"error":{"message":"Beam allowlists with speculative decoding are not supported","type":"BadRequestError","param":null,"code":400}}
+  not tested: responses: allowed_token_ids, bad_words and min_tokens (the endpoint has no such fields)
+74 s (64 s to ask), 96 groups, 109,886 rows, highest evidence of a right group 10^0.0
+--- group d, label -, rival pathlog
+AGREE: 2279 logged requests compared, 0 disagree; 24 of 2180 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (244 requests)
+- not compared: logit_bias, the log does not show it (234 requests)
+=== done rc=0

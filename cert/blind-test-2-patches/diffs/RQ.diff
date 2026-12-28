@@ -1,0 +1,10 @@
+--- a/vllm/v1/structured_output/backend_xgrammar.py
++++ b/vllm/v1/structured_output/backend_xgrammar.py
+@@ -193,7 +193,6 @@
+         return XgrammarGrammar(
+             matcher=xgr.GrammarMatcher(
+                 ctx,
+-                override_stop_tokens=list(stop_token_ids) if stop_token_ids else None,
+                 max_rollback_tokens=self.num_speculative_tokens,
+             ),
+             vocab_size=self.vocab_size,

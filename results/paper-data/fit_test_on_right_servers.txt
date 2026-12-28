@@ -1,0 +1,14 @@
+(0.7, 0.8, 20, 0.0) 6,000 tokens, 24,000 right servers (from 150 answers): p below 1 in 1,000: 13 (tokens too likely 5); below 1 in 100: 0.88%
+(0.7, 0.8, 20, 0.0) 30,000 tokens, 4,800 right servers (from 150 answers): p below 1 in 1,000: 8 (tokens too likely 2); below 1 in 100: 1.08%
+(1.0, 0.95, 0, 0.0) 6,000 tokens, 24,000 right servers (from 150 answers): p below 1 in 1,000: 26 (tokens too likely 11); below 1 in 100: 1.07%
+(1.0, 0.95, 0, 0.0) 30,000 tokens, 4,800 right servers (from 150 answers): p below 1 in 1,000: 6 (tokens too likely 1); below 1 in 100: 1.19%
+(0.7, 0.95, 0, 0.05) 6,000 tokens, 24,000 right servers (from 150 answers): p below 1 in 1,000: 22 (tokens too likely 8); below 1 in 100: 0.93%
+(0.7, 0.95, 0, 0.05) 30,000 tokens, 4,800 right servers (from 150 answers): p below 1 in 1,000: 5 (tokens too likely 4); below 1 in 100: 0.83%
+(1.0, 1.0, 0, 0.0) 6,000 tokens, 24,000 right servers (from 150 answers): p below 1 in 1,000: 24 (tokens too likely 16); below 1 in 100: 0.94%
+(1.0, 1.0, 0, 0.0) 30,000 tokens, 4,800 right servers (from 150 answers): p below 1 in 1,000: 6 (tokens too likely 2); below 1 in 100: 0.96%
+(0.7, 1.0, 10, 0.0) 6,000 tokens, 24,000 right servers (from 150 answers): p below 1 in 1,000: 23 (tokens too likely 9); below 1 in 100: 1.06%
+(0.7, 1.0, 10, 0.0) 30,000 tokens, 4,800 right servers (from 150 answers): p below 1 in 1,000: 5 (tokens too likely 1); below 1 in 100: 1.00%
+(1.2, 1.0, 0, 0.1) 6,000 tokens, 24,000 right servers (from 150 answers): p below 1 in 1,000: 29 (tokens too likely 12); below 1 in 100: 0.97%
+(1.2, 1.0, 0, 0.1) 30,000 tokens, 4,800 right servers (from 150 answers): p below 1 in 1,000: 5 (tokens too likely 1); below 1 in 100: 0.88%
+(0.2, 0.8, 0, 0.0) 6,000 tokens, 24,000 right servers (from 150 answers): p below 1 in 1,000: 24 (tokens too likely 8); below 1 in 100: 1.03%
+(0.2, 0.8, 0, 0.0) 30,000 tokens, 4,800 right servers (from 150 answers): p below 1 in 1,000: 7 (tokens too likely 3); below 1 in 100: 0.75%

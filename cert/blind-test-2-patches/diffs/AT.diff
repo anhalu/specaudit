@@ -1,0 +1,10 @@
+--- a/vllm/v1/worker/gpu/sample/sampler.py
++++ b/vllm/v1/worker/gpu/sample/sampler.py
+@@ -39,6 +39,7 @@
+ from vllm.v1.worker.gpu.states import RequestState
+ 
+ 
++# Applies the sampling parameters of a batch, then draws.
+ class Sampler:
+     def __init__(
+         self,

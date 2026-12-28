@@ -1,0 +1,48 @@
+NVIDIA H100 80GB HBM3, 2265 MiB
+vllm 0.35.0, Qwen3-0.6B, 448 prompts
+1 of 4: ordinary traffic
+2 of 4: requests beside a cut
+3 of 4: the same beside greedy requests
+4 of 4: penalties
+
+# NOTHING WRONG FOUND: vllm 0.35.0, model Qwen3-0.6B
+
+Every token was judged against the log-probabilities that the server itself returned for the same step.
+
+| Part | Checked | Wrong |
+|---|---|---|
+| Ordinary traffic | 89,600 tokens in 448 answers | 0 tokens in 0 answers |
+| Requests beside a cut | 56 settings, 64 answers each | 0 settings |
+| The same beside greedy requests | 56 settings, 64 answers each | 0 settings |
+| Presence and frequency penalty, greedy | 64 answers | 0 answers |
+
+Not judged: 199 ordinary tokens too close to a cut; 0 and 0 settings whose scores moved too far between two requests. Time: 22 s.
+
+ANSWERCHECK exit code 0
+# NOTHING WRONG FOUND: vllm 0.35.0, model Qwen3-0.6B
+
+Every token was judged against the log-probabilities that the server itself returned for the same step.
+
+| Part | Checked | Wrong |
+|---|---|---|
+| Ordinary traffic | 89,600 tokens in 448 answers | 0 tokens in 0 answers |
+| Requests beside a cut | 56 settings, 64 answers each | 0 settings |
+| The same beside greedy requests | 56 settings, 64 answers each | 0 settings |
+| Presence and frequency penalty, greedy | 64 answers | 0 answers |
+
+Not judged: 199 ordinary tokens too close to a cut; 0 and 0 settings whose scores moved too far between two requests. Time: 22 s.
+
+## Not checked
+
+Whether the log-probabilities themselves are right (weights, attention, cache, quantization), seeds, how often each allowed token comes, repetition penalty, stop rules, tools and structured output.
+random rows: verdicts that differ 0 {('vllm', 'forbidden'): 38909, ('vllm', 'allowed'): 7893, ('vllm', 'open'): 1198, ('sglang', 'forbidden'): 39076, ('sglang', 'allowed'): 8247, ('sglang', 'open'): 677}
+saved rows: 89600 tokens, verdicts that differ in all 0 {('vllm', 'forbidden'): 39090, ('vllm', 'allowed'): 97222, ('vllm', 'open'): 1288, ('sglang', 'forbidden'): 39076, ('sglang', 'allowed'): 8247, ('sglang', 'open'): 677}
+random rows: verdicts that differ 0 {('vllm', 'forbidden'): 38909, ('vllm', 'allowed'): 7893, ('vllm', 'open'): 1198, ('sglang', 'forbidden'): 39076, ('sglang', 'allowed'): 8247, ('sglang', 'open'): 677}
+saved rows: 89600 tokens, verdicts that differ in all 0 {('vllm', 'forbidden'): 38994, ('vllm', 'allowed'): 97312, ('vllm', 'open'): 1294, ('sglang', 'forbidden'): 39076, ('sglang', 'allowed'): 8247, ('sglang', 'open'): 677}
+random rows: verdicts that differ 0 {('vllm', 'forbidden'): 38909, ('vllm', 'allowed'): 7893, ('vllm', 'open'): 1198, ('sglang', 'forbidden'): 39076, ('sglang', 'allowed'): 8247, ('sglang', 'open'): 677}
+saved rows: 89600 tokens, verdicts that differ in all 0 {('vllm', 'forbidden'): 38930, ('vllm', 'allowed'): 97390, ('vllm', 'open'): 1280, ('sglang', 'forbidden'): 39076, ('sglang', 'allowed'): 8247, ('sglang', 'open'): 677}
+random rows: verdicts that differ 0 {('vllm', 'forbidden'): 38909, ('vllm', 'allowed'): 7893, ('vllm', 'open'): 1198, ('sglang', 'forbidden'): 39076, ('sglang', 'allowed'): 8247, ('sglang', 'open'): 677}
+saved rows: 89600 tokens, verdicts that differ in all 0 {('vllm', 'forbidden'): 38909, ('vllm', 'allowed'): 7893, ('vllm', 'open'): 1198, ('sglang', 'forbidden'): 39272, ('sglang', 'allowed'): 97550, ('sglang', 'open'): 778}
+random rows: verdicts that differ 0 {('vllm', 'forbidden'): 38909, ('vllm', 'allowed'): 7893, ('vllm', 'open'): 1198, ('sglang', 'forbidden'): 39076, ('sglang', 'allowed'): 8247, ('sglang', 'open'): 677}
+saved rows: 89600 tokens, verdicts that differ in all 0 {('vllm', 'forbidden'): 38996, ('vllm', 'allowed'): 97313, ('vllm', 'open'): 1291, ('sglang', 'forbidden'): 39076, ('sglang', 'allowed'): 8247, ('sglang', 'open'): 677}
+=== done rc=0

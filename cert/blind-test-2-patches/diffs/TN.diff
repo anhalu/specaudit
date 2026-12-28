@@ -1,0 +1,73 @@
+--- a/vllm/v1/worker/gpu/sample/sampler.py
++++ b/vllm/v1/worker/gpu/sample/sampler.py
+@@ -234,6 +234,7 @@
+         expanded_local_pos: torch.Tensor,
+         seq_lens_upper_bound_np: np.ndarray,
+         skip_top_k_top_p: bool = False,
++        verifying: bool = False,
+     ) -> torch.Tensor:
+         needs_processing = np.any(self.needs_logits_processing[idx_mapping_np])
+         if not needs_processing and not (
+@@ -264,6 +265,9 @@
+ 
+         # Apply logits processors (native + any custom).
+         for processor in self.logits_processors:
++            if verifying and isinstance(processor, LogitBiasState):
++                logits = processor.apply(logits, ctx, allowed_only=True)
++                continue
+             logits = processor.apply(logits, ctx)
+ 
+         # Forcing runs last so no stage can overwrite the forced end marker
+@@ -276,7 +280,10 @@
+         )
+ 
+         # Apply min_p in place.
+-        self.sampling_states.apply_min_p(logits, expanded_idx_mapping, idx_mapping_np)
++        if not verifying:
++            self.sampling_states.apply_min_p(
++                logits, expanded_idx_mapping, idx_mapping_np
++            )
+ 
+         if skip_top_k_top_p:
+             return logits
+--- a/vllm/v1/worker/gpu/sample/logit_bias.py
++++ b/vllm/v1/worker/gpu/sample/logit_bias.py
+@@ -128,7 +128,9 @@
+         self.restore_when_all_masked.copy_to_uva()
+         self.stop_token_ids.apply_write()
+ 
+-    def apply(self, logits: torch.Tensor, ctx: LogitsContext) -> torch.Tensor:
++    def apply(
++        self, logits: torch.Tensor, ctx: LogitsContext, allowed_only: bool = False
++    ) -> torch.Tensor:
+         if not np.any(self.use_logit_bias[ctx.idx_mapping_np]):
+             # No request uses logit bias. Skip the kernel launch.
+             return logits
+@@ -143,11 +145,15 @@
+             ctx.pos,
+             self.num_allowed_token_ids.gpu,
+             self.allowed_token_ids.gpu,
+-            self.num_logit_bias.gpu,
++            torch.zeros_like(self.num_logit_bias.gpu)
++            if allowed_only
++            else self.num_logit_bias.gpu,
+             self.logit_bias_token_ids.gpu,
+             self.logit_bias.gpu,
+             self.min_lens.gpu,
+-            self.num_stop_token_ids.gpu,
++            torch.zeros_like(self.num_stop_token_ids.gpu)
++            if allowed_only
++            else self.num_stop_token_ids.gpu,
+             self.restore_when_all_masked.gpu,
+             self.stop_token_ids.gpu,
+             enable_stop_token_restore,
+--- a/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py
++++ b/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py
+@@ -287,6 +287,7 @@
+             draft_sampled,
+             expanded_local_pos,
+             seq_lens_upper_bound_np,
++            verifying=True,
+         )
+         sampled, num_sampled = rejection_sample(
+             processed_logits,

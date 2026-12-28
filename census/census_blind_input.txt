@@ -1,0 +1,78 @@
+## definitions, lines 3-12, numbers masked
+Written N-N-N, on paper only: no server was started and no GPU was used. Every effect below comes from the diff, the pull request or the linked issue, unless it says "measured earlier" or "toy rows".
+
+**Rule** (fixed before the search): a merged repair whose defect changes, for ordinary HTTP requests on one GPU with a small model and default or documented flags, (i) which sampling values are applied, or (ii) which tokens can come back or how often, given the scores.
+
+**The three methods**
+- **Rows:** our reading of answers with their N best log-probabilities. "Yes" means that it would see the defect *if the right request were sent*. The column "sent today" says whether `kit/answercheck.py` at fNfbeNc sends that request.
+- **MN:** the engine's own sampler, penalty, mask or verify function called on recorded rows, no server. Read generously: the verify step of speculation counts as such a function.
+- **MN:** N answers per kind of request from the build before and the build after the repair, compared by a test. The same request is used as for the rows, also a mix of requests where the defect needs one.
+
+**Power of MN.** With one-token answers, N a side show a shift of about N.N (level N.N) or N.N (level N.N) for a token near one half. Long or greedy answers show more.
+## repairs
+1 vllm 27910 27910
+2 vllm 31982 31982
+3 vllm 31908 31908
+4 vllm 37798 37798
+5 vllm 43150 43150 7800
+6 vllm 45996 45996 16908
+7 vllm 46243 46243
+8 vllm 46245 46245
+9 vllm 47066 47066
+10 vllm 46665 46665 53994
+11 vllm 47597 47597 39647
+12 vllm 43757 43757
+13 vllm 45984 45984
+14 vllm 49033 49033 113454
+15 vllm 44993 44993 0416
+16 vllm 49227 49227 80016
+17 vllm 49613 49613
+18 vllm 52311 52311
+19 vllm 54282 54282 8899
+20 vllm 54651 54651
+21 vllm 50769 50769
+22 vllm 48419 48419 65155
+23 vllm 43931 43931 47397
+24 vllm 60307 60307 81156
+25 vllm 61161 61161
+26 vllm 62046 62046
+27 vllm 47630 47630
+28 vllm 58231 58231 852989
+29 vllm 62426 62426 1466
+30 vllm 61557 61557
+31 vllm 61152 61152 5165
+32 vllm 66792 66792 979263
+33 sglang 12561 12561 3529
+34 sglang 13153 13153
+35 sglang 15498 15498 1723
+36 sglang 21258 21258
+37 sglang 22049 22049
+38 sglang 22643 22643
+39 sglang 25881 25881 85712
+40 sglang 23653 23653
+41 sglang 31378 31378
+42 sglang 33423 33423 0654
+43 sglang 35798 35798
+44 sglang 38730 38730
+45 sglang 41916 41916
+46 sglang 41916 41916
+47 sglang 49246 49246
+48 sglang 47020 47020
+49 sglang 51788 51788
+50 sglang 52035 52035 643847
+51 sglang 52054 52054 967570
+52 sglang 51820 51820 461643
+## definitions, lines 5-12, unmasked (no counts of repairs in them)
+**Rule** (fixed before the search): a merged repair whose defect changes, for ordinary HTTP requests on one GPU with a small model and default or documented flags, (i) which sampling values are applied, or (ii) which tokens can come back or how often, given the scores.
+
+**The three methods**
+- **Rows:** our reading of answers with their 20 best log-probabilities. "Yes" means that it would see the defect *if the right request were sent*. The column "sent today" says whether `kit/answercheck.py` at f89fbe9c sends that request.
+- **M1:** the engine's own sampler, penalty, mask or verify function called on recorded rows, no server. Read generously: the verify step of speculation counts as such a function.
+- **M2:** 200 answers per kind of request from the build before and the build after the repair, compared by a test. The same request is used as for the rows, also a mix of requests where the defect needs one.
+
+**Power of M2.** With one-token answers, 200 a side show a shift of about 0.14 (level 0.05) or 0.21 (level 0.001) for a token near one half. Long or greedy answers show more.
+## the set of answer words used in each column (alphabetical, no counts)
+Rows ['no**', 'yes**']
+M1 ['no**', 'yes**']
+M2 at 200 ['no**', 'yes**']
+Sent today ['no', 'yes']

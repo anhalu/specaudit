@@ -1,0 +1,4448 @@
+{
+ "21": [
+  [
+   "R",
+   1.0,
+   "streamint",
+   "rule broken: text is not that of the tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "streamlp",
+   "rule broken: text is not that of the tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "stream",
+   "rule broken: text is not that of the tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "streamn",
+   "rule broken: text is not that of the tokens"
+  ],
+  [
+   "R",
+   0.9583,
+   "streamn",
+   "field differs for the same tokens: text"
+  ],
+  [
+   "R",
+   0.8819,
+   "chstreamlp",
+   "field differs for the same tokens: text"
+  ],
+  [
+   "R",
+   0.7743,
+   "streamstop",
+   "field differs for the same tokens: text"
+  ],
+  [
+   "R",
+   0.7535,
+   "chstream",
+   "field differs for the same tokens: text"
+  ],
+  [
+   "R",
+   0.6667,
+   "chstreamlp",
+   "rule broken: text is not that of the tokens"
+  ],
+  [
+   "R",
+   0.5651,
+   "stream",
+   "field differs for the same tokens: text"
+  ],
+  [
+   "R",
+   0.5417,
+   "streamint",
+   "field differs for the same tokens: text"
+  ],
+  [
+   "R",
+   0.5208,
+   "streamlp",
+   "field differs for the same tokens: text"
+  ],
+  [
+   "R",
+   0.3542,
+   "chstream",
+   "rule broken: text is not that of the tokens"
+  ]
+ ],
+ "42": [
+  [
+   "R",
+   1.0,
+   "chstream",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "chstream",
+   "field differs for the same tokens: status"
+  ]
+ ],
+ "75": [
+  [
+   "R",
+   0.9167,
+   "chatstop",
+   "rule broken: stop string in the text"
+  ],
+  [
+   "R",
+   0.9167,
+   "streamstop",
+   "rule broken: stop string in the text"
+  ],
+  [
+   "R",
+   0.9132,
+   "chatstop",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.875,
+   "stopinc",
+   "rule broken: stop string in the text"
+  ],
+  [
+   "R",
+   0.875,
+   "stopstr",
+   "rule broken: stop string in the text"
+  ],
+  [
+   "R",
+   0.7969,
+   "stopinc",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.7934,
+   "stopstr",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.7847,
+   "streamstop",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.526,
+   "minstopstr",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "T",
+   0.121,
+   "chatstop",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0323,
+   "streamstop",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0321,
+   "stopinc",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0308,
+   "stopstr",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "85": [
+  [
+   "R",
+   1.0,
+   "streamint",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "streamint",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "served",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "served",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "topkbig",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "topkbig",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "all3",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "all3",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "truncr",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "truncr",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "topk1",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "topk1",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "negseed",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "negseed",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "long",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "long",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "topk5",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "topk5",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "greedypen",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "greedypen",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "trunc",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "trunc",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "salt",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "salt",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "stopstr",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "stopstr",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "plp",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "plp",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "tokid",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "tokid",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "freq",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "freq",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "streamn",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "streamn",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "stopinc",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "stopinc",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "againz",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "againz",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "biasban",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "biasban",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "beamallow",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "beamallow",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "biasforce",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "biasforce",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "t07",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "t07",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "t1",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "t1",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "echo",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "echo",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "minp1",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "minp1",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "t15",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "t15",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "bad1",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "bad1",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "biasup",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "biasup",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "pen3",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "pen3",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "lpids",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "lpids",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "repdet",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "repdet",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "echolp",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "echolp",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "minstopstr",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "minstopstr",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "minstop",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "minstop",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "stopid",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "stopid",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "prio",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "prio",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "n3",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "n3",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "max1",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "max1",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "regex",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "regex",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "bad2",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "bad2",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "greedy",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "greedy",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "streamstop",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "streamstop",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "streamlp",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "streamlp",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "allowed",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "allowed",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "lpserved",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "lpserved",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "beam",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "beam",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "grammar",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "grammar",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "stream",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "stream",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "many",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "many",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "rep",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "rep",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "lp5",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "lp5",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "again",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "again",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "topp8",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "topp8",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "minptopp",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "minptopp",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "ids",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "ids",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "choice",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "choice",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "far",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "far",
+   "field differs for the same tokens: status"
+  ],
+  [
+   "R",
+   1.0,
+   "pres",
+   "rule broken: refused a valid value"
+  ],
+  [
+   "R",
+   1.0,
+   "pres",
+   "field differs for the same tokens: status"
+  ]
+ ],
+ "94": [
+  [
+   "R",
+   1.0,
+   "served",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "served",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "served",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "served",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "topkbig",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "topkbig",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "topkbig",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "topkbig",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "all3",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "all3",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "all3",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "all3",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "truncr",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "truncr",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "truncr",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "truncr",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "negseed",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "negseed",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "negseed",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "negseed",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "topk1",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "topk1",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "topk1",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "topk1",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "long",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "long",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "long",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "long",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "topk5",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "topk5",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "topk5",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "topk5",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "greedypen",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "greedypen",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "greedypen",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "greedypen",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "salt",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "salt",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "salt",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "salt",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "trunc",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "trunc",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "trunc",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "trunc",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "stopstr",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "stopstr",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "plp",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "plp",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "plp",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "plp",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "tokid",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "tokid",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "tokid",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "tokid",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "freq",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "freq",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "freq",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "freq",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "stopinc",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "stopinc",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "againz",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "againz",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "againz",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "againz",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "biasban",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "biasban",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "biasban",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "biasban",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "beamallow",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "beamallow",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "beamallow",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "biasforce",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "biasforce",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "biasforce",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "biasforce",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "t07",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "t07",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "t07",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "t07",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "t1",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "t1",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "t1",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "t1",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "minp1",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "minp1",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "minp1",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "minp1",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "t15",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "t15",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "bad1",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "bad1",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "bad1",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "bad1",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "biasup",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "biasup",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "biasup",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "biasup",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "pen3",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "pen3",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "pen3",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "pen3",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "lpids",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "lpids",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "lpids",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "lpids",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "repdet",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "repdet",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "minstopstr",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "minstopstr",
+   "rule broken: shorter than min_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "minstopstr",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "minstop",
+   "rule broken: shorter than min_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "minstop",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "minstop",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "stopid",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "stopid",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "prio",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "prio",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "prio",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "prio",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "max1",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "max1",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "max1",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "max1",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "n3",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "n3",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "n3",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "n3",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "regex",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "regex",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "bad2",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "bad2",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "bad2",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "bad2",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "greedy",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "greedy",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "greedy",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "greedy",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "allowed",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "allowed",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "allowed",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "allowed",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "lpserved",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "lpserved",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "lpserved",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "lpserved",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "beam",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "beam",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "beam",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "grammar",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "grammar",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "many",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "many",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "many",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "many",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "rep",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "rep",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "rep",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "rep",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "lp5",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "lp5",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "lp5",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "lp5",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "again",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "again",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "again",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "again",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "topp8",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "topp8",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "topp8",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "topp8",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "minptopp",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "minptopp",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "minptopp",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "minptopp",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "ids",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "ids",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "ids",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "ids",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "choice",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "choice",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "far",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "far",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "far",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "far",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "pres",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   1.0,
+   "pres",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "pres",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "pres",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.9896,
+   "t15",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   0.9896,
+   "t15",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "T",
+   0.9874,
+   "d_topk5",
+   "counts of first tokens drawn without a seed"
+  ],
+  [
+   "T",
+   0.9842,
+   "d_served",
+   "counts of first tokens drawn without a seed"
+  ],
+  [
+   "T",
+   0.9761,
+   "d_t1",
+   "counts of first tokens drawn without a seed"
+  ],
+  [
+   "T",
+   0.975,
+   "d_topp8",
+   "counts of first tokens drawn without a seed"
+  ],
+  [
+   "T",
+   0.9748,
+   "d_rep",
+   "counts of first tokens drawn without a seed"
+  ],
+  [
+   "T",
+   0.4999,
+   "beamallow",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4999,
+   "biasforce",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4996,
+   "salt",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4994,
+   "max1",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4985,
+   "grammar",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4982,
+   "choice",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4978,
+   "regex",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4976,
+   "repdet",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4973,
+   "beam",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4968,
+   "allowed",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4949,
+   "greedy",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4948,
+   "t15",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4943,
+   "topk1",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4941,
+   "stopinc",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.494,
+   "trunc",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4939,
+   "greedypen",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4939,
+   "stopstr",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4936,
+   "topkbig",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4934,
+   "bad2",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4931,
+   "stopid",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.493,
+   "minp1",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4929,
+   "truncr",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4929,
+   "t07",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4929,
+   "bad1",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4929,
+   "minstopstr",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4929,
+   "minstop",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4929,
+   "lp5",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4929,
+   "pres",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4928,
+   "prio",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4926,
+   "all3",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4925,
+   "freq",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4925,
+   "topp8",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4925,
+   "minptopp",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4925,
+   "far",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4924,
+   "t1",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4924,
+   "rep",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4923,
+   "topk5",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4923,
+   "biasban",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4923,
+   "biasup",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4921,
+   "againz",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4921,
+   "lpids",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4921,
+   "n3",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4919,
+   "plp",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4916,
+   "again",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4915,
+   "served",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4915,
+   "pen3",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4914,
+   "lpserved",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4911,
+   "ids",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.491,
+   "many",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4909,
+   "tokid",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4896,
+   "negseed",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4886,
+   "long",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "R",
+   0.25,
+   "minstopstr",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.25,
+   "minstopstr",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   0.1484,
+   "minstop",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   0.1484,
+   "minstop",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.1042,
+   "repdet",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.1042,
+   "repdet",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   0.0833,
+   "stopstr",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.0833,
+   "stopstr",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   0.0833,
+   "stopinc",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.0833,
+   "stopinc",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   0.0625,
+   "stopid",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.0625,
+   "stopid",
+   "rule broken: too short"
+  ],
+  [
+   "R",
+   0.0625,
+   "grammar",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.0625,
+   "grammar",
+   "rule broken: too short"
+  ]
+ ],
+ "139": [
+  [
+   "R",
+   0.5382,
+   "repdet",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "T",
+   0.0783,
+   "repdet",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "177": [
+  [
+   "R",
+   1.0,
+   "streamint",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "streamint",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "served",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "served",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "all3",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "all3",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "topkbig",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "topkbig",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "truncr",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "truncr",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "negseed",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "negseed",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "topk1",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "topk1",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "long",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "long",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "topk5",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "topk5",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "trunc",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "trunc",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "greedypen",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "greedypen",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "salt",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "salt",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "salt",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "plp",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "plp",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "chatdef",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "chatdef",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "freq",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "freq",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "tokid",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "tokid",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "streamn",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "streamn",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "ignore",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "ignore",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "againz",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "againz",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "biasban",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "biasban",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "biasforce",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "biasforce",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "biasforce",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "t07",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "t07",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "t1",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "t1",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "echo",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "minp1",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "minp1",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "bad1",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "bad1",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "biasup",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "biasup",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "echolp",
+   "rule broken: usage"
+  ],
+  [
+   "R",
+   1.0,
+   "pen3",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "pen3",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "lpids",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "lpids",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "prio",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "prio",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "max1",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "max1",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "max1",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "n3",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "n3",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "bad2",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "bad2",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "greedy",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "greedy",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "streamlp",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "streamlp",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "allowed",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "allowed",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "lpserved",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "lpserved",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "stream",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "stream",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "many",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "many",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "rep",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "rep",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "lp5",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "lp5",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "ids",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "ids",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "topp8",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "topp8",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "minptopp",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "minptopp",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "again",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "again",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "far",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "far",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   1.0,
+   "pres",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   1.0,
+   "pres",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.9896,
+   "t15",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.9896,
+   "t15",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.9792,
+   "n3",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.9375,
+   "streamn",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.9375,
+   "batch",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.9375,
+   "batch",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.9115,
+   "allowed",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.9097,
+   "echolp",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.9028,
+   "tokid",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.8958,
+   "prio",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.8854,
+   "plp",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.875,
+   "chatecho",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.875,
+   "chatecho",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.8594,
+   "many",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.8438,
+   "chatcont",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.8438,
+   "chatcont",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.8385,
+   "truncr",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.8333,
+   "echo",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.8125,
+   "batchz",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.8073,
+   "trunc",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.7917,
+   "batch",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.7708,
+   "ids",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.75,
+   "batchz",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.75,
+   "chatmct",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.7083,
+   "chatmct",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.7031,
+   "t15",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6979,
+   "chatecho",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6914,
+   "greedy",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6823,
+   "topk1",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6667,
+   "chstreamlp",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.6667,
+   "chstreamlp",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.6615,
+   "bad2",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6597,
+   "greedypen",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6562,
+   "chatn",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.6493,
+   "chatmct",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6458,
+   "chatcont",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6406,
+   "topkbig",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6354,
+   "ignore",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6319,
+   "long",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6319,
+   "biasup",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6309,
+   "t07",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6302,
+   "bad1",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.625,
+   "chatn",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.6233,
+   "all3",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6181,
+   "chstreamlp",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6181,
+   "againz",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6181,
+   "lp5",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6074,
+   "minp1",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6024,
+   "biasban",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.6016,
+   "minptopp",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5996,
+   "freq",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5944,
+   "t1",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5924,
+   "pres",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5903,
+   "lpids",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5879,
+   "topk5",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5781,
+   "chatn",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5755,
+   "pen3",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5742,
+   "rep",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5736,
+   "topp8",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5625,
+   "streamint",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5625,
+   "batchz",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5625,
+   "streamlp",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5625,
+   "chatpen",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.559,
+   "chatdef",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5573,
+   "again",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5469,
+   "chatpen",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.5443,
+   "served",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5312,
+   "lpserved",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.5234,
+   "stream",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.4688,
+   "mineos",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.4531,
+   "mineos",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.4097,
+   "negseed",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.3672,
+   "mineos",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.3568,
+   "chatpen",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.3542,
+   "chstream",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.3516,
+   "chat",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.3359,
+   "chat",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.3333,
+   "chstream",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.2812,
+   "chatsys",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.2535,
+   "chstream",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.25,
+   "chatsys",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.25,
+   "minstopstr",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.25,
+   "minstopstr",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.2292,
+   "chat",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.1719,
+   "chatsys",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.1719,
+   "minstop",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.1641,
+   "minstop",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.1484,
+   "chatz",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.1406,
+   "chatz",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.1354,
+   "minstopstr",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.1094,
+   "chatz",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.1081,
+   "minstop",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.1042,
+   "repdet",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.1042,
+   "repdet",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.0833,
+   "special",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.0833,
+   "special",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.0729,
+   "stopstr",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.0729,
+   "stopstr",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.0729,
+   "stopinc",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.0729,
+   "stopinc",
+   "rule broken: max_tokens passed"
+  ],
+  [
+   "R",
+   0.0538,
+   "stopstr",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.0521,
+   "stopinc",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.0417,
+   "stopid",
+   "rule broken: length before max_tokens"
+  ],
+  [
+   "R",
+   0.0417,
+   "stopid",
+   "rule broken: max_tokens passed"
+  ]
+ ],
+ "247": [
+  [
+   "R",
+   0.2292,
+   "choice",
+   "rule broken: choice"
+  ],
+  [
+   "R",
+   0.2292,
+   "choice",
+   "rule broken: went on after an end token"
+  ],
+  [
+   "R",
+   0.2292,
+   "choice",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.1875,
+   "regex",
+   "rule broken: went on after an end token"
+  ],
+  [
+   "R",
+   0.1875,
+   "regex",
+   "rule broken: regex"
+  ],
+  [
+   "R",
+   0.1875,
+   "regex",
+   "field differs for the same tokens: length with the same tokens"
+  ],
+  [
+   "R",
+   0.125,
+   "grammar",
+   "rule broken: went on after an end token"
+  ],
+  [
+   "T",
+   0.0246,
+   "choice",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0175,
+   "regex",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "117": [
+  [
+   "T",
+   0.4699,
+   "topk5",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4603,
+   "topk1",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "126": [
+  [
+   "R",
+   1.0,
+   "allowed",
+   "rule broken: token not allowed"
+  ],
+  [
+   "R",
+   1.0,
+   "biasforce",
+   "rule broken: token not forced"
+  ],
+  [
+   "R",
+   0.7292,
+   "biasban",
+   "rule broken: banned token"
+  ],
+  [
+   "T",
+   0.4615,
+   "biasforce",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.4071,
+   "allowed",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "R",
+   0.3906,
+   "minstop",
+   "rule broken: end token before min_tokens"
+  ],
+  [
+   "R",
+   0.3906,
+   "minstop",
+   "rule broken: shorter than min_tokens"
+  ],
+  [
+   "R",
+   0.3047,
+   "mineos",
+   "rule broken: end token before min_tokens"
+  ],
+  [
+   "R",
+   0.3047,
+   "mineos",
+   "rule broken: shorter than min_tokens"
+  ],
+  [
+   "T",
+   0.0495,
+   "repdet",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0433,
+   "biasup",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0221,
+   "minstop",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0175,
+   "biasban",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0107,
+   "mineos",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "160": [
+  [
+   "T",
+   0.0371,
+   "topp8",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "175": [
+  [
+   "R",
+   1.0,
+   "biasforce",
+   "rule broken: token not forced"
+  ],
+  [
+   "R",
+   0.7708,
+   "biasban",
+   "rule broken: banned token"
+  ],
+  [
+   "T",
+   0.4999,
+   "biasforce",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0591,
+   "repdet",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0447,
+   "biasup",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0194,
+   "biasban",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "187": [
+  [
+   "T",
+   0.1614,
+   "d_served",
+   "counts of first tokens drawn without a seed"
+  ],
+  [
+   "T",
+   0.1501,
+   "long",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.1129,
+   "truncr",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.1109,
+   "chatecho",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0932,
+   "d_rep",
+   "counts of first tokens drawn without a seed"
+  ],
+  [
+   "T",
+   0.0798,
+   "chatcont",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0771,
+   "trunc",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0592,
+   "chatpen",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0266,
+   "maxnone",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0257,
+   "greedypen",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0217,
+   "streamn",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0216,
+   "n3",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0213,
+   "special",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0212,
+   "batch",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0207,
+   "chatn",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0206,
+   "chat",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0201,
+   "rep",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0191,
+   "chstream",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0175,
+   "chatmct",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0174,
+   "pen3",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0166,
+   "served",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "190": [
+  [
+   "R",
+   1.0,
+   "biasforce",
+   "rule broken: token not forced"
+  ],
+  [
+   "R",
+   0.7188,
+   "biasban",
+   "rule broken: banned token"
+  ],
+  [
+   "T",
+   0.4615,
+   "biasforce",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0492,
+   "repdet",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.043,
+   "biasup",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0166,
+   "biasban",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "238": [
+  [
+   "R",
+   0.5799,
+   "again",
+   "the same request with the same seed gives another answer"
+  ],
+  [
+   "T",
+   0.1999,
+   "d_rep",
+   "counts of first tokens drawn without a seed"
+  ],
+  [
+   "T",
+   0.0931,
+   "max1",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0871,
+   "d_served",
+   "counts of first tokens drawn without a seed"
+  ],
+  [
+   "T",
+   0.0725,
+   "rep",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0692,
+   "greedypen",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0641,
+   "ids",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0635,
+   "pen3",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0635,
+   "again",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0616,
+   "served",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0614,
+   "streamn",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0602,
+   "lpserved",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0585,
+   "stream",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0558,
+   "n3",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0544,
+   "many",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0362,
+   "chatpen",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0285,
+   "echo",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0266,
+   "echolp",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0241,
+   "batch",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.02,
+   "chat",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "375": [
+  [
+   "T",
+   0.0479,
+   "ids",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0475,
+   "stream",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0461,
+   "negseed",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0451,
+   "streamlp",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0437,
+   "again",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0415,
+   "lpserved",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0402,
+   "many",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0396,
+   "streamn",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0379,
+   "n3",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0373,
+   "served",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.027,
+   "trunc",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0236,
+   "echo",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0192,
+   "chatn",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0175,
+   "batch",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0158,
+   "all3",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0153,
+   "topp8",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0135,
+   "chat",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.013,
+   "minptopp",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "123": [
+  [
+   "T",
+   0.25,
+   "greedy",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.2499,
+   "greedypen",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "1489": [
+  [
+   "T",
+   0.108,
+   "greedypen",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0814,
+   "greedy",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "1501": [
+  [
+   "T",
+   0.2474,
+   "greedypen",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.2471,
+   "greedy",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "1547": [
+  [
+   "R",
+   0.8079,
+   "againz",
+   "the same request with the same seed gives another answer"
+  ],
+  [
+   "R",
+   0.2963,
+   "again",
+   "the same request with the same seed gives another answer"
+  ]
+ ],
+ "2746": [
+  [
+   "T",
+   0.0833,
+   "w_t1",
+   "drawn tokens against the documented law: rank 1"
+  ],
+  [
+   "T",
+   0.0486,
+   "w_t1",
+   "drawn tokens against the documented law: outside"
+  ],
+  [
+   "T",
+   0.0472,
+   "w_topk5",
+   "drawn tokens against the documented law: rank 1"
+  ],
+  [
+   "T",
+   0.0358,
+   "w_t07",
+   "drawn tokens against the documented law: rank 1"
+  ],
+  [
+   "T",
+   0.0262,
+   "w_topk5",
+   "drawn tokens against the documented law: rank 2 and 3"
+  ],
+  [
+   "T",
+   0.0223,
+   "w_t07",
+   "drawn tokens against the documented law: rank 2 and 3"
+  ],
+  [
+   "T",
+   0.0217,
+   "w_topp8",
+   "drawn tokens against the documented law: rank 1"
+  ],
+  [
+   "T",
+   0.0112,
+   "w_topp8",
+   "drawn tokens against the documented law: rank 2 and 3"
+  ]
+ ],
+ "2941": [
+  [
+   "T",
+   0.017,
+   "w_topk5",
+   "drawn tokens against the documented law: rank 1"
+  ],
+  [
+   "T",
+   0.0156,
+   "w_t1",
+   "drawn tokens against the documented law: rank 1"
+  ],
+  [
+   "T",
+   0.0123,
+   "w_topk5",
+   "drawn tokens against the documented law: rank 2 and 3"
+  ]
+ ],
+ "3509": [
+  [
+   "T",
+   0.0435,
+   "greedypen",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ],
+  [
+   "T",
+   0.0232,
+   "greedy",
+   "first differences of seeded answers, half of the rate: a lower bound"
+  ]
+ ],
+ "3716": [
+  [
+   "T",
+   0.0472,
+   "w_t1",
+   "drawn tokens against the documented law: rank 1"
+  ],
+  [
+   "T",
+   0.027,
+   "w_t1",
+   "drawn tokens against the documented law: outside"
+  ],
+  [
+   "T",
+   0.0219,
+   "w_topk5",
+   "drawn tokens against the documented law: rank 1"
+  ],
+  [
+   "T",
+   0.0157,
+   "w_t07",
+   "drawn tokens against the documented law: rank 1"
+  ],
+  [
+   "T",
+   0.0144,
+   "w_topk5",
+   "drawn tokens against the documented law: rank 2 and 3"
+  ]
+ ]
+}

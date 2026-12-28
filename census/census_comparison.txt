@@ -1,0 +1,120 @@
+rows: agree 43/52 = 0.827, kappa 0.591, first yes 34, second yes 39, table(first,second) {('no', 'no'): 11, ('no', 'yes'): 7, ('yes', 'no'): 2, ('yes', 'yes'): 32}
+m1: agree 44/52 = 0.846, kappa 0.682, first yes 29, second yes 33, table(first,second) {('no', 'no'): 17, ('no', 'yes'): 6, ('yes', 'no'): 2, ('yes', 'yes'): 27}
+m2: agree 46/52 = 0.885, kappa 0.707, first yes 37, second yes 39, table(first,second) {('no', 'no'): 11, ('no', 'yes'): 4, ('yes', 'no'): 2, ('yes', 'yes'): 35}
+pooled agree 133 /156 kappa 0.665
+
+#10 vllm 46665 m1: first yes, second no (medium)
+   mech: residual computed with log(1-x), lossy for small x
+   request: probabilistic drafts, T > 0 | size: tiny; no number published
+   first cell: **yes**: against an exact residual
+   second: relative error below 1e-7 in the residual
+#12 vllm 43757 rows: first no, second yes (medium)
+   mech: thinking budget not enforced after a forced end
+   request: thinking_token_budget, second thinking block | size: thinking unlimited
+   first cell: **no**: a count, not a law of a row
+   second: thinking budget not kept after a forced end; state holder can be called with the tokens
+#12 vllm 43757 m1: first no, second yes (medium)
+   mech: thinking budget not enforced after a forced end
+   request: thinking_token_budget, second thinking block | size: thinking unlimited
+   first cell: **no**: state outside the sampler
+   second: thinking budget not kept after a forced end; state holder can be called with the tokens
+#13 vllm 45984 rows: first no, second yes (medium)
+   mech: the same after a natural end
+   request: thinking_token_budget, second thinking block | size: thinking unlimited
+   first cell: **no**: as above
+   second: same after a natural end
+#13 vllm 45984 m1: first no, second yes (medium)
+   mech: the same after a natural end
+   request: thinking_token_budget, second thinking block | size: thinking unlimited
+   first cell: **no**: as above
+   second: same after a natural end
+#14 vllm 49033 m2: first yes, second no (medium)
+   mech: scores edited in 16-bit: cuts and frequencies rounded (repair is a revert)
+   request: top_p, top_k, min_p at T other than 1 | size: token of 25% or more lost in 7 of 28 chosen settings (measured earlier)
+   first cell: **yes**: at the chosen settings; not at ordinary ones
+   second: sampling in bf16: scores rounded by up to 0.06, small shifts
+#15 vllm 44993 rows: first no, second yes (high)
+   mech: async + speculation + reasoning parser: grammar never starts, or starts one token late
+   request: JSON schema after reasoning, speculation | size: invalid JSON with HTTP 200
+   first cell: **no**: rows do not know the grammar
+   second: grammar not advanced by the scheduler; answer breaks the schema
+#16 vllm 49227 rows: first no, second yes (medium)
+   mech: extra stop tokens allowed in the middle of a grammar
+   request: JSON schema, model with several end tokens | size: small for ordinary prompts
+   first cell: **no**: grammar needed
+   second: stop tokens not masked inside the grammar; mask function shows it
+#16 vllm 49227 m1: first no, second yes (medium)
+   mech: extra stop tokens allowed in the middle of a grammar
+   request: JSON schema, model with several end tokens | size: small for ordinary prompts
+   first cell: **no**: grammar compile step
+   second: stop tokens not masked inside the grammar; mask function shows it
+#19 vllm 54282 rows: first yes, second no (medium)
+   mech: draft and target use the same noise, so a rejected draft is replaced from a biased law
+   request: probabilistic drafts, T > 0 | size: no number published; I assume a few percent per rejected draft
+   first cell: **yes**: frequency, pooled over many steps
+   second: shared noise of draft and verify; total variation 0.0125 in the linked pull request
+#25 vllm 61161 m1: first yes, second no (medium)
+   mech: block verification uses the same random draw again in the next round
+   request: `rejection_sample_method=block`, T > 0 | size: P 0.500 becomes 0.417 in the authors' toy model
+   first cell: **yes**: only when called round after round (the issue does it without a server)
+   second: random draws reused across rounds; shift 0.083 in the pull request, needs several rounds
+#28 vllm 58231 m1: first no, second yes (high)
+   mech: top-p kernel masks every token when one score is 1e9
+   request: thinking budget reached, top_p < 1, speculation | size: token 0 until the end
+   first cell: **no**: recorded rows never hold 1e9
+   second: whole row masked at a forced token; token 0 returned
+#30 vllm 61557 rows: first no, second yes (low)
+   mech: drafts that break the grammar are dropped, and the replacement is drawn from the wrong law
+   request: regex or JSON with speculation, T > 0 | size: Madrid 0.658 becomes 0.585 (4,000 answers a side)
+   first cell: **no**: needs the grammar and about 700 answers
+   second: scheduler cuts invalid drafts, so the draw uses the wrong residual; size depends on the drafter
+#30 vllm 61557 m2: first no, second yes (low)
+   mech: drafts that break the grammar are dropped, and the replacement is drawn from the wrong law
+   request: regex or JSON with speculation, T > 0 | size: Madrid 0.658 becomes 0.585 (4,000 answers a side)
+   first cell: **no**: needs about 1,100 a side
+   second: scheduler cuts invalid drafts, so the draw uses the wrong residual; size depends on the drafter
+#32 vllm 66792 m2: first yes, second no (low)
+   mech: the least likely token that must stay is dropped
+   request: min_p with top_p beside a greedy or seeded request | size: 15 to 17 of 256 chosen requests wrong; still in v0.35.0
+   first cell: **yes**: at the chosen request, seen by us before
+   second: old kernel keeps a wrong set on some rows, at most small mass
+#35 sglang 15498 m2: first no, second yes (medium)
+   mech: `seed` not passed on by the OpenAI endpoints
+   request: seed, deterministic mode | size: answers do not repeat; law unchanged
+   first cell: **no**: the law is right
+   second: seed dropped in the completions endpoint; scores and values are right
+#40 sglang 23653 m1: first no, second yes (medium)
+   mech: grammar mask of an earlier step stays and is applied to plain requests
+   request: plain requests beside llguidance ones | size: plain answers corrupted
+   first cell: **no**: mask built outside the sampler
+   second: mask buffer reused inside the grammar backend
+#42 sglang 33423 rows: first yes, second no (medium)
+   mech: one hash value gives infinite noise: a masked or random token wins
+   request: deterministic mode | size: about 1 token in 17,000 at a vocabulary of 248,000
+   first cell: **yes**: forbidden token, about 2 in 200 answers of 200 tokens
+   second: one hash value in 2^32, about one row in 17,000
+#44 sglang 38730 rows: first no, second yes (medium)
+   mech: custom_params not repeated per draft row: parameters reach the wrong rows
+   request: custom logit processor with speculation | size: rows without or with another request's parameters
+   first cell: **no**: rows do not know the processor
+   second: parameters of custom processors not repeated per draft row
+#45 sglang 41916 m2: first no, second yes (medium)
+   mech: top_p taken after top_k: the kept set is too small
+   request: min_p with top_p and top_k | size: the last kept tokens, 1 to 5% of the mass
+   first cell: **no**: at our ordinary values too small for 200
+   second: top-p applied after top-k
+#47 sglang 49246 m2: first no, second yes (medium)
+   mech: seed dropped without a word outside deterministic mode
+   request: sampling_seed | size: answers do not repeat; law unchanged
+   first cell: **no**: the law is right
+   second: seed ignored outside deterministic mode
+#52 sglang 51820 rows: first no, second yes (medium)
+   mech: custom processors see an old history: thinking budget overrun
+   request: built-in thinking budget processor with speculation | size: up to the draft length too long
+   first cell: **no**: a count, not a law of a row
+   second: custom processors read the wrong history on later verify rows
+#52 sglang 51820 m1: first no, second yes (medium)
+   mech: custom processors see an old history: thinking budget overrun
+   request: built-in thinking budget processor with speculation | size: up to the draft length too long
+   first cell: **no**: history comes from the scheduler
+   second: custom processors read the wrong history on later verify rows

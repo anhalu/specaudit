@@ -1,0 +1,39 @@
+NVIDIA H100 80GB HBM3, 2921 MiB
+vllm 0.25.1 Qwen3-0.6B
+completions: 150 answers, 30,000 tokens, 7 s; first row 18636 [(18636, -0.8972461819648743), (23268, -1.0222461223602295), (13779, -2.7722461223602295)]
+chat: 150 answers, 29,976 tokens, 12 s; first row 151667 [(151667, -0.0009521479951217771), (151644, -9.125951766967773), (151645, -9.625951766967773)]
+batch-chat: 150 answers, 29,985 tokens, 16 s; first row 151667 [(151667, -0.0009954979177564383), (151644, -9.125995635986328), (151645, -9.625995635986328)]
+responses: 150 answers, 29,241 tokens, 11 s; first row 20 [(20, 0.0), (22, -17.25), (21, -17.25)]
+## batch-chat: 29985 tokens
+   100 tokens:  2542 of 10530 left | T 0.4..1.5 | top_p 0.7..1 | top_k none or more than 20, 5..20 | min_p 0..0.2 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+   300 tokens:  1327 of 10530 left | T 0.4..1.5 | top_p 0.7..1 | top_k none or more than 20, 5..20 | min_p 0..0.2 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+  1000 tokens:   462 of 10530 left | T 0.5..1.5 | top_p 0.7..1 | top_k none or more than 20, 5..20 | min_p 0..0.2 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+  3000 tokens:    79 of 10530 left | T 0.5/0.6/0.7/0.8 | top_p 0.9..1 | top_k none or more than 20, 8/10/15/20 | min_p 0/0.01/0.02/0.05 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+ 29985 tokens:     2 of 10530 left | T 0.6 | top_p 0.95 | top_k none or more than 20, 20 | min_p 0 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+against close neighbours:     2 of 10530 left | T 0.6 | top_p 0.95 | top_k none or more than 20, 20 | min_p 0
+        18 s
+## chat: 29976 tokens
+   100 tokens:  2724 of 10530 left | T 0.3..1.5 | top_p 0.6..1 | top_k none or more than 20, 3..20 | min_p 0..0.2 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+   300 tokens:  1200 of 10530 left | T 0.4..1.5 | top_p 0.7..1 | top_k none or more than 20, 5..20 | min_p 0..0.2 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+  1000 tokens:   172 of 10530 left | T 0.5..1.5 | top_p 0.7..1 | top_k none or more than 20, 8/10/15/20 | min_p 0/0.01/0.02/0.05 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+  3000 tokens:    56 of 10530 left | T 0.5..0.9 | top_p 0.9..0.99 | top_k none or more than 20, 8/10/15/20 | min_p 0/0.01/0.02/0.05 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+ 29976 tokens:     2 of 10530 left | T 0.6 | top_p 0.95 | top_k none or more than 20, 20 | min_p 0 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+against close neighbours:     2 of 10530 left | T 0.6 | top_p 0.95 | top_k none or more than 20, 20 | min_p 0
+        15 s
+## completions: 30000 tokens
+   100 tokens:  2717 of 10530 left | T 0.3..1.5 | top_p 0.5..1 | top_k none or more than 20, 3..20 | min_p 0..0.2 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+   300 tokens:   971 of 10530 left | T 0.3..1.5 | top_p 0.6..1 | top_k none or more than 20, 3..20 | min_p 0..0.2 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+  1000 tokens:    82 of 10530 left | T 0.5..1.5 | top_p 0.7..1 | top_k none or more than 20, 20 | min_p 0/0.01/0.02 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+  3000 tokens:    12 of 10530 left | T 0.5/0.6/0.7/0.8 | top_p 0.9/0.95/0.97/0.98 | top_k none or more than 20, 20 | min_p 0/0.01 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+ 30000 tokens:     2 of 10530 left | T 0.6 | top_p 0.95 | top_k none or more than 20, 20 | min_p 0 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+against close neighbours:     2 of 10530 left | T 0.6 | top_p 0.95 | top_k none or more than 20, 20 | min_p 0
+        14 s
+## responses: 29241 tokens
+   100 tokens:  2782 of 10530 left | T 0.4..1.5 | top_p 0.75..1 | top_k none or more than 20, 3..20 | min_p 0..0.2 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+   300 tokens:  1655 of 10530 left | T 0.5..1.5 | top_p 0.75..1 | top_k none or more than 20, 3..20 | min_p 0..0.2 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+  1000 tokens:   154 of 10530 left | T 0.5..1.5 | top_p 0.75..1 | top_k none or more than 20, 15/20 | min_p 0/0.01/0.02/0.05 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+  3000 tokens:    45 of 10530 left | T 0.5/0.6/0.7 | top_p 0.95..1 | top_k none or more than 20, 15/20 | min_p 0/0.01/0.02 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+ 29241 tokens:     2 of 10530 left | T 0.6 | top_p 0.95 | top_k none or more than 20, 20 | min_p 0 | generation_config of the model (T 0.6, top_p 0.95, top_k 20): fits
+against close neighbours:     2 of 10530 left | T 0.6 | top_p 0.95 | top_k none or more than 20, 20 | min_p 0
+        15 s
+=== done rc=0

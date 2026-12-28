@@ -1,0 +1,26 @@
+--- a/vllm/v1/worker/gpu/sample/sampler.py
++++ b/vllm/v1/worker/gpu/sample/sampler.py
+@@ -246,6 +246,7 @@
+         # batch invariance, processed logprobs take this copy even when nothing
+         # is processed, since the logprob kernel sums FP32 and BF16 inputs in a
+         # different order.
++        dtype = logits.dtype
+         logits = torch.empty_like(
+             logits, dtype=torch.float32, memory_format=torch.contiguous_format
+         ).copy_(logits)
+@@ -265,6 +266,7 @@
+         # Apply logits processors (native + any custom).
+         for processor in self.logits_processors:
+             logits = processor.apply(logits, ctx)
++            logits.copy_(logits.to(dtype))
+ 
+         # Forcing runs last so no stage can overwrite the forced end marker
+         # or weaken it by scaling.
+@@ -274,6 +276,7 @@
+         self.sampling_states.apply_temperature(
+             logits, expanded_idx_mapping, idx_mapping_np
+         )
++        logits.copy_(logits.to(dtype))
+ 
+         # Apply min_p in place.
+         self.sampling_states.apply_min_p(logits, expanded_idx_mapping, idx_mapping_np)

@@ -1,0 +1,15 @@
+vllm 0.26.0: WRONG
+  -> Scores are already off at the temperature step: every sampled request is touched.
+  -> In a large batch a filter keeps the wrong tokens: min-p with top-p 17, min-p 2, top-p 12.
+  -> Without a seed, too, a token beside a cut comes back wrongly or never.
+  -> In a small batch top-p is not applied as asked on some rows.
+  seeded answers beside a cut     22 of 64 wrong (noise rule: flip)  temperature 4, logit bias 4, frequency penalty 3, min-p 2, presence penalty 4, repetition penalty 3, top-p 2
+  scores after the parameters     147 of 192 wrong  temperature 24, logit bias 24, frequency penalty 24, min-p 10, presence penalty 23, repetition penalty 24, top-k 11, top-p 7
+  filters, batch of 256           29 of 256 wrong  min-p with top-p 17, top-p 12
+  filters, batch of 48            10 of 48 wrong  top-p 10
+  40 greedy tokens with a penalty 0 of 150 wrong  
+  heavy, default path             7 of 28 settings wrong  minp inside 2, minp outside 2, topp inside 1, topp outside 2
+  heavy, beside greedy            11 of 28 settings wrong  minp inside 2, minp outside 2, minp+topp inside 4, topp inside 1, topp outside 2
+  time: 10 s to compute, 77 s for one engine start, of which 13 s of requests, 1 s to judge
+
+RESULT {"what": "check", "engine": "vllm", "version": "0.26.0", "verdict": "wrong", "wrong": {"seeded": 22, "scores": 147, "full batch": 29, "small batch": 10, "history": 0, "heavy, default path": 7, "heavy, beside greedy": 11}, "noise": "flip", "compute": 10, "engine_seconds": 77, "requests": 12.7}

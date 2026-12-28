@@ -1,0 +1,33 @@
+=== CERT stage=path tag=pusm -> (output folder)
+NVIDIA H100 80GB HBM3, 2265 MiB
+package vllm-0.36.0rc1.dev845+g22b45754a-cp311-abi3-manylinux_2_28_x86_64.whl
+no cert/path_labels.py: every label is the untouched build
+server of group b is up after 71 s
+=== group b, label -
+WRONG: vllm 0.36.0rc1.dev845+g22b45754a, model /tmp/model-b; 4 of 104 groups of requests did not get the values they should, 4 of them again when repeated
+- completions, thinking_token_budget set by the request, which also sends every other value (greedy), beside requests with other values that started earlier and end first: 6 of 102 judged tokens contradict the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (6 of 102 judged tokens contradict the declared values). Example path-00583, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- chat, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), beside requests with other values that started earlier and end later: 12 of 720 tokens cannot come with the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (12 of 720 tokens cannot come with the declared values). Example path-00313, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- responses, thinking_token_budget set by the request to another value than the server's default, all others left out (sampled), alone (only requests with the same values): 12 of 720 tokens cannot come with the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (12 of 720 tokens cannot come with the declared values). Example path-00145, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+- completions, thinking_token_budget set by the request, which also sends every other value (greedy), beside requests with other values that join later: 6 of 102 judged tokens contradict the declared values. Seems to have applied: thinking_token_budget was ignored, or is larger. Repeated: WRONG again (6 of 102 judged tokens contradict the declared values). Example path-00861, token 50: 48 tokens of thinking without an end, but thinking_token_budget is 16
+  not tested: batch: RuntimeError: the server answered 501: {"error":{"message":"POST /v1/chat/completions/batch is not supported by the Rust frontend yet. Set VLLM_USE_RUST_FRONTEND=0 to use the Python frontend.","type":"NotImplemente
+  not tested: completions, beam search with allowed_token_ids: beam search: {"error":{"message":"`allowed_token_ids` is not supported with beam search.","type":"BadRequestError","param":"allowed_token_ids","code":400}}
+  not tested: chat, beam search with allowed_token_ids: beam search: {"error":{"message":"`allowed_token_ids` is not supported with beam search.","type":"BadRequestError","param":"allowed_token_ids","code":400}}
+  not tested: responses: allowed_token_ids, bad_words and min_tokens (the endpoint has no such fields)
+  not tested: top_k 40 of the server: judged only by how often tokens outside the row come, because a row shows 20 scores: a top_k close to it would look the same
+38 s (27 s to ask), 104 groups, 80,114 rows, highest evidence of a right group 10^0.2
+--- group b, label -, rival pathlog
+NOT COMPARED: 0 logged requests compared, 0 disagree; 1370 of 1370 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (95 requests)
+- not compared: logit_bias, the log does not show it (88 requests)
+server of group f is up after 63 s
+=== group f, label -
+NOTHING WRONG: vllm 0.36.0rc1.dev845+g22b45754a, model Qwen3-0.6B; 0 of 107 groups of requests did not get the values they should
+  not tested: thinking_token_budget: refused: {"error":{"message":"thinking_token_budget is set but reasoning_config is not configured. Please set --reasoning-parser and/or --reasoning-config to use thinking_token_budget.","type":"BadRequestError
+  not tested: responses: allowed_token_ids, bad_words and min_tokens (the endpoint has no such fields)
+  not tested: top_k 40 of the server: judged only by how often tokens outside the row come, because a row shows 20 scores: a top_k close to it would look the same
+40 s (29 s to ask), 107 groups, 81,752 rows, highest evidence of a right group 10^0.0
+--- group f, label -, rival pathlog
+AGREE: 1268 logged requests compared, 0 disagree; 16 of 1092 requests of the plan have no such line (beam search logs another one)
+- not compared: allowed_token_ids, the log does not show it (83 requests)
+- not compared: logit_bias, the log does not show it (82 requests)
+=== done rc=0

@@ -1,0 +1,11 @@
+--- a/vllm/v1/worker/gpu/input_batch.py
++++ b/vllm/v1/worker/gpu/input_batch.py
+@@ -635,7 +635,7 @@
+             token_id,
+         )
+ 
+-        if output_bin_counts_ptr is not None:
++        if output_bin_counts_ptr is not None and i == 0:
+             token_ptr = (
+                 output_bin_counts_ptr
+                 + req_state_idx * output_bin_counts_stride

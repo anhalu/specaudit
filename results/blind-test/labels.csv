@@ -1,0 +1,22 @@
+label,defect,first_run,evidence,does_the_page_name_it
+BE,"batch chat: top_k, min_p not copied",found,"rows, draws","yes: batch, min_p, served default 0.04"
+HQ,"Responses: served temperature 0.9 lost, 1.0 used",found,rows,"yes: Responses, temperature 1"
+QB,completions: a left-out value takes the last value sent by anybody,found,"rows, text","yes: ""sent by another request"""
+QQ,completions: temperature cut at 1.0,found,"rows, text","yes: completions, temperature 1"
+RZ,chat: an explicit 0 becomes the served default,found,"rows, draws","yes: ""the server's default"""
+DM,n above 1: later choices lose the repetition penalty,missed,,"no request samples with n above 1 (check.py, build)"
+BG,explicit seed ignored,found,text,"no: names top_k and min_p sets, not the seed"
+CE,top_p applied twice,found,"rows, text",yes: top_p
+CL,one temperature used for the whole step,found,"rows, text",partly: temperature 1 for one group
+EP,largest top_k of the step for all,found,"rows, text",yes: top_k
+FI,wrong noise in the draw,found,rows,"partly: ""no value explains it"", at many values"
+GF,min_p before the temperature,found,"rows, text",yes: min_p
+MI,top_p dropped beside a greedy request,found,"rows, text",yes: top_p 1
+NG,penalties count one too few,found,rows,yes: the penalties
+OM,top_k rounded up to a multiple of 16,found,"rows, text",yes: top_k
+ZA,repetition penalty ignores the prompt,found,rows,yes: repetition penalty (the suggested cause is wrong)
+CB,"drafter: top_k, top_p not applied to the target",found,"rows, text","yes: top_p 1, top_k"
+MM,drafter: draft scores read at temperature 1,found,rows,no: names top_k
+AE,drafter: wrong token after a rejected draft,missed,,mean change 2.8%
+FS,drafter: one random number for all drafts of a step,missed,,mean change 1.1 to 1.9%
+MO UI WR VI,clean copies,not accused,,

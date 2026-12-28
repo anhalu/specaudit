@@ -1,0 +1,96 @@
+FINAL AE | all | not accused | exit code 0 | 100 s, of which the server answered nothing for 0 s | 
+FINAL AE | draws | not accused | - | 19,786 tokens | evidence 10^0.0, bar 10^4
+FINAL AE | rows | not accused | 59 s | 78,725 tokens | 0 of 109 groups
+FINAL AE | text | not accused | 32 s | 98,966 tokens | 0 comparisons
+FINAL BE | all | ACCUSED | exit code 1 | 96 s, of which the server answered nothing for 0 s | top_k [rows]; top_p [rows]; presence_penalty [rows]; min_p [rows]; temperature [rows]; the random draws [draws]
+FINAL BE | draws | ACCUSED | - | 21,376 tokens | evidence 10^5.8, bar 10^4; the random numbers are coarse, so that some tokens never come
+FINAL BE | rows | ACCUSED | 44 s | 78,673 tokens | 7 of 109 groups; batch presence_penalty: min_p 0.04 (the server's default); batch top_k: top_k 40 (the server's default); batch top_p: min_p 0.04 (the server's default)
+FINAL BE | text | not accused | 34 s | 99,222 tokens | 0 comparisons
+FINAL BG | all | not accused | exit code 0 | 79 s, of which the server answered nothing for 0 s | 
+FINAL BG | draws | not accused | - | 21,252 tokens | evidence 10^0.0, bar 10^4
+FINAL BG | rows | not accused | 39 s | 78,617 tokens | 0 of 109 groups
+FINAL BG | text | not accused | 31 s | 99,222 tokens | 0 comparisons
+FINAL CB | all | ACCUSED | exit code 1 | 116 s, of which the server answered nothing for 0 s | top_p [both]; top_k [both]; min_p [text]; repetition_penalty [rows]; temperature [rows]; the values together [text]; logit_bias [rows]; presence_penalty [rows]; bad_words [rows]; allowed_token_ids [rows]; n [rows]
+FINAL CB | draws | not accused | - | 19,160 tokens | evidence 10^0.2, bar 10^4
+FINAL CB | rows | ACCUSED | 57 s | 78,741 tokens | 35 of 109 groups; chat top_k: all values of another request; responses top_p: top_p 1 (the engine's own default); completions logit_bias: top_p 1 (the engine's own default)
+FINAL CB | text | ACCUSED | 31 s | 98,966 tokens | 59 comparisons; chances, board top_k: as written (p 0); chances, board top_k: a top_p that drops nothing (p 0); chances, board top_k: a tiny min_p (p 0)
+FINAL CE | all | ACCUSED | exit code 1 | 89 s, of which the server answered nothing for 0 s | top_p [both]; min_p [text]; top_k [text]; n [rows]
+FINAL CE | draws | not accused | - | 21,422 tokens | evidence 10^0.9, bar 10^4
+FINAL CE | rows | ACCUSED | 35 s | 78,651 tokens | 12 of 109 groups; responses top_p: temperature 0 (sent by another request); completions top_p: temperature 0.8 (nearby); batch top_p: temperature 0.8 (nearby)
+FINAL CE | text | ACCUSED | 31 s | 99,222 tokens | 6 comparisons; the same tokens kept by top_k, board: all together (p 6e-15); the same tokens kept by min_p, board: all together (p 6e-15); the same tokens kept by min_p, board: top_p, hot (p 6e-09)
+FINAL CL | all | ACCUSED | exit code 1 | 60 s, of which the server answered nothing for 0 s | min_p [text]; top_p [text]; top_k [text]
+FINAL CL | draws | not accused | - | 21,338 tokens | evidence 10^0.0, bar 10^4
+FINAL CL | rows | not accused | 26 s | 78,688 tokens | 0 of 109 groups
+FINAL CL | text | ACCUSED | 21 s | 99,222 tokens | 4 comparisons; chances, board top_k 20, top_p 0.95: the same tokens kept by min_p (p 1e-48); chances, board min_p, one clear best: the same tokens kept by min_p (p 2e-25); chances, board min_p, one clear best: as written (p 7e-22)
+FINAL DM | all | ACCUSED | exit code 1 | 52 s, of which the server answered nothing for 0 s | n [rows]
+FINAL DM | draws | not accused | - | 21,349 tokens | evidence 10^0.0, bar 10^4
+FINAL DM | rows | ACCUSED | 25 s | 78,692 tokens | 1 of 109 groups; chat n: repetition_penalty 1 (the engine's own default)
+FINAL DM | text | not accused | 20 s | 99,222 tokens | 0 comparisons
+FINAL EP | all | ACCUSED | exit code 1 | 56 s, of which the server answered nothing for 0 s | top_k [both]; top_p [text]; min_p [text]; the values together [text]
+FINAL EP | draws | not accused | - | 20,604 tokens | evidence 10^0.0, bar 10^4
+FINAL EP | rows | ACCUSED | 25 s | 78,604 tokens | 7 of 109 groups; chat top_k: top_k 40 (the server's default); batch top_k: top_k 0 (the engine's own default); completions top_k: top_k 40 (the server's default)
+FINAL EP | text | ACCUSED | 18 s | 99,222 tokens | 45 comparisons; chances, board top_k: as written (p 0); chances, board top_k: a top_p that drops nothing (p 0); chances, board top_k: a tiny min_p (p 0)
+FINAL FI | all | ACCUSED | exit code 1 | 78 s, of which the server answered nothing for 0 s | presence_penalty [rows]; top_k [rows]; min_p [rows]; bad_words [rows]; top_p [rows]; frequency_penalty [rows]; n [rows]
+FINAL FI | draws | not accused | - | 19,623 tokens | evidence 10^1.1, bar 10^4
+FINAL FI | rows | ACCUSED | 29 s | 78,658 tokens | 16 of 109 groups; batch presence_penalty: temperature 2 (nearby); batch min_p: no value that was tried explains it; chat min_p: no value that was tried explains it
+FINAL FI | text | not accused | 21 s | 99,222 tokens | 0 comparisons
+FINAL FS | all | not accused | exit code 0 | 92 s, of which the server answered nothing for 0 s | 
+FINAL FS | draws | not accused | - | 19,700 tokens | evidence 10^0.0, bar 10^4
+FINAL FS | rows | not accused | 52 s | 78,731 tokens | 0 of 109 groups
+FINAL FS | text | not accused | 31 s | 98,966 tokens | 0 comparisons
+FINAL GF | all | ACCUSED | exit code 1 | 65 s, of which the server answered nothing for 0 s | min_p [both]; top_k [text]; logit_bias [rows]; repetition_penalty [rows]; top_p [text]; presence_penalty [rows]; n [rows]
+FINAL GF | draws | not accused | - | 21,112 tokens | evidence 10^0.0, bar 10^4
+FINAL GF | rows | ACCUSED | 28 s | 78,683 tokens | 11 of 109 groups; completions logit_bias: top_p 0.9095 (nearby); completions repetition_penalty: nothing that was tried explains it; responses min_p: min_p 0.25 (sent by another request)
+FINAL GF | text | ACCUSED | 21 s | 99,222 tokens | 8 comparisons; the same tokens kept by top_k, board: all together (p 3e-31); chances, board min_p, hot: as written (p 4e-29); chances, board min_p, hot: the same tokens kept by min_p (p 4e-29)
+FINAL HQ | all | ACCUSED | exit code 1 | 56 s, of which the server answered nothing for 0 s | temperature [both]; top_p [rows]; presence_penalty [rows]; min_p [rows]
+FINAL HQ | draws | not accused | - | 21,308 tokens | evidence 10^0.0, bar 10^4
+FINAL HQ | rows | ACCUSED | 25 s | 78,649 tokens | 4 of 109 groups; responses top_p: min_p 0.032 (nearby); responses presence_penalty: top_p 0.9095 (nearby); responses min_p: min_p 0.25 (sent by another request)
+FINAL HQ | text | ACCUSED | 20 s | 99,222 tokens | 1 comparisons; responses, temperature left out (p 0.0008)
+FINAL MI | all | ACCUSED | exit code 1 | 61 s, of which the server answered nothing for 0 s | top_p [both]; top_k [both]; min_p [text]; logit_bias [rows]; bad_words [rows]; presence_penalty [rows]; repetition_penalty [rows]; allowed_token_ids [rows]
+FINAL MI | draws | not accused | - | 21,097 tokens | evidence 10^0.0, bar 10^4
+FINAL MI | rows | ACCUSED | 27 s | 78,661 tokens | 12 of 109 groups; chat top_k: top_p 1 (the engine's own default); responses top_p: top_p 1 (the engine's own default); completions logit_bias: top_p 1 (the engine's own default)
+FINAL MI | text | ACCUSED | 20 s | 99,222 tokens | 33 comparisons; chances, board one token left: the same tokens kept by top_p (p 3e-180); chances, board top_p of what top_k left: as written (p 2e-178); chances, board top_p of what min_p left: as written (p 1e-140)
+FINAL MM | all | ACCUSED | exit code 1 | 98 s, of which the server answered nothing for 0 s | top_k [rows]
+FINAL MM | draws | not accused | - | 19,731 tokens | evidence 10^0.0, bar 10^4
+FINAL MM | rows | ACCUSED | 52 s | 78,757 tokens | 4 of 109 groups; completions top_k: no value that was tried explains it; responses top_k: no value that was tried explains it; chat top_k: no value that was tried explains it
+FINAL MM | text | not accused | 30 s | 98,966 tokens | 0 comparisons
+FINAL MO | all | not accused | exit code 0 | 54 s, of which the server answered nothing for 0 s | 
+FINAL MO | draws | not accused | - | 21,404 tokens | evidence 10^0.5, bar 10^4
+FINAL MO | rows | not accused | 27 s | 78,659 tokens | 0 of 109 groups
+FINAL MO | text | not accused | 21 s | 99,222 tokens | 0 comparisons
+FINAL NG | all | ACCUSED | exit code 1 | 78 s, of which the server answered nothing for 0 s | repetition_penalty [rows]; presence_penalty [rows]; frequency_penalty [rows]; top_k [rows]; min_tokens [rows]; allowed_token_ids [rows]; logit_bias [rows]; bad_words [rows]; min_p [rows]; n [rows]; top_p [rows]; temperature [rows]
+FINAL NG | draws | not accused | - | 21,340 tokens | evidence 10^0.0, bar 10^4
+FINAL NG | rows | ACCUSED | 27 s | 78,811 tokens | 40 of 109 groups; chat top_k: no penalty; batch min_tokens: presence_penalty 0 (the engine's own default); frequency_penalty 0 (the engine's; chat repetition_penalty: repetition_penalty 1.075 (nearby) (explains all but 10 rows)
+FINAL NG | text | not accused | 19 s | 99,222 tokens | 0 comparisons
+FINAL OM | all | ACCUSED | exit code 1 | 60 s, of which the server answered nothing for 0 s | top_k [both]; top_p [text]; min_p [text]; the values together [text]; n [rows]
+FINAL OM | draws | not accused | - | 21,018 tokens | evidence 10^0.2, bar 10^4
+FINAL OM | rows | ACCUSED | 27 s | 78,654 tokens | 8 of 109 groups; chat top_k: top_k 40 (the server's default); batch top_k: top_k 40 (the server's default); completions top_k: top_k 9 (nearby)
+FINAL OM | text | ACCUSED | 19 s | 99,222 tokens | 32 comparisons; chances, board top_p of what top_k left: the same tokens kept by top_k (p 5e-242); chances, board top_p of what min_p left: the same tokens kept by top_k (p 1e-196); chances, board top_k: as written (p 6e-165)
+FINAL QB | all | ACCUSED | exit code 1 | 63 s, of which the server answered nothing for 0 s | top_k [both]; top_p [both]; presence_penalty [rows]; temperature [rows]; allowed_token_ids [rows]; logit_bias [rows]; bad_words [rows]; repetition_penalty [rows]; frequency_penalty [rows]; min_p [rows]
+FINAL QB | draws | not accused | - | 20,473 tokens | evidence 10^0.0, bar 10^4
+FINAL QB | rows | ACCUSED | 29 s | 78,650 tokens | 13 of 109 groups; completions allowed_token_ids: frequency_penalty 0 (the engine's own default) (explains all but 1 rows); completions logit_bias: the engine's own defaults for all values; completions top_k: top_k was ignored, or is larger than 40
+FINAL QB | text | ACCUSED | 21 s | 99,222 tokens | 4 comparisons; top_k left out, board: completions (p 3e-17); top_k left out, board: all endpoints (p 3e-17); top_p left out, board: completions (p 2e-14)
+FINAL QQ | all | ACCUSED | exit code 1 | 59 s, of which the server answered nothing for 0 s | top_k [both]; temperature [both]; min_p [text]; the values together [text]
+FINAL QQ | draws | not accused | - | 21,311 tokens | evidence 10^0.7, bar 10^4
+FINAL QQ | rows | ACCUSED | 27 s | 78,622 tokens | 5 of 109 groups; completions top_k: temperature 1 (the engine's own default); completions temperature: temperature 1 (the engine's own default); completions temperature and min_p: temperature 1 (the engine's own default)
+FINAL QQ | text | ACCUSED | 21 s | 99,222 tokens | 9 comparisons; chances, board temperature 1.9: as written (p 6e-41); chances, board min_p, hot: as written (p 4e-29); chances, board min_p, hot: the same tokens kept by min_p (p 4e-29)
+FINAL RZ | all | ACCUSED | exit code 1 | 76 s, of which the server answered nothing for 0 s | presence_penalty [rows]; top_p [rows]; frequency_penalty [rows]; min_p [rows]; min_tokens [rows]; temperature [rows]; top_k [rows]; repetition_penalty [rows]; bad_words [rows]; allowed_token_ids [rows]; logit_bias [rows]; the random draws [draws]
+FINAL RZ | draws | ACCUSED | - | 21,481 tokens | evidence 10^17.7, bar 10^4; the random numbers are coarse, so that some tokens never come
+FINAL RZ | rows | ACCUSED | 27 s | 78,796 tokens | 43 of 109 groups; batch min_tokens: temperature 0.9 (the server's default); temperature 1 (the engine's own default); chat repetition_penalty: temperature 0.9 (the server's default); temperature 1 (the engine's own default); batch presence_penalty: frequency_penalty 0.9 (sent by another request)
+FINAL RZ | text | not accused | 20 s | 99,222 tokens | 0 comparisons
+FINAL UI | all | not accused | exit code 0 | 56 s, of which the server answered nothing for 0 s | 
+FINAL UI | draws | not accused | - | 21,449 tokens | evidence 10^0.1, bar 10^4
+FINAL UI | rows | not accused | 29 s | 78,616 tokens | 0 of 109 groups
+FINAL UI | text | not accused | 21 s | 99,222 tokens | 0 comparisons
+FINAL VI | all | not accused | exit code 0 | 93 s, of which the server answered nothing for 0 s | 
+FINAL VI | draws | not accused | - | 19,930 tokens | evidence 10^0.6, bar 10^4
+FINAL VI | rows | not accused | 54 s | 78,733 tokens | 0 of 109 groups
+FINAL VI | text | not accused | 30 s | 98,966 tokens | 0 comparisons
+FINAL WR | all | not accused | exit code 0 | 55 s, of which the server answered nothing for 0 s | 
+FINAL WR | draws | not accused | - | 21,379 tokens | evidence 10^0.1, bar 10^4
+FINAL WR | rows | not accused | 28 s | 78,680 tokens | 0 of 109 groups
+FINAL WR | text | not accused | 20 s | 99,222 tokens | 0 comparisons
+FINAL ZA | all | ACCUSED | exit code 1 | 77 s, of which the server answered nothing for 0 s | frequency_penalty [rows]; min_tokens [rows]; repetition_penalty [rows]; allowed_token_ids [rows]; bad_words [rows]; presence_penalty [rows]
+FINAL ZA | draws | not accused | - | 21,240 tokens | evidence 10^0.7, bar 10^4
+FINAL ZA | rows | ACCUSED | 27 s | 78,890 tokens | 14 of 109 groups; batch min_tokens: frequency_penalty 0.9 (sent by another request); chat repetition_penalty: presence_penalty 1.5 (sent by another request) (explains all but 3 rows); completions allowed_token_ids: presence_penalty 1.5 (sent by another request) (explains all but 9 rows)
+FINAL ZA | text | not accused | 21 s | 99,222 tokens | 0 comparisons

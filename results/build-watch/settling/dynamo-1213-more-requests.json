@@ -1,0 +1,173 @@
+{
+ "case": "dynamo-1213",
+ "servers": {
+  "accused": "the build and both start lines of dynamo-1213.md, unchanged",
+  "other": "control server: vLLM 0.34.0 alone, `vllm serve Qwen3-0.6B --served-model-name m --gpu-memory-utilization 0.5`, same model files, so that generation_config.json gives the same top_p 0.95 and top_k 20. If that image is not at hand, any other server that is not vLLM 0.35.0; name what was used."
+ },
+ "sending": "add model \"m\". Each request once per seed, seeds as integers. One at a time, nothing else on the server. Save every answer in full with its server, body and status, also errors.",
+ "requests": [
+  {
+   "id": "3A",
+   "accusation": 3,
+   "server": "other",
+   "path": "/v1/chat/completions",
+   "body": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write one short sentence about any animal you like."
+     }
+    ],
+    "max_tokens": 12,
+    "logprobs": true,
+    "top_logprobs": 20,
+    "temperature": 1.0,
+    "min_p": 0.05,
+    "seed": "<0 to 99, one each>"
+   },
+   "times": 100,
+   "why": "control: request 20 of the case, unchanged, on another server"
+  },
+  {
+   "id": "3B",
+   "accusation": 3,
+   "server": "accused",
+   "path": "/v1/chat/completions",
+   "body": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write one short sentence about any animal you like."
+     }
+    ],
+    "max_tokens": 12,
+    "logprobs": true,
+    "top_logprobs": 20,
+    "temperature": 1.0,
+    "min_p": 0.05,
+    "top_p": 0.95,
+    "top_k": 20,
+    "seed": "<0 to 99, one each>"
+   },
+   "times": 100,
+   "why": "the values the model sets, written out"
+  },
+  {
+   "id": "3C",
+   "accusation": 3,
+   "server": "accused",
+   "path": "/v1/chat/completions",
+   "body": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write one short sentence about any animal you like."
+     }
+    ],
+    "max_tokens": 12,
+    "logprobs": true,
+    "top_logprobs": 20,
+    "temperature": 1.0,
+    "min_p": 0.5,
+    "top_p": 1.0,
+    "seed": "<0 to 99, one each>"
+   },
+   "times": 100,
+   "why": "is min_p applied at all here when top_p is off: ' one' and ' asked' must go, ' a' after ' wants' must stay"
+  },
+  {
+   "id": "3D",
+   "accusation": 3,
+   "server": "accused",
+   "path": "/v1/chat/completions",
+   "body": {
+    "messages": [
+     {
+      "role": "user",
+      "content": "Write one short sentence about any animal you like."
+     }
+    ],
+    "max_tokens": 12,
+    "logprobs": true,
+    "top_logprobs": 20,
+    "temperature": 1.0,
+    "min_p": 0.0,
+    "seed": "<0 to 99, one each>"
+   },
+   "times": 100,
+   "why": "min_p written as off, served top_p and top_k"
+  },
+  {
+   "id": "4A",
+   "accusation": 4,
+   "server": "accused",
+   "path": "/v1/completions",
+   "body": {
+    "prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+    "max_tokens": 12,
+    "logprobs": 20,
+    "temperature": 1.0,
+    "min_p": 0.05,
+    "seed": "<0 to 99, one each>"
+   },
+   "times": 100,
+   "why": "the chat request as a written-out prompt; usage must say 18 prompt tokens"
+  },
+  {
+   "id": "4B",
+   "accusation": 4,
+   "server": "accused",
+   "path": "/v1/completions",
+   "body": {
+    "prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+    "max_tokens": 12,
+    "logprobs": 20,
+    "temperature": 1.0,
+    "min_p": 0.05,
+    "top_p": 1.0,
+    "seed": "<0 to 99, one each>"
+   },
+   "times": 100,
+   "why": "same with top_p off"
+  },
+  {
+   "id": "4C",
+   "accusation": 4,
+   "server": "accused",
+   "path": "/v1/completions",
+   "body": {
+    "prompt": "Here is a list of colors: red, blue,",
+    "max_tokens": 12,
+    "logprobs": 20,
+    "temperature": 1.0,
+    "min_p": 0.05,
+    "seed": "<0 to 99, one each>"
+   },
+   "times": 100,
+   "why": "request 19 of the case with 12 tokens in place of 1"
+  },
+  {
+   "id": "4D",
+   "accusation": 4,
+   "server": "other",
+   "path": "/v1/completions",
+   "body": {
+    "prompt": "<|im_start|>user\nWrite one short sentence about any animal you like.<|im_end|>\n<|im_start|>assistant\n",
+    "max_tokens": 12,
+    "logprobs": 20,
+    "temperature": 1.0,
+    "min_p": 0.05,
+    "seed": "<0 to 99, one each>"
+   },
+   "times": 100,
+   "why": "control: 4A on another server"
+  }
+ ],
+ "tests_fixed_before_sending": [
+  "Kept set at each step from the 20 log-probabilities in that same answer: temperature 1, top_k 20, top_p 0.95, then min_p.",
+  "Statistic: steps where a token other than the top one is drawn; the chance of so few, or fewer, if min_p is applied as asked.",
+  "Accusation 3: the first half of 'true' is met by request 20 of the case (3.6e-46). True if 3A passes: chance of so few above 0.01 and no token outside the kept set. If 3A shows the same fault, 3A is no control and 3 stays open.",
+  "Accusation 4: true if that chance is below 5e-7 in 4A or in 4C (two looks, 1e-6 together) and 4D passes as in 3A. False if 4A and 4C both have a chance above 0.01, no token outside the kept set, and the control shows that a missing value would have been seen. Else open.",
+  "3B, 3C, 3D and 4B only say where the fault lies; they do not decide."
+ ]
+}

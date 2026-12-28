@@ -1,0 +1,3 @@
+{"what": "real network, harmless change", "change": "no compilation", "changed": 137, "of": 474, "per_64": 18.5, "random_like_requests_changed": 0, "random_like": 448}
+{"what": "real network, harmless change", "change": "no change", "changed": 0, "of": 474, "per_64": 0.0, "random_like_requests_changed": 0, "random_like": 448}
+{"what": "real network, harmless change", "change": "other attention kernel", "changed": 122, "of": 474, "per_64": 16.47, "random_like_requests_changed": 0, "random_like": 448}

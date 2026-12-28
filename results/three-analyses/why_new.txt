@@ -1,0 +1,4 @@
+defaults of the server: {'temperature': 0.9, 'top_p': 0.85, 'top_k': 40, 'min_p': 0.04, 'presence_penalty': 0.6, 'frequency_penalty': 0.4, 'repetition_penalty': 1.15}
+3 {'choices': 4200, 'new': 699, 'only another value named (presence_penalty)': 264, 'min_p at one more endpoint': 135, 'min_p itself': 300}
+4 {'choices': 3150, 'new': 854, 'only another value named (presence_penalty)': 384, 'min_p at one more endpoint': 380, 'only another value named (logit_bias)': 15, 'min_p itself': 75}
+5 {'choices': 252, 'new': 105, 'only another value named (presence_penalty)': 48, 'min_p at one more endpoint': 55, 'only another value named (logit_bias)': 1, 'min_p itself': 1}

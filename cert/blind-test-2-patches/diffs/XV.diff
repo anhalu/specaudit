@@ -1,0 +1,11 @@
+--- a/vllm/config/model.py
++++ b/vllm/config/model.py
+@@ -2208,7 +2208,7 @@
+                 scope="local",
+             )
+ 
+-        return diff_sampling_param
++        return {p: v for p, v in diff_sampling_param.items() if p not in ("presence_penalty", "frequency_penalty")}
+ 
+     def get_pooling_task(
+         self, supported_tasks: tuple[SupportedTask, ...]

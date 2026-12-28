@@ -1,0 +1,59 @@
+set,script,rule,servers_or_losses,ran,found_or_accused_in_1_run,in_each_of_3_runs,which_1_run,which_every_run,with_faulty_ban_probe_1_run
+six real defects,frozen,none,6,5,4,4,1M 1U 1V 2X,1M 1U 1V 2X,4
+six real defects,frozen,R1,6,5,4,4,1M 1U 1V 2X,1M 1U 1V 2X,4
+six real defects,frozen,R2,6,5,4,4,1M 1U 1V 2X,1M 1U 1V 2X,4
+six real defects,frozen,R1+R2,6,5,4,4,1M 1U 1V 2X,1M 1U 1V 2X,4
+16 inside the sampler,frozen,none,16,16,15,13,1B 1D 1E 1F 1H 1I 1J 2A 2B 2D 2F 2G 2H 2I 2J,1D 1E 1F 1H 1I 1J 2A 2B 2D 2F 2G 2I 2J,15
+16 inside the sampler,frozen,R1,16,16,3,0,1I 2I 2J,,3
+16 inside the sampler,frozen,R2,16,16,12,12,1D 1E 1F 1H 1J 2A 2B 2D 2F 2G 2I 2J,1D 1E 1F 1H 1J 2A 2B 2D 2F 2G 2I 2J,12
+16 inside the sampler,frozen,R1+R2,16,16,0,0,,,0
+blind 20,frozen,none,20,20,8,4,HQ QB QQ RZ CB MM AE FS,HQ QB QQ RZ,8
+blind 20,frozen,R1,20,20,8,4,HQ QB QQ RZ CB MM AE FS,HQ QB QQ RZ,8
+blind 20,frozen,R2,20,20,3,3,HQ QQ RZ,HQ QQ RZ,3
+blind 20,frozen,R1+R2,20,20,3,3,HQ QQ RZ,HQ QQ RZ,3
+"vLLM 0.35.0, 8B",frozen,none,1,0,0,0,,,0
+"vLLM 0.35.0, 8B",frozen,R1,1,0,0,0,,,0
+"vLLM 0.35.0, 8B",frozen,R2,1,0,0,0,,,0
+"vLLM 0.35.0, 8B",frozen,R1+R2,1,0,0,0,,,0
+"vLLM 0.35.0, 0.6B",frozen,none,1,1,0,0,,,0
+"vLLM 0.35.0, 0.6B",frozen,R1,1,1,0,0,,,0
+"vLLM 0.35.0, 0.6B",frozen,R2,1,1,0,0,,,0
+"vLLM 0.35.0, 0.6B",frozen,R1+R2,1,1,0,0,,,0
+12 correct servers,frozen,none,12,12,6,5,2- 2N 1C 2C 2E VI,2- 2N 2C 2E VI,6
+12 correct servers,frozen,R1,12,12,4,3,2- 2N 2E VI,2- 2N VI,4
+12 correct servers,frozen,R2,12,12,3,3,2- 2N 2E,2- 2N 2E,3
+12 correct servers,frozen,R1+R2,12,12,2,2,2- 2N,2- 2N,2
+"3 correct servers, Rust front end",frozen,none,3,0,0,0,,,0
+"3 correct servers, Rust front end",frozen,R1,3,0,0,0,,,0
+"3 correct servers, Rust front end",frozen,R2,3,0,0,0,,,0
+"3 correct servers, Rust front end",frozen,R1+R2,3,0,0,0,,,0
+six real defects,repaired,none,6,6,5,5,1M 1U 1V 2X 3Q,1M 1U 1V 2X 3Q,5
+six real defects,repaired,R1,6,6,5,5,1M 1U 1V 2X 3Q,1M 1U 1V 2X 3Q,5
+six real defects,repaired,R2,6,6,5,5,1M 1U 1V 2X 3Q,1M 1U 1V 2X 3Q,5
+six real defects,repaired,R1+R2,6,6,5,5,1M 1U 1V 2X 3Q,1M 1U 1V 2X 3Q,5
+16 inside the sampler,repaired,none,16,16,15,13,1B 1D 1E 1F 1H 1I 1J 2A 2B 2D 2F 2G 2H 2I 2J,1D 1E 1F 1H 1I 1J 2A 2B 2D 2F 2G 2I 2J,15
+16 inside the sampler,repaired,R1,16,16,3,0,1I 2I 2J,,3
+16 inside the sampler,repaired,R2,16,16,12,12,1D 1E 1F 1H 1J 2A 2B 2D 2F 2G 2I 2J,1D 1E 1F 1H 1J 2A 2B 2D 2F 2G 2I 2J,12
+16 inside the sampler,repaired,R1+R2,16,16,0,0,,,0
+blind 20,repaired,none,20,20,12,9,BE HQ QB QQ RZ EP MI OM CB MM AE FS,BE HQ QB QQ RZ EP MI OM CB,12
+blind 20,repaired,R1,20,20,12,9,BE HQ QB QQ RZ EP MI OM CB MM AE FS,BE HQ QB QQ RZ EP MI OM CB,12
+blind 20,repaired,R2,20,20,8,8,BE HQ QQ RZ EP MI OM CB,BE HQ QQ RZ EP MI OM CB,8
+blind 20,repaired,R1+R2,20,20,8,8,BE HQ QQ RZ EP MI OM CB,BE HQ QQ RZ EP MI OM CB,8
+"vLLM 0.35.0, 8B",repaired,none,1,1,1,1,0.35.0,0.35.0,1
+"vLLM 0.35.0, 8B",repaired,R1,1,1,1,1,0.35.0,0.35.0,1
+"vLLM 0.35.0, 8B",repaired,R2,1,1,1,1,0.35.0,0.35.0,1
+"vLLM 0.35.0, 8B",repaired,R1+R2,1,1,1,1,0.35.0,0.35.0,1
+"vLLM 0.35.0, 0.6B",repaired,none,1,1,0,0,,,0
+"vLLM 0.35.0, 0.6B",repaired,R1,1,1,0,0,,,0
+"vLLM 0.35.0, 0.6B",repaired,R2,1,1,0,0,,,0
+"vLLM 0.35.0, 0.6B",repaired,R1+R2,1,1,0,0,,,0
+12 correct servers,repaired,none,12,12,6,5,2- 2N 1C 2C 2E VI,2- 2N 2C 2E VI,6
+12 correct servers,repaired,R1,12,12,4,3,2- 2N 2E VI,2- 2N VI,4
+12 correct servers,repaired,R2,12,12,3,3,2- 2N 2E,2- 2N 2E,3
+12 correct servers,repaired,R1+R2,12,12,2,2,2- 2N,2- 2N,2
+"3 correct servers, Rust front end",repaired,none,3,3,3,3,3- 3Z newest,3- 3Z newest,3
+"3 correct servers, Rust front end",repaired,R1,3,3,3,3,3- 3Z newest,3- 3Z newest,3
+"3 correct servers, Rust front end",repaired,R2,3,3,3,3,3- 3Z newest,3- 3Z newest,3
+"3 correct servers, Rust front end",repaired,R1+R2,3,3,3,3,3- 3Z newest,3- 3Z newest,3
+blind 20,"our check, frozen, text evidence alone",none,20,20,10,,one run a server,,
+blind 20,"our check, frozen, all evidence",none,20,20,17,,one run a server,,

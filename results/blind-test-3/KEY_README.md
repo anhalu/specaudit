@@ -1,0 +1,14 @@
+*Copy. Commits, eight-digit run numbers and folders such as `cert/b5/` or `blind5-key/` are those of our own repository and disk; here the programs are in `cert/blind-test-3/`, the documents in `results/blind-test-3/`, the answers in `raw/blind-test-3/`. The set is called "blind set 5" in these files, and "third blind test" in the paper.*
+
+# Blind set 5: open only after the scoring
+
+`KEY.json` holds the 24 defects and the 12 harmless copies, label by label, and every drop with its position in the order and its reason. Rules: `cert/BLIND5_RULES.md`. The seed of the order is `seed`, the shuffled list `order.json`; their checksums were committed before the first entry was tried (`cert/blind5_order.sha256`).
+
+**The maker's comparison was changed twice while the list was being gone through**, both times because it took noise between unchanged servers for an effect; each time all entries run so far were judged again by the new version, the same for all, and the set of kept defects rests on version 3 only. Dates, reasons, limits in numbers and checksums: `cert/BLIND5_COMPARISON.md`; the three versions are `make/cmp_v1.py`, `cmp_v2.py`, `cmp_v3.py`.
+
+- `size` is the largest size shown. `T` = total variation distance of the next token, mostly a lower bound. `R` = share of requests of that kind that break a documented rule.
+- `related` names defects of set 3, set 4 or the census that touch the same mechanism. None is the same defect.
+- One harmless copy of the drafter group repeats an answer under the same seed a little less often than stock over all kinds of requests (179 of 6,916 requests differ, the other copies 135 to 144, pairs of stock servers 100 to 131). In the direct test, the same request sent again with the same seed, it is like stock (0 and 4 of 96; stock 1 to 3 and 1 to 5). It stays a harmless copy.
+- In the clean start of one harmless copy of the plain group (`EW`, the hash with another start value) the frozen comparison names one field: in 1 of 48 requests with `logprobs: 20` a row had 16 or 17 entries in place of 20. The server keys these rows by the text of a token, and candidates with the same text (here the empty text of half characters) fall together; unchanged servers show it too, but only down to 19 entries (7 to 9 of 3,072 rows). The copy draws other tokens and so reached such a place. The changed line has no part in it. The comparison was not changed; it stays a harmless copy.
+- Two drafter entries (positions 839 and 1506) were dropped after the search, because their servers ended with a memory error in the first starts of the packed labels; the next two in the order took their places, and then all names of the drafter group were drawn anew. `LABELS.v1.json` to `LABELS.v3.json` are the void maps.
+- `make/` holds the programs, the saved answers; `runs/` holds the logs of all starts.

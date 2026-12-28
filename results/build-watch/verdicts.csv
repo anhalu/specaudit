@@ -1,0 +1,39 @@
+project,day,tag,server,counted,state,graphs,failed starts,engine,dynamo,began,exits,first check,any check,judged,minutes,against,compare
+dynamo,2026-12-11,20261211-e7ebd6f,Y,"no, day before only",run,,,0.35.0,1.9.0.dev20261211,2026-12-26T21:54:30Z,1 1 1,WRONG,WRONG,43,3.5,,
+dynamo,2026-12-13,20261213-6b3e28b,Y,PAST,run,,,0.35.0,1.9.0.dev20261213,2026-12-26T21:55:33Z,1 1 1,WRONG,WRONG,43,3.2,2026-12-11,nothing new
+dynamo,2026-12-14,20261214-f8811ac,Y,PAST,run,,,0.35.0,1.9.0.dev20261214,2026-12-26T22:51:07Z,1 1 1,WRONG,WRONG,43,3.2,2026-12-13,nothing new
+dynamo,2026-12-16,20261216-675e52b,Y,PAST,run,,,0.35.0,1.9.0.dev20261216,2026-12-26T23:53:33Z,1 1 1,WRONG,WRONG,43,3.2,2026-12-14,nothing new
+dynamo,2026-12-17,20261217-df1603d,Y,PAST,run,,,0.35.0,1.9.0.dev20261217,2026-12-27T00:03:05Z,1 1 1,WRONG,WRONG,43,3.3,2026-12-16,nothing new
+dynamo,2026-12-19,20261219-dccb646,Y,PAST,run,,,0.35.0,1.9.0.dev20261219,2026-12-27T00:04:41Z,1 1 1,WRONG,WRONG,43,3.0,2026-12-17,nothing new
+dynamo,2026-12-20,20261220-46c7305,Y,PAST,run,,,0.35.0,1.9.0.dev20261220,2026-12-27T00:06:16Z,1 1 1,WRONG,WRONG,43,3.3,2026-12-19,nothing new
+dynamo,2026-12-21,20261221-4fd60bc,Y,PAST,run,,,0.35.0,1.9.0.dev20261221,2026-12-27T00:11:57Z,1 1 1,WRONG,WRONG,43,3.3,2026-12-20,nothing new
+dynamo,2026-12-22,20261222-8b6e02f,Y,PAST,run,,,0.35.0,1.9.0.dev20261222,2026-12-27T00:13:14Z,1 1 1,WRONG,WRONG,43,3.3,2026-12-21,nothing new
+dynamo,2026-12-23,20261223-a1e81f6,Y,PAST,run,,,0.35.0,1.9.0.dev20261223,2026-12-27T00:16:46Z,1 1 1,WRONG,WRONG,43,3.3,2026-12-22,nothing new
+vllm,2026-12-13,nightly-5a571ad7f7cbdfbd64085ec3302778e4de522409,V,PAST,run,,,0.35.0rc1.dev892+g5a571ad7f,,2026-12-26T22:08:11Z,0 0 0,not accused,not accused,59,2.4,,
+vllm,2026-12-13,nightly-5a571ad7f7cbdfbd64085ec3302778e4de522409,D,PAST,run,piecewise,D: the server ended during check 8102,0.35.0rc1.dev892+g5a571ad7f,,2026-12-26T22:14:25Z,0 0 0,not accused,not accused,59,4.2,,
+vllm,2026-12-14,nightly-44d15cc43dd72c1ef9eca8e37ff08704897eb7b8,V,PAST,run,,,0.35.0rc1.dev928+g44d15cc43,,2026-12-26T22:49:02Z,0 0 0,not accused,not accused,59,2.4,2026-12-13,nothing new
+vllm,2026-12-14,nightly-44d15cc43dd72c1ef9eca8e37ff08704897eb7b8,D,PAST,run,piecewise,D: the server ended during check 8101,0.35.0rc1.dev928+g44d15cc43,,2026-12-26T22:54:27Z,0 0 0,not accused,not accused,59,4.1,2026-12-13,nothing new
+vllm,2026-12-15,nightly-5443de9e975463966b139b7d0432f074b3f0cfc2,V,PAST,run,,,0.35.0rc1.dev1031+g5443de9e9,,2026-12-26T22:51:48Z,0 0 0,not accused,not accused,59,2.4,2026-12-14,nothing new
+vllm,2026-12-15,nightly-5443de9e975463966b139b7d0432f074b3f0cfc2,D,PAST,run,piecewise,D: the server ended during check 8101,0.35.0rc1.dev1031+g5443de9e9,,2026-12-26T22:57:03Z,0 0 0,not accused,not accused,59,4.1,2026-12-14,nothing new
+vllm,2026-12-16,nightly-5a6706eb7264f6906bc32e39863abf7625d59605,V,PAST,run,,,0.36.0rc1.dev97+g5a6706eb7,,2026-12-26T23:07:41Z,1 1 1,WRONG,WRONG,49,1.8,2026-12-15,unclear
+vllm,2026-12-16,nightly-5a6706eb7264f6906bc32e39863abf7625d59605,D,PAST,run,piecewise,D: the server ended during check 8101,0.36.0rc1.dev97+g5a6706eb7,,2026-12-26T23:13:02Z,1 1 1,WRONG,WRONG,49,4.0,2026-12-15,unclear
+vllm,2026-12-17,nightly-124544149d2b97548cbac09ded95dbe51da9255f,V,PAST,run,,,0.36.0rc1.dev217+g124544149,,2026-12-26T23:13:42Z,1 1 1,WRONG,WRONG,49,1.6,2026-12-16,nothing new
+vllm,2026-12-17,nightly-124544149d2b97548cbac09ded95dbe51da9255f,D,PAST,run,piecewise,D: the server ended during check 8101,0.36.0rc1.dev217+g124544149,,2026-12-26T23:18:19Z,1 1 1,WRONG,WRONG,49,3.8,2026-12-16,nothing new
+vllm,2026-12-18,nightly-bbeefbde4d0914d96e92674cce4458e0bcce4b22,V,PAST,run,,,0.36.0rc1.dev355+gbbeefbde4,,2026-12-26T23:03:33Z,1 1 1,WRONG,WRONG,49,1.4,2026-12-17,nothing new
+vllm,2026-12-18,nightly-bbeefbde4d0914d96e92674cce4458e0bcce4b22,D,PAST,run,piecewise,D: the server ended during check 8101,0.36.0rc1.dev355+gbbeefbde4,,2026-12-26T23:08:22Z,1 1 1,WRONG,WRONG,49,3.7,2026-12-17,nothing new
+vllm,2026-12-19,nightly-9192bb291ca9f67c264152a46458a9dbf97daf48,V,PAST,run,,,0.36.0rc1.dev409+g9192bb291,,2026-12-26T23:15:12Z,1 1 1,WRONG,WRONG,51,1.5,2026-12-18,nothing new
+vllm,2026-12-19,nightly-9192bb291ca9f67c264152a46458a9dbf97daf48,D,PAST,run,piecewise,D: the server ended during check 8101,0.36.0rc1.dev409+g9192bb291,,2026-12-26T23:19:34Z,1 1 1,WRONG,WRONG,51,3.9,2026-12-18,nothing new
+vllm,2026-12-20,nightly-4e761c0cd4808bab23b1ff8a0b8c426bbc94b1f0,V,PAST,run,,,0.36.0rc1.dev432+g4e761c0cd,,2026-12-26T23:27:03Z,1 1 1,WRONG,WRONG,51,1.7,2026-12-19,nothing new
+vllm,2026-12-20,nightly-4e761c0cd4808bab23b1ff8a0b8c426bbc94b1f0,D,PAST,run,piecewise,D: the server ended during check 8101,0.36.0rc1.dev432+g4e761c0cd,,2026-12-26T23:32:32Z,1 1 1,WRONG,WRONG,51,4.1,2026-12-19,nothing new
+vllm,2026-12-21,nightly-5abeebdb5b181f4c625f00d58ae0cabb58c179d0,V,PAST,run,,,0.36.0rc1.dev481+g5abeebdb5,,2026-12-26T23:32:55Z,1 1 1,WRONG,WRONG,51,1.7,2026-12-20,nothing new
+vllm,2026-12-21,nightly-5abeebdb5b181f4c625f00d58ae0cabb58c179d0,D,PAST,run,piecewise,D: the server ended during check 8101,0.36.0rc1.dev481+g5abeebdb5,,2026-12-26T23:37:37Z,1 1 1,WRONG,WRONG,51,4.0,2026-12-20,nothing new
+vllm,2026-12-22,nightly-fc6955592016cc3ab267446c9613936ef35e7823,V,PAST,run,,,0.36.0rc1.dev564+gfc6955592,,2026-12-26T23:27:00Z,1 1 1,WRONG,WRONG,51,1.5,2026-12-21,nothing new
+vllm,2026-12-22,nightly-fc6955592016cc3ab267446c9613936ef35e7823,D,PAST,run,piecewise,D: the server ended during check 8101,0.36.0rc1.dev564+gfc6955592,,2026-12-26T23:31:52Z,1 1 1,WRONG,WRONG,51,3.9,2026-12-21,nothing new
+vllm,2026-12-23,nightly-c389fd6fa035d0f650b1ceb9e653d3a9dcbd1247,V,PAST,run,,,0.36.0rc1.dev666+gc389fd6fa,,2026-12-26T23:39:32Z,1 1 1,WRONG,WRONG,51,1.5,2026-12-22,nothing new
+vllm,2026-12-23,nightly-c389fd6fa035d0f650b1ceb9e653d3a9dcbd1247,D,PAST,run,piecewise,D: the server ended during check 8101,0.36.0rc1.dev666+gc389fd6fa,,2026-12-26T23:44:23Z,1 1 1,WRONG,WRONG,51,3.7,2026-12-22,nothing new
+vllm,2026-12-24,nightly-82b5942db880fba1fd35c972430a595aee493556,V,PAST,run,,,0.36.0rc1.dev762+g82b5942db,,2026-12-26T23:41:01Z,1 1 1,WRONG,WRONG,51,1.5,2026-12-23,nothing new
+vllm,2026-12-24,nightly-82b5942db880fba1fd35c972430a595aee493556,D,PAST,run,piecewise,D: the server ended during check 8101,0.36.0rc1.dev762+g82b5942db,,2026-12-26T23:45:23Z,1 1 1,WRONG,WRONG,51,3.7,2026-12-23,nothing new
+vllm,2026-12-25,nightly-22b45754ab824e0c46dd482731087a3fb8adef4f,V,PAST,run,,,0.36.0rc1.dev845+g22b45754a,,2026-12-26T23:50:47Z,1 1 1,WRONG,WRONG,51,1.9,2026-12-24,nothing new
+vllm,2026-12-25,nightly-22b45754ab824e0c46dd482731087a3fb8adef4f,D,PAST,run,piecewise,D: the server ended during check 8101,0.36.0rc1.dev845+g22b45754a,,2026-12-26T23:55:38Z,1 1 1,WRONG,WRONG,51,4.0,2026-12-24,nothing new
+vllm,2026-12-26,nightly-20a55dfe0f4bf30a7a519990d9515922264f5772,V,PAST,run,,,0.36.0rc1.dev879+g20a55dfe0,,2026-12-26T23:51:21Z,1 1 1,WRONG,WRONG,51,1.8,2026-12-25,nothing new
+vllm,2026-12-26,nightly-20a55dfe0f4bf30a7a519990d9515922264f5772,D,PAST,run,piecewise,D: the server ended during check 8101,0.36.0rc1.dev879+g20a55dfe0,,2026-12-26T23:56:04Z,1 1 1,WRONG,WRONG,51,4.3,2026-12-25,nothing new

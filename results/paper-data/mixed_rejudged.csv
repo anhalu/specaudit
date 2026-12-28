@@ -1,0 +1,57 @@
+server,run,target_rows,client,judged_again,forbidden_saved,accused_own_saved,accused_all_saved,wrong_penalty_steps_saved,answers,tokens,ruled_out_1000_all_saved,evidence_log10_saved,forbidden_old,accused_own_old,accused_all_old,ruled_out_1000_all_old,evidence_log10_old,forbidden_repaired,accused_own_repaired,accused_all_repaired,ruled_out_1000_all_repaired,evidence_log10_repaired,first_rule,change
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,30,greedy,"no: greedy, the repaired function is not used",0,,,,,,,,,,,,,,,,,,,
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,30,"greedy, penalties","no: greedy, the repaired function is not used",99,44,1534,,,,,,,,,,,,,,,,not-best token,
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,150,greedy,"no: greedy, the repaired function is not used",0,,,,,,,,,,,,,,,,,,,
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,150,"greedy, penalties","no: greedy, the repaired function is not used",94,243,1024,,,,,,,,,,,,,,,,not-best token,
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,30,"T 0.7, top_p 0.8, top_k 20",yes,68,1445,5161,,440,75256,5225,-175.23,68,1445,5161,5225,-175.23,68,1445,5161,5225,-175.23,forbidden token,no change
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,30,"T 1, top_p 0.95",yes,0,,,,177,30007,,-1.0,0,,,,-1.0,0,,,,-1.0,,no change
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,30,"T 0.2, top_p 0.8",yes,73,1775,16282,,262,45436,16282,-303.76,73,1775,16282,16282,-303.76,73,1775,16282,16282,-303.76,forbidden token,no change
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,30,"T 0.7, min_p 0.05, top_p 0.95",yes,0,207,2362,,171,31203,2362,490.88,0,207,2362,2362,490.88,0,207,2362,2362,490.88,sent values ruled out,no change
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,30,"seed, T 0.7, top_p 0.9",yes,1,13997,267141,,85,14971,267226,-2.72,1,13997,267141,267226,-2.72,1,13997,267141,267226,-2.72,forbidden token,no change
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,150,"T 0.7, top_p 0.8, top_k 20",yes,74,2612,10146,,447,77879,10163,-185.15,74,2612,10146,10163,-185.15,74,2612,10146,10163,-185.15,forbidden token,no change
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,150,"T 1, top_p 0.95",yes,0,,,,165,29475,,-0.99,0,,,,-0.99,0,,,,-0.99,,no change
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,150,"T 0.2, top_p 0.8",yes,89,117,2489,,247,44409,2606,-336.1,89,117,2489,2606,-336.1,89,117,2489,2606,-336.1,forbidden token,no change
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,150,"T 0.7, min_p 0.05, top_p 0.95",yes,0,363,3948,,160,27783,3948,507.63,0,363,3948,3948,507.63,0,363,3948,3948,507.63,sent values ruled out,no change
+vLLM 0.26.0,raw/mixed-traffic/vllm-0.26.0,150,"seed, T 0.7, top_p 0.9",yes,4,2207,30949,,90,15492,31187,-9.79,4,2207,30949,31187,-9.79,4,2207,30949,31187,-9.79,forbidden token,no change
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,30,greedy,"no: greedy, the repaired function is not used",0,,,,,,,,,,,,,,,,,,,
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,30,"greedy, penalties","no: greedy, the repaired function is not used",0,,,,,,,,,,,,,,,,,,,
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,150,greedy,"no: greedy, the repaired function is not used",0,,,,,,,,,,,,,,,,,,,
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,150,"greedy, penalties","no: greedy, the repaired function is not used",0,,,,,,,,,,,,,,,,,,,
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,30,"T 0.7, top_p 0.8, top_k 20",yes,0,,,,440,75726,,-1.0,0,,,,-1.0,0,,,,-1.0,,no change
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,30,"T 1, top_p 0.95",yes,0,,,,167,28290,,-0.98,0,,,,-0.98,0,,,,-0.99,,no change
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,30,"T 0.2, top_p 0.8",yes,31,1281,6597,,267,45401,6671,-134.83,31,1281,6597,6671,-134.83,31,1281,6597,6671,-134.83,forbidden token,no change
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,30,"T 0.7, min_p 0.05, top_p 0.95",yes,0,266,3420,,172,30457,3420,110.43,0,266,3420,3420,110.43,0,266,3420,3420,110.43,sent values ruled out,no change
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,30,"seed, T 0.7, top_p 0.9",yes,0,,,,90,16535,,-0.56,0,,,,-0.56,0,,,,-0.56,,no change
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,150,"T 0.7, top_p 0.8, top_k 20",yes,0,,,,449,77936,,-1.06,0,,,,-1.06,0,,,,-1.06,,no change
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,150,"T 1, top_p 0.95",yes,0,,,,168,29990,,-0.96,0,,,,-0.96,0,,,,-0.97,,no change
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,150,"T 0.2, top_p 0.8",yes,66,246,2760,,248,44397,2843,-274.44,66,246,2760,2843,-274.44,66,246,2760,2843,-274.44,forbidden token,no change
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,150,"T 0.7, min_p 0.05, top_p 0.95",yes,0,1074,11053,,160,27539,11053,451.26,0,1074,11053,11053,451.26,0,1074,11053,11053,451.26,sent values ruled out,no change
+vLLM 0.35.0,raw/mixed-traffic/vllm-0.35.0,150,"seed, T 0.7, top_p 0.9",yes,0,,,,91,15738,,-0.74,0,,,,-0.74,0,,,,-0.74,,no change
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,30,greedy,"no: greedy, the repaired function is not used",0,,,,,,,,,,,,,,,,,,,
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,30,"greedy, penalties","no: greedy, the repaired function is not used",0,10,182,152,,,,,,,,,,,,,,,late penalty,
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,150,greedy,"no: greedy, the repaired function is not used",0,,,,,,,,,,,,,,,,,,,
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,150,"greedy, penalties","no: greedy, the repaired function is not used",0,31,508,86,,,,,,,,,,,,,,,late penalty,
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,30,"T 0.7, top_p 0.8, top_k 20",yes,0,,,,438,75297,,-0.75,0,,,,-0.75,0,,,,-0.8,,no change
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,30,"T 1, top_p 0.95",yes,0,,,,169,28602,,-1.23,0,,,,-1.23,0,,,,-1.23,,no change
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,30,"T 0.2, top_p 0.8",yes,0,,,,267,45441,,-0.67,0,,,,-0.67,0,,,,-0.67,,no change
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,30,"T 0.7, min_p 0.05, top_p 0.95",yes,0,,,,177,32303,,-0.47,0,,,,-0.47,0,,,,-0.47,,no change
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,30,"seed, T 0.7, top_p 0.9",yes,0,,,,90,16265,,-0.49,0,,,,-0.49,0,,,,-0.49,,no change
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,150,"T 0.7, top_p 0.8, top_k 20",yes,0,,,,440,75704,,-0.8,0,,,,-0.8,0,,,,-0.8,,no change
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,150,"T 1, top_p 0.95",yes,0,,,,168,29363,,-1.23,0,,,,-1.23,0,,,,-1.23,,no change
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,150,"T 0.2, top_p 0.8",yes,0,,,,274,48800,,-1.08,0,,,,-1.08,0,,,,-1.08,,no change
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,150,"T 0.7, min_p 0.05, top_p 0.95",yes,0,,,,163,28567,,-0.58,0,,,,-0.58,0,,,,-0.58,,no change
+SGLang 1.0.0,raw/mixed-traffic/sglang-1.0.0,150,"seed, T 0.7, top_p 0.9",yes,0,,,,92,15614,,-1.2,0,,,,-1.2,0,,,,-1.19,,no change
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,30,greedy,"no: greedy, the repaired function is not used",0,,,,,,,,,,,,,,,,,,,
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,30,"greedy, penalties","no: greedy, the repaired function is not used",0,,,0,,,,,,,,,,,,,,,,
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,150,greedy,"no: greedy, the repaired function is not used",0,,,,,,,,,,,,,,,,,,,
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,150,"greedy, penalties","no: greedy, the repaired function is not used",0,,,0,,,,,,,,,,,,,,,,
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,30,"T 0.7, top_p 0.8, top_k 20",yes,0,,,,451,78414,,-0.75,0,,,,-0.75,0,,,,-0.8,,no change
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,30,"T 1, top_p 0.95",yes,0,,,,183,30680,,-1.24,0,,,,-1.24,0,,,,-1.24,,no change
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,30,"T 0.2, top_p 0.8",yes,0,,,,260,44310,,-0.67,0,,,,-0.67,0,,,,-0.67,,no change
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,30,"T 0.7, min_p 0.05, top_p 0.95",yes,0,,,,174,31598,,-0.49,0,,,,-0.49,0,,,,-0.49,,no change
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,30,"seed, T 0.7, top_p 0.9",yes,0,,,,85,15402,,-1.18,0,,,,-1.18,0,,,,-1.18,,no change
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,150,"T 0.7, top_p 0.8, top_k 20",yes,0,,,,429,77211,,-0.92,0,,,,-0.92,0,,,,-0.93,,no change
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,150,"T 1, top_p 0.95",yes,0,,,,167,29663,,-1.23,0,,,,-1.23,0,,,,-1.23,,no change
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,150,"T 0.2, top_p 0.8",yes,0,,,,257,44578,,-0.21,0,,,,-0.21,0,,,,-0.21,,no change
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,150,"T 0.7, min_p 0.05, top_p 0.95",yes,0,,,,175,30281,,-0.58,0,,,,-0.58,0,,,,-0.58,,no change
+SGLang 1.0.1,raw/mixed-traffic/sglang-1.0.1,150,"seed, T 0.7, top_p 0.9",yes,0,,,,93,16664,,-1.21,0,,,,-1.21,0,,,,-1.21,,no change

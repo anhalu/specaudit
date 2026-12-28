@@ -1,0 +1,67 @@
+NVIDIA H100 80GB HBM3, 2263 MiB
+
+##### share 0.1, arrivals a
+vllm 0.36.0rc1.dev408+g28813522c: 400,000 tokens or 150 s at each of [150] rows, 24 client processes
+warm-up: 40.3 requests a second, 7,047 tokens a second with 150 at once
+150 rows: judged after 59 s
+
+## About 150 rows: rows reported by the server min 0, median 143, max 239; above 64 in 98% of 787 samples; 54.7 s of arrivals, at most 242 requests in flight; counters (with 8 front ends each counts only its own part of a step, so the reported rows are the measure) {'sum': 453383.0, 'bucket': 21647.0, 'count': 21978.0}
+| client | tokens | forbidden or wrong (filter) | first at | sent values ruled out 1,000:1 at | 10,000:1 at | last evidence, log10 | what fits |
+|---|---|---|---|---|---|---|---|
+| greedy | 10,076 | 0  | - | - | - | None | right |
+| greedy, penalties | 3,074 | 0  | - | - | - | None | right |
+| T 0.7, top_p 0.8, top_k 20 | 10,399 | 0  | - | - | - | -0.54 | the values you sent fit |
+| T 1, top_p 0.95 | 3,286 | 0  | - | - | - | -0.78 | the values you sent fit |
+| T 0.2, top_p 0.8 | 3,875 | 0  | - | - | - | -0.17 | the values you sent fit |
+| T 0.7, min_p 0.05, top_p 0.95 | 5,281 | 0  | - | - | - | -0.35 | the values you sent fit |
+| seed, T 0.7, top_p 0.9 | 2,384 | 0  | - | - | - | -0.28 | the values you sent fit |
+| T 0.7, min_p 0.05, top_p 0.95, top_k 40 | 4,495 | 0  | - | - | - | -0.33 | the values you sent fit |
+ACCUSED at 150 rows: no; clients: none
+asked for log-probabilities: 242 of 2303 requests, 42,870 of 400,055 tokens; 7,314 tokens a second asked for
+
+A right server: 6 groups are watched for ruled-out values, each accused with probability at most 1/1,000 over the whole stream, so at most 0.6% for this run (0.06% at 10,000:1). Forbidden and not-best tokens never come from a right server.
+80 s of measuring; the start of the server is not counted
+##### share 0.1, arrivals b
+vllm 0.36.0rc1.dev408+g28813522c: 400,000 tokens or 150 s at each of [150] rows, 24 client processes
+warm-up: 41.6 requests a second, 7,284 tokens a second with 150 at once
+150 rows: judged after 57 s
+
+## About 150 rows: rows reported by the server min 0, median 152.0, max 234; above 64 in 94% of 756 samples; 52.7 s of arrivals, at most 235 requests in flight; counters (with 8 front ends each counts only its own part of a step, so the reported rows are the measure) {'sum': 449755.0, 'bucket': 20999.0, 'count': 21368.0}
+| client | tokens | forbidden or wrong (filter) | first at | sent values ruled out 1,000:1 at | 10,000:1 at | last evidence, log10 | what fits |
+|---|---|---|---|---|---|---|---|
+| greedy | 10,128 | 0  | - | - | - | None | right |
+| greedy, penalties | 5,020 | 0  | - | - | - | None | right |
+| T 0.7, top_p 0.8, top_k 20 | 10,832 | 0  | - | - | - | -0.43 | the values you sent fit |
+| T 1, top_p 0.95 | 2,369 | 0  | - | - | - | -0.78 | the values you sent fit |
+| T 0.2, top_p 0.8 | 5,560 | 0  | - | - | - | -0.17 | the values you sent fit |
+| T 0.7, min_p 0.05, top_p 0.95 | 2,575 | 0  | - | - | - | -0.32 | the values you sent fit |
+| seed, T 0.7, top_p 0.9 | 1,242 | 0  | - | - | - | -0.26 | the values you sent fit |
+| T 0.7, min_p 0.05, top_p 0.95, top_k 40 | 5,162 | 0  | - | - | - | -0.38 | the values you sent fit |
+ACCUSED at 150 rows: no; clients: none
+asked for log-probabilities: 236 of 2303 requests, 42,888 of 400,260 tokens; 7,595 tokens a second asked for
+
+A right server: 6 groups are watched for ruled-out values, each accused with probability at most 1/1,000 over the whole stream, so at most 0.6% for this run (0.06% at 10,000:1). Forbidden and not-best tokens never come from a right server.
+78 s of measuring; the start of the server is not counted
+##### share 0.1, arrivals c
+vllm 0.36.0rc1.dev408+g28813522c: 400,000 tokens or 150 s at each of [150] rows, 24 client processes
+warm-up: 41.0 requests a second, 7,175 tokens a second with 150 at once
+150 rows: judged after 57 s
+
+## About 150 rows: rows reported by the server min 0, median 149, max 245; above 64 in 95% of 743 samples; 52.1 s of arrivals, at most 248 requests in flight; counters (with 8 front ends each counts only its own part of a step, so the reported rows are the measure) {'sum': 443116.0, 'bucket': 20694.0, 'count': 21076.0}
+| client | tokens | forbidden or wrong (filter) | first at | sent values ruled out 1,000:1 at | 10,000:1 at | last evidence, log10 | what fits |
+|---|---|---|---|---|---|---|---|
+| greedy | 8,748 | 0  | - | - | - | None | right |
+| greedy, penalties | 3,902 | 0  | - | - | - | None | right |
+| T 0.7, top_p 0.8, top_k 20 | 7,499 | 0  | - | - | - | -0.34 | the values you sent fit |
+| T 1, top_p 0.95 | 4,599 | 0  | - | - | - | -0.58 | the values you sent fit |
+| T 0.2, top_p 0.8 | 4,612 | 0  | - | - | - | -0.06 | the values you sent fit |
+| T 0.7, min_p 0.05, top_p 0.95 | 2,651 | 0  | - | - | - | -0.32 | the values you sent fit |
+| seed, T 0.7, top_p 0.9 | 1,449 | 0  | - | - | - | -0.25 | the values you sent fit |
+| T 0.7, min_p 0.05, top_p 0.95, top_k 40 | 3,025 | 0  | - | - | - | -0.32 | the values you sent fit |
+ACCUSED at 150 rows: no; clients: none
+asked for log-probabilities: 218 of 2312 requests, 36,485 of 400,074 tokens; 7,679 tokens a second asked for
+
+A right server: 6 groups are watched for ruled-out values, each accused with probability at most 1/1,000 over the whole stream, so at most 0.6% for this run (0.06% at 10,000:1). Forbidden and not-best tokens never come from a right server.
+77 s of measuring; the start of the server is not counted
+=== done rc=0
+

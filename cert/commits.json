@@ -1,0 +1,934 @@
+[
+{
+"sha": "16908e132e10f75af93049e865130f8987573f5d",
+"date": "2026-06-18T19:42:09Z",
+"title": "[MRV2] Make FP32 Gumbel sampling more accurate (#45996)",
+"parent": "225936a1dd10586798c0181696d628e7b609ea90",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.23.1rc1.dev181+g16908e132-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.23.1rc1.dev180+g225936a1d-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "7df3d7dada840c68b85b26b79de7f59f676d58e3",
+"date": "2026-06-21T03:02:24Z",
+"title": "[Core] Ensure memory is pinned prior to async h2d copy (#45424)",
+"parent": "8dd1b702f27edeed24a4336f531b01c346e04253",
+"files": [
+"sampler.py",
+"penalties.py"
+],
+"wheel": "vllm-0.23.1rc1.dev222+g7df3d7dad-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.23.1rc1.dev221+g8dd1b702f-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "183a430c137db3d5cd0b9025b816f26ee87328e7",
+"date": "2026-06-21T05:06:49Z",
+"title": "[Bugfix][Model Runner V2] Fix min_tokens off-by-one in the V2 GPU sampler (#46243)",
+"parent": "a346d589f5932d4234bf5bf8718f10e26d187021",
+"files": [
+"logit_bias.py"
+],
+"wheel": "vllm-0.23.1rc1.dev224+g183a430c1-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.23.1rc1.dev223+ga346d589f-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "a46f3eb232b8a74bab0aab02b6a070ebf337125f",
+"date": "2026-06-23T07:01:13Z",
+"title": "[Bugfix][Model Runner V2] Preserve all allowed_token_ids in the logit bias kernel (#46245)",
+"parent": "6c427dd40141870b9076c9a9f128eec3a7ce86bc",
+"files": [
+"logit_bias.py"
+],
+"wheel": "vllm-0.23.1rc1.dev304+ga46f3eb23-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.23.1rc1.dev303+g6c427dd40-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "3c43237233a8f753a0ed24d95c0978b09f009d29",
+"date": "2026-06-24T18:00:57Z",
+"title": "[Bugfix][Model Runner V2][Spec Decode] Fix int32 offset overflow in sampler kernels (#46560)",
+"parent": "56ca5997eac9a6c69c7af482c18ced4c184f35dc",
+"files": [
+"penalties.py",
+"logit_bias.py",
+"gumbel.py",
+"min_p.py",
+"topk_topp_triton.py"
+],
+"wheel": "vllm-0.23.1rc1.dev403+g3c4323723-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.23.1rc1.dev402+g56ca5997e-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "b6caeb5a0966103c6df22f019270d66233e1b687",
+"date": "2026-06-27T21:09:25Z",
+"title": "[Model Runner V2][Spec Decode] Use fp32 uniform threshold for acceptance (#46878)",
+"parent": "8bf064f8d3408ca89cabc2f071adc696314c867e",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.23.1rc1.dev527+gb6caeb5a0-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.23.1rc1.dev526+g8bf064f8d-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "3cecee40f34cec995b4705b7ec928e8ce3327f97",
+"date": "2026-06-30T18:25:32Z",
+"title": "[Model Runner V2][Spec Decode] Fix stale values in idx_mapping from CG num reqs padding (#47066)",
+"parent": "a7732537f4304a36c8067fde0937999fff939b63",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.23.1rc1.dev649+g3cecee40f-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.23.1rc1.dev648+ga7732537f-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "f5a8d73377d0f0a4e00cba172f9fbd0d50471b07",
+"date": "2026-07-01T15:30:24Z",
+"title": "[Spec Decode] DSpark (#46995)",
+"parent": "63fcce4de1563309ea5195ba98d0a2e1ba4f5831",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.23.1rc1.dev699+gf5a8d7337-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.23.1rc1.dev698+g63fcce4de-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "32e632dfeb0860d11332754e641035ddd755f89f",
+"date": "2026-07-14T18:55:40Z",
+"title": "[Reasoning] Optimize TPOT for thinking budget when used with speculative decoding (#46662)",
+"parent": "7ffb98e248c03fc65c38472aac8ed2ee577c09a9",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.23.1rc1.dev1114+g32e632dfe-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.23.1rc1.dev1113+g7ffb98e24-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "41ea2dd44a3a20c46ebeb985de0022c7673fb953",
+"date": "2026-07-17T20:58:59Z",
+"title": "[Bugfix][V1/V2] Fix prompt_logprobs to respect logprobs_mode (#47680)",
+"parent": "088c0be2684fda35b18645bb36f0944a5c5fc941",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.23.1rc1.dev1254+g41ea2dd44-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.23.1rc1.dev1253+g088c0be26-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "425c4eafb064f3804538a93584ec07c196d14cf9",
+"date": "2026-07-18T01:15:20Z",
+"title": "[Sampler] Stop upcasting logits to fp32 in apply_sampling_params (#48641)",
+"parent": "02c01f442b8bfd0affa1f2ceedda01f2e1384303",
+"files": [
+"sampler.py",
+"logit_bias.py",
+"topk_topp_triton.py",
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.23.1rc1.dev1258+g425c4eafb-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.23.1rc1.dev1257+g02c01f442-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "1134545b6f0064e5fa1459455d18b05d8ffaae1f",
+"date": "2026-07-21T08:36:45Z",
+"title": "Revert \"[Sampler] Stop upcasting logits to fp32 in apply_sampling_params\" (#48641) (#49033)",
+"parent": "3e0c8875118e14be7822b7aafa8fd83c80c5e3e7",
+"files": [
+"sampler.py",
+"logit_bias.py",
+"topk_topp_triton.py",
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.23.1rc1.dev1334+g1134545b6-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.23.1rc1.dev1333+g3e0c88751-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "ac36a7a1e7eb8f03f9ec2b6bf643f1002b205794",
+"date": "2026-07-23T10:13:13Z",
+"title": "[MRV2][Spec Decode] Avoid rejection sampler OOM by chunking (#48630)",
+"parent": "521aa80f719bb11bf973d2d51873ca966afe373d",
+"files": [
+"sampler.py",
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.23.1rc1.dev1411+gac36a7a1e-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.23.1rc1.dev1410+g521aa80f7-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "d2ca3002d93314a08bbddf9c6eb6ee78b1343407",
+"date": "2026-07-27T15:31:36Z",
+"title": "[MRV2][Performance] Skip no-op FP32 logits materialization (#47711)",
+"parent": "27d7061ef62b3d853b4d335baf8ea9b3c56d9bf3",
+"files": [
+"sampler.py"
+],
+"wheel": null,
+"parent_wheel": null
+},
+{
+"sha": "4f1da84eb55db17a20227e22db59dd0082ac18a0",
+"date": "2026-07-31T01:41:12Z",
+"title": "Enable gfx1250 ROCm architecture (#46516)",
+"parent": "553fcb82d5602c75fb6ab41b6dc3c46f480c1785",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.26.1rc1.dev167+g4f1da84eb-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.26.1rc1.dev166+g553fcb82d-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "81bc196913653c9e06b957e39a606002a09db171",
+"date": "2026-08-06T02:12:46Z",
+"title": "[Model Runner V2] Cache draft logits in model's LM head dtype (#50910)",
+"parent": "f85c1d2f84f55b061e9b27f1a64e7c2ab5dea82c",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.26.1rc1.dev398+g81bc19691-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.26.1rc1.dev397+gf85c1d2f8-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "72c0d6765793e4c7242c3586274af3e1a8aca170",
+"date": "2026-08-07T03:36:18Z",
+"title": "[Feat] Support thinking_token_budget in Model Runner V2 (#46727)",
+"parent": "5ac2684976ee22c04fe0d2f968c6cf6096b383f2",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.26.1rc1.dev455+g72c0d6765-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.26.1rc1.dev454+g5ac268497-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "405bc86768d1267f05dd2d4139048eb30a84b6cb",
+"date": "2026-08-10T17:55:35Z",
+"title": "[Perf] Launch the top-k/top-p Triton sampler kernel with 8 warps (#51507)",
+"parent": "79c865b838e34f7a98a936771284773819d79c8f",
+"files": [
+"topk_topp_triton.py"
+],
+"wheel": "vllm-0.26.1rc1.dev572+g405bc8676-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.26.1rc1.dev571+g79c865b83-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "50ba4bc6b2cacd70c4711a1904dd7ad9740a578b",
+"date": "2026-08-13T08:44:31Z",
+"title": "[Feature] Mask Replay (#49577)",
+"parent": "10bcad25233c97929595122962c0c449debaf507",
+"files": [
+"sampler.py"
+],
+"wheel": null,
+"parent_wheel": null
+},
+{
+"sha": "615d4cfadeb3d5ea1df248eb59aa128af5dbd441",
+"date": "2026-08-15T00:42:05Z",
+"title": "[Core] Check for GPU<->CPU syncs during CI (#43107)",
+"parent": "7b544ecb524b6a5847465b671db2df9b8560ad93",
+"files": [
+"topk_topp_triton.py",
+"sampler.py"
+],
+"wheel": "vllm-0.27.2rc1.dev109+g615d4cfad-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.27.2rc1.dev108+g7b544ecb5-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "6664d397bf091cb9371cba481d4efb8233436fe6",
+"date": "2026-08-17T02:36:41Z",
+"title": "[Performance][MRV2] Cache logits-processing request state (#52329)",
+"parent": "502af5ed007da93c2a7747b31d0dc0e6110e17a3",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.27.2rc1.dev146+g6664d397b-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.27.2rc1.dev145+g502af5ed0-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "cba06764d7a9da41e6f535d6355c13f725574f07",
+"date": "2026-08-19T10:31:19Z",
+"title": "[Platform] Fill in the missing backend parameter for torch.compile (#51781)",
+"parent": "eac636a7fa476983cdae34b45a984e9852aad375",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.26.1rc1.dev950+gcba06764d-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.26.1rc1.dev949+geac636a7f-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "d4f4d3f40fc5350a71777fcb0e5eb8a57bda631f",
+"date": "2026-08-20T00:39:30Z",
+"title": "[Model Runner V2][Spec Decode] Fix draft logits cache column stride in gumbel_sample (#53017)",
+"parent": "0a111cca2cddbfccf5b99f61af9c9bbde53f6d9c",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.26.1rc1.dev981+gd4f4d3f40-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.26.1rc1.dev980+g0a111cca2-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "a1c5b1fd9f6ef06a4fa236b7d48350115e5688b9",
+"date": "2026-08-20T07:12:43Z",
+"title": "[Core][V1] Support trace_decode_token_ids for deterministic decode replay (#46701)",
+"parent": "754e1c3de4e35c44da76beddf33ca71081d15d3c",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.26.1rc1.dev996+ga1c5b1fd9-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.26.1rc1.dev995+g754e1c3de-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "2f41c894e320a07a46a360ee72149dd84d6f4bec",
+"date": "2026-08-20T22:38:53Z",
+"title": "Fix seed loss when batch contains unseeded requests (#51866)",
+"parent": "54ba80d9611d3a9cce7ba348e8719e24b5d9211c",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.26.1rc1.dev1033+g2f41c894e-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.26.1rc1.dev1032+g54ba80d96-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "b389ac29465b33f9e9c534df221ea3c129e9793f",
+"date": "2026-08-21T05:27:22Z",
+"title": "[Spec Decode] DFlash2: local convolution + candidate selector (#52816)",
+"parent": "df344bf36f107b5f801b2c058c8ea8e922101f6a",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.26.1rc1.dev1048+gb389ac294-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.26.1rc1.dev1047+gdf344bf36-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "d154d90d6c4bcf26a0c78ac4f3e43621c14333ba",
+"date": "2026-08-24T22:49:57Z",
+"title": "[Model Runner V2] batch-sharded sample (#50465)",
+"parent": "0d7d5ed0b2b61da53f682534f1754fe7d0251a34",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.26.1rc1.dev1161+gd154d90d6-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.26.1rc1.dev1160+g0d7d5ed0b-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "fe755c88995ad468882517b6c4bdd60138d46a3a",
+"date": "2026-08-29T16:58:29Z",
+"title": "[Bugfix][Model Runner V2][Spec Decode] Decouple the draft's gumbel noise stream from the target's (#54282)",
+"parent": "7fbfca2670bbd23061fb6aec66db78e7004a38bd",
+"files": [
+"sampler.py",
+"gumbel.py"
+],
+"wheel": "vllm-0.28.1rc1.dev100+gfe755c889-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.28.1rc1.dev99+g7fbfca267-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "39e276eaeb9daed06a180f6a8d187bbb8790e97b",
+"date": "2026-08-31T16:39:27Z",
+"title": "[Structured Output] Let terminal grammars stop under min_tokens (II) (#54218)",
+"parent": "e9dd6d483484dec29d50b3f23c25cb8b711894ce",
+"files": [
+"logit_bias.py"
+],
+"wheel": "vllm-0.28.1rc1.dev164+g39e276eae-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.28.1rc1.dev163+ge9dd6d483-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "bf95f58d10891293aa6fde4e21f184d12ec0ba34",
+"date": "2026-09-03T14:52:47Z",
+"title": "[Core] Triton kernel for small-batch top-p only masking (#54651)",
+"parent": "bb363db9a5ec2edc7b39e99b00af363a89d1fb81",
+"files": [
+"topk_topp_triton.py",
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.28.1rc1.dev353+gbf95f58d1-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.28.1rc1.dev352+gbb363db9a-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "560ef78bfe734ea894f8a866e50406574021b9f5",
+"date": "2026-09-04T02:03:36Z",
+"title": "[Perf][Model Runner V2] Compact sampling masks on GPU instead of unpacking the full-vocab bitmask on CPU (#54901)",
+"parent": "d6bce42983bc0b2095ad6422dbf1399e219ae572",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.28.1rc1.dev376+g560ef78bf-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.28.1rc1.dev375+gd6bce4298-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "ea40bb9e905f8d552281dd1ec074f91865a0a242",
+"date": "2026-09-10T04:00:15Z",
+"title": "[feature] Watermarked generation and detection (Gumbel-max algorithm) (#54053)",
+"parent": "8c34a372323b3becc92c183257d195562882ef1a",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.28.1rc1.dev627+gea40bb9e9-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.28.1rc1.dev626+g8c34a3723-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "aed894c190aa3db74c502d521b3bc3935ad85de1",
+"date": "2026-09-13T00:24:24Z",
+"title": "[6/N][warmup][DSv4] Migrate sampling, and DFlash JIT kernels (#56323)",
+"parent": "e19a3e172ecc1d1ece8ecce9dfd91bf811a814a0",
+"files": [
+"states.py",
+"topk_topp_triton.py",
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.29.1rc1.dev4+gaed894c19-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.29.1rc1.dev3+ge19a3e172-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "2671fedfc7ae604761990603fc736c0c4f21de57",
+"date": "2026-09-13T04:07:56Z",
+"title": "[MRV2] Revert explicit Triton JIT warmup migration (#56654)",
+"parent": "c711f740b7c7540c8c4d7f2c26ff6960b427a4cc",
+"files": [
+"states.py"
+],
+"wheel": "vllm-0.29.1rc1.dev9+g2671fedfc-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.29.1rc1.dev8+gc711f740b-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "18553c5c9ff02acb84bd0f8698e90609e1aec2e9",
+"date": "2026-09-16T06:52:26Z",
+"title": "[Kernel] Use Murmur3 RNG for Gumbel sampling (#51367)",
+"parent": "0f8fa53acf43a9a6a7a1f7e6b196950c78cd6d7a",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.29.1rc1.dev195+g18553c5c9-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.29.1rc1.dev194+g0f8fa53ac-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "8c1557a79c539ffe82d004d2a0c8d7b5e71159ce",
+"date": "2026-09-16T16:44:29Z",
+"title": "Add `pydocstyle` to the `ruff` rules (#52136)",
+"parent": "804e5377aa0b0cea9544061beb2ebff162543c72",
+"files": [
+"sampler.py",
+"topk_topp_triton.py",
+"topk_topp_sampler.py",
+"sampler.py",
+"penalties.py"
+],
+"wheel": "vllm-0.2.1.dev22+g8c1557a79-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.2.1.dev21+g804e5377a-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "651a88c09ac6cbb13c5dd36f2fdbe61a2c68eeef",
+"date": "2026-09-16T17:57:24Z",
+"title": "[CI] Ignore ruff D209, rejoin the docstrings it split, and silence incompatible-rule warnings (#57212)",
+"parent": "1085b64425a9e6f5ca52876ad32e55fda5665f4e",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.2.1.dev26+g651a88c09-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.2.1.dev25+g1085b6442-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "2e50824766ead3e30f53cba711e8c7ffb2bb6b2b",
+"date": "2026-09-17T12:27:54Z",
+"title": "[Bugfix] Fall back to native sampling when FlashInfer cannot target the GPU (#48956)",
+"parent": "a85dd55177d59b99903432c71c7376309d7e7757",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.3.1.dev30+g2e5082476-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.3.1.dev29+ga85dd5517-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "6af44e2887e3dbfb1c59807d1315af88f232df11",
+"date": "2026-09-19T05:46:13Z",
+"title": "[Bugfix][CPU] Fix DeepSeek V4.1 import without Triton (#57654)",
+"parent": "a8d1aa9c99b8698a2a78b611b7a10c30e6b3995b",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.29.1rc1.dev398+g6af44e288-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.29.1rc1.dev397+ga8d1aa9c9-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "5302d1fe40e6969b854e0ab288d34825653767c6",
+"date": "2026-09-19T17:46:49Z",
+"title": "[Model Runner V2] Support custom logits processors (#56497)",
+"parent": "751f6807d9cb3de50c27a5f27188c4fb04fe0e2b",
+"files": [
+"sampler.py",
+"penalties.py",
+"logit_bias.py",
+"states.py"
+],
+"wheel": "vllm-0.29.1rc1.dev408+g5302d1fe4-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.29.1rc1.dev407+g751f6807d-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "6654bcbfca86a8c17c8a377f6813c7a86e64cd6d",
+"date": "2026-09-21T05:24:41Z",
+"title": "[MRV2][XPU] use xpu sample kernel in mrv2 sampler (#57277)",
+"parent": "76ee20c1ec5a9d6e094ecaecd46d71a5d591d05c",
+"files": [
+"sampler.py",
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.29.1rc1.dev455+g6654bcbfc-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.29.1rc1.dev454+g76ee20c1e-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "e4340e41c9a32b2247cc2442b35aa91b081c424f",
+"date": "2026-09-22T15:06:54Z",
+"title": "[Feat][XPU] VLLM_BATCH_INVARIANT support for Dense/MoE models (#55881)",
+"parent": "1ea7c63f4af7bb4fd6f025c8db44434ab274cb51",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.29.1rc1.dev534+ge4340e41c-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.29.1rc1.dev533+g1ea7c63f4-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "fae5cbfc8b7e957c891ad88881969f3a41de065e",
+"date": "2026-09-22T20:36:03Z",
+"title": "[Refactor] Remove dead code multiple places (#58002)",
+"parent": "276db94fb22f032a933c3c17e6ed377a8fc612fb",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.29.1rc1.dev550+gfae5cbfc8-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.29.1rc1.dev549+g276db94fb-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "44bf011f447b15ae762dbbf4d9dba2752be1ca8b",
+"date": "2026-09-24T05:45:23Z",
+"title": "[Dependency] Upgrade FlashInfer version to 0.7.0 (#58069)",
+"parent": "a1b6763df65981474ba5c4dc27e16566eddb41e3",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.30.1rc1.dev52+g44bf011f4-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.30.1rc1.dev51+ga1b6763df-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "1ee7f78e806b5e9b7476c74edf453b58fe108157",
+"date": "2026-09-29T21:23:27Z",
+"title": "[Perf] Reduce redundant Triton sampler warmup specializations (#58605)",
+"parent": "d882bddbeab6b4a0d5861dfcb171bf61ce2109d6",
+"files": [
+"topk_topp_triton.py"
+],
+"wheel": "vllm-0.30.1rc1.dev370+g1ee7f78e8-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.30.1rc1.dev369+gd882bddbe-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "583637f126a5f5193952a81ca9e0630ae9fc9986",
+"date": "2026-09-30T07:16:28Z",
+"title": "[CPU][Perf] Add vectorized Sampler Kernel (#53913)",
+"parent": "77e8b02c8d69f25867227fb9883797996fbfcd7b",
+"files": [
+"topk_topp_sampler.py",
+"sampler.py"
+],
+"wheel": "vllm-0.30.1rc1.dev406+g583637f12-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.30.1rc1.dev405+g77e8b02c8-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "0f8b398158f01fb3ea0e81b5adc93338fdf3db9c",
+"date": "2026-09-30T16:22:10Z",
+"title": "[watermarking] add context deduplication support to speculative decoding (#56807)",
+"parent": "73a5831127a9d2b87102da8a6e7c96b6f7f64fcd",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.30.1rc1.dev453+g0f8b39815-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.30.1rc1.dev452+g73a583112-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "70be6aae19587a251987c405b5bdf2d540da5991",
+"date": "2026-10-01T05:51:39Z",
+"title": "[Feature][Spec Decode] Support sampling mask replay for MRV2 MTP (#59359)",
+"parent": "37cecc8141e2dcba9dd534897a164d4baaf27229",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.30.1rc1.dev496+g70be6aae1-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.30.1rc1.dev495+g37cecc814-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "fd0216d3b598501e28041d84ed0b7dd16453aac6",
+"date": "2026-10-08T07:15:53Z",
+"title": "[Bugfix][CPU] Fix fused Gumbel-max wrapping-window bias (#60221)",
+"parent": "e58f8dde7f02631829142f11eaa89099bcd94a98",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.31.1rc1.dev97+gfd0216d3b-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.31.1rc1.dev96+ge58f8dde7-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "ed7ae705a1f366c2008964af562a7543e91d934e",
+"date": "2026-10-09T21:38:11Z",
+"title": "[Bugfix][MRV2] Use int64 index mappings to fix row-offset overflow (#60736)",
+"parent": "51144dd83ec557afa6fc6032bbf03d7f50a55b89",
+"files": [
+"penalties.py"
+],
+"wheel": "vllm-0.31.1rc1.dev229+ged7ae705a-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.31.1rc1.dev228+g51144dd83-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "148426693823ec8fa27c353a1f8b5b9f7d402d8c",
+"date": "2026-10-12T23:01:11Z",
+"title": "[Perf] Improve `_topk_topp_kernel()` for masked logits (#61213)",
+"parent": "1bc6e072b0ae402db5b7f054fc4d862eeb3067ea",
+"files": [
+"topk_topp_triton.py"
+],
+"wheel": "vllm-0.31.1rc1.dev363+g148426693-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.31.1rc1.dev362+g1bc6e072b-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "9edcc7fa7ec858e13d4dc10ed968b741e2c95d6a",
+"date": "2026-10-15T21:46:38Z",
+"title": "[Bugfix][Spec Decode] Avoid reusing random draws across block verification rounds (#61161)",
+"parent": "0c2584929202353a1b2e33934611125c604b7eed",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.32.0rc1.dev257+g9edcc7fa7-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.32.0rc1.dev256+g0c2584929-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "e711723352670e811b0e904300d771471e28930d",
+"date": "2026-10-15T21:51:57Z",
+"title": "[ROCm] gfx1250 optimizations and model enablement (#58800)",
+"parent": "9b99ccb56bc90d9f6524f0861af274ea2af02f70",
+"files": [
+"topk_topp_sampler.py",
+"sampler.py"
+],
+"wheel": "vllm-0.32.0rc1.dev259+ge71172335-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.32.0rc1.dev258+g9b99ccb56-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "8e25bbca19f0605b347e103dde4bf5355d049e72",
+"date": "2026-10-16T15:01:07Z",
+"title": "[Refactor] Remove dead code multiple places (#61843)",
+"parent": "8a6c0449b36e7aba29c2a6b1720ca3c08cfafa32",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.32.0rc1.dev292+g8e25bbca1-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.32.0rc1.dev291+g8a6c0449b-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "ce49c47cbb241b59a32ef110079a5261dbd08e49",
+"date": "2026-10-17T02:26:57Z",
+"title": "[Bugfix][Sampler] Carry the boundary tie count across blocks in the split top-p mask kernel (#62046)",
+"parent": "ce8853d27a977bd5d955c7e03c3d1dd9c735ef86",
+"files": [
+"topk_topp_triton.py"
+],
+"wheel": "vllm-0.32.0rc1.dev323+gce49c47cb-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.32.0rc1.dev322+gce8853d27-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "7b6310c109135b1b4aba42ed363697987380fd10",
+"date": "2026-10-17T04:22:11Z",
+"title": "[Perf][Sampler] Speed up the small-batch split top-p pipeline (#61996)",
+"parent": "556ac15eb930875693acc5489cf860ac509708a9",
+"files": [
+"sampler.py",
+"states.py",
+"topk_topp_triton.py",
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.32.0rc1.dev326+g7b6310c10-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.32.0rc1.dev325+g556ac15eb-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "852989f580820849113d67d13fd8053e279d0444",
+"date": "2026-10-19T07:51:50Z",
+"title": "[Bugfix][Sampler] Fix split top-p masking every token for huge logits (thinking_token_budget + spec decode emits token 0) (#58231)",
+"parent": "bbf59fbad49243d12dc966f13b037ffee39f7317",
+"files": [
+"topk_topp_triton.py"
+],
+"wheel": "vllm-0.32.1rc1.dev54+g852989f58-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.32.1rc1.dev53+gbbf59fbad-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "6ab6bff1b6c7170a2d48360a00111abfe1d768fe",
+"date": "2026-10-22T09:00:09Z",
+"title": "[Model][ROCm] Add Muse Spark Open support on ROCm (#62622)",
+"parent": "0f09c4b7ca77826bf6c9825231b09d30af09d103",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.32.1rc1.dev291+g6ab6bff1b-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.32.1rc1.dev290+g0f09c4b7c-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "e6e41634242b7ccd18d57cf0df87f753a2c9d1ab",
+"date": "2026-10-22T14:13:12Z",
+"title": "[CPU] Warm up MRV2 Triton kernels at startup (#62888)",
+"parent": "0ad6ec839e0853333c60f7ccc98bf5ad8114d199",
+"files": [
+"penalties.py"
+],
+"wheel": "vllm-0.32.1rc1.dev306+ge6e416342-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.32.1rc1.dev305+g0ad6ec839-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "26cbb47d48e6b1de8ab2b4bc1c839821ffcfd56b",
+"date": "2026-10-26T23:59:04Z",
+"title": "[Spec Decode][Sampling] Batch-sharded draft logits (#63554)",
+"parent": "b82393b77315692f390880d2e931fdc1fbd13928",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.32.1rc1.dev590+g26cbb47d4-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.32.1rc1.dev589+gb82393b77-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "c325754771a123330e55928094c8049d7b997db2",
+"date": "2026-10-27T07:23:11Z",
+"title": "[Bugfix] Fall back from DeepGEMM and FlashInfer sampling when nvcc is missing (#60514)",
+"parent": "94f56ce92cc4ac6c4258f52777be3c3ac7f77635",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.32.1rc1.dev605+gc32575477-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.32.1rc1.dev604+g94f56ce92-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "8d3f6f7e788a3bcbd73cae851e7717d222eb8bb9",
+"date": "2026-10-29T01:49:52Z",
+"title": "[Bugfix] Parenthesize penalties Triton chained `or` for Ascend backends (#64013)",
+"parent": "b7f0dda503ef69a9784b1fb8a6068a32ebc80ae9",
+"files": [
+"penalties.py"
+],
+"wheel": "vllm-0.33.0rc1.dev217+g8d3f6f7e7-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.33.0rc1.dev216+gb7f0dda50-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "66875d3127534183b5ea723964fc7ec388e89722",
+"date": "2026-10-29T04:08:42Z",
+"title": "[Spec Decode] Batch-sharded draft logits refactor (#64356)",
+"parent": "18450e5ef778fa9a08001e51d1711c5e39d10df2",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.33.0rc1.dev226+g66875d312-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.33.0rc1.dev225+g18450e5ef-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "e8ec12c5edc3e14598bb122237d2798a3d4f3fa0",
+"date": "2026-11-02T03:00:36Z",
+"title": "[Bugfix][Spec Decode] V2 rejection sampler: return logprob_token_ids scores (#61219)",
+"parent": "de53c2deed03abd19cdef4f2bddcfcef60a84610",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.33.0rc1.dev465+ge8ec12c5e-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.33.0rc1.dev464+gde53c2dee-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "a512f0e7276d09d35073e91ed34e18f143204d89",
+"date": "2026-11-04T00:12:15Z",
+"title": "[Perf][Spec Decode] Skip vocab blocks with no target token in the resample kernel (#65100)",
+"parent": "f352490fc0b5180c6e13a064dafe2e84ef5fa8f4",
+"files": [
+"sampler.py",
+"states.py"
+],
+"wheel": "vllm-0.33.0rc1.dev669+ga512f0e72-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.33.0rc1.dev668+gf352490fc-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "339017c3ed682fd04e59423b09b1efb171b14f24",
+"date": "2026-11-07T08:09:59Z",
+"title": "[Spec Decode][DSpark] Fuse the Markov bias and block combine into Gumbel sampling (#64476)",
+"parent": "c06ddca81c07ce941119a29513f670ebe409b237",
+"files": [
+"gumbel.py"
+],
+"wheel": "vllm-0.33.0rc1.dev998+g339017c3e-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.33.0rc1.dev997+gc06ddca81-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "aac1b2a4f36e742c1f55bcb34ca9aaa5e6e02592",
+"date": "2026-11-07T22:50:30Z",
+"title": "[Core] Remove Model Runner V1 (#63373)",
+"parent": "b46907cce0f702eec703bbdac5c5f984cbd2be40",
+"files": [
+"topk_topp_sampler.py",
+"sampler.py",
+"penalties.py"
+],
+"wheel": "vllm-0.33.0rc1.dev1019+gaac1b2a4f-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.33.0rc1.dev1018+gb46907cce-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "9b9bd049a73617e996d06cf35e6baf2a29ed03ae",
+"date": "2026-11-08T19:17:20Z",
+"title": "[CI] Add check-docstring-style pre-commit hook and use single backticks in docstrings (#65158)",
+"parent": "80e2e486f2b895c06ea962e6146b8f97376dcaff",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.33.0rc1.dev1048+g9b9bd049a-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.33.0rc1.dev1047+g80e2e486f-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "5a803779c39d6f71d4534aebf8715d2b423d3eef",
+"date": "2026-11-19T05:31:56Z",
+"title": "[CPU] Warm up the remaining sampling kernels before serving (#64522)",
+"parent": "174ae553252fb85daf1b1db69cd84790c152239d",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.34.0rc1.dev894+g5a803779c-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.34.0rc1.dev893+g174ae5532-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "cc5dafc1362cca0e5117fc07b5dcaf905f9abbff",
+"date": "2026-11-19T09:27:21Z",
+"title": "[CPU] Add AArch64 top-k and top-p sampling kernels (#62440)",
+"parent": "b4853f2f4953a9f3a2d7ce10fe7c540246382326",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.34.0rc1.dev917+gcc5dafc13-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.34.0rc1.dev916+gb4853f2f4-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "bb77062e331c2bc3c09d2de357df2cc94b64f141",
+"date": "2026-11-30T06:59:22Z",
+"title": "[Triton] Enable tunable BLOCK_SIZEs based on current plarform (#65708)",
+"parent": "4c0941508adbd4d8a6eb5d455e9ba281c2429743",
+"files": [
+"penalties.py",
+"topk_topp_triton.py"
+],
+"wheel": "vllm-0.34.1rc1.dev358+gbb77062e3-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.34.1rc1.dev357+g4c0941508-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "9792639fe1c5dd5f98f58e113913d82a7dc631a1",
+"date": "2026-12-03T09:04:10Z",
+"title": "[Perf][Sampler] Exact Triton top-k/top-p kernel, ~3x faster (#66792)",
+"parent": "e87f2af7a56295e0ada7df45ca9ef681f033bc83",
+"files": [
+"sampler.py",
+"states.py",
+"topk_topp_triton.py",
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.35.0rc1.dev128+g9792639fe-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.35.0rc1.dev127+ge87f2af7a-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "e07cf4be9f4f1954597f6ec854f293f73e172d3a",
+"date": "2026-12-07T12:32:17Z",
+"title": "Migrate from `mypy` to `ty` (#30960)",
+"parent": "3226ee460f7f7bf298f8349b6e4cc1b919de350f",
+"files": [
+"min_p.py"
+],
+"wheel": "vllm-0.35.0rc1.dev414+ge07cf4be9-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.35.0rc1.dev413+g3226ee460-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "ea1e6f65f2fec8acafa150f4bea697fbee75bb61",
+"date": "2026-12-07T16:02:10Z",
+"title": "[Spec Decode] Add draft temperature scaling (#72219)",
+"parent": "ed962278a18bc75db255201350eecedf09047158",
+"files": [
+"sampler.py",
+"states.py"
+],
+"wheel": "vllm-0.35.0rc1.dev434+gea1e6f65f-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.35.0rc1.dev433+ged962278a-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "a02fdf5667ebe34a6f1ae3886fee2a7e573cb8b7",
+"date": "2026-12-08T08:13:06Z",
+"title": "[CPU][Sampler] Exact C++ top-k/top-p kernel for x86 (#70150)",
+"parent": "4fe6dfb8f0f1fd5f941c1cff51d77927fc94e461",
+"files": [
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.35.0rc1.dev510+ga02fdf566-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.35.0rc1.dev509+g4fe6dfb8f-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "42a82be1d783f37921c9f0101e0479314fb930df",
+"date": "2026-12-08T20:29:46Z",
+"title": "[Bugfix][Batch Invariance] Keep the sampler's FP32 logits copy contiguous (#72565)",
+"parent": "acc9667300d0200b23d3b69f83050b46e6b3f120",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.35.0rc1.dev569+g42a82be1d-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.35.0rc1.dev568+gacc966730-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "8b85e1f91e2064f83817a810466a449befc03ee9",
+"date": "2026-12-09T18:11:30Z",
+"title": "[Bugfix][Batch Invariance] Make processed logprobs independent of the rest of the batch (#68569)",
+"parent": "3f413d2445a4aa9bb4d985c5b1d9b13480c5a671",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.35.0rc1.dev665+g8b85e1f91-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.35.0rc1.dev664+g3f413d244-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "93388318064e391a4a815e9fe376ff4aa389b0e7",
+"date": "2026-12-11T08:23:41Z",
+"title": "[Bugfix][Batch Invariance] Make the early-return FP32 logits contiguous (#73249)",
+"parent": "e297852e0a7f1cbd4292ce57e9bcdaf9fae44b29",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.35.0rc1.dev819+g933883180-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.35.0rc1.dev818+ge297852e0-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "a38bef81d6f4f0bc4f48c3567f6db8e6fab2b7bf",
+"date": "2026-12-12T13:10:16Z",
+"title": "[Perf][V1] Avoid filling ones tensor in single-token sampler count kernel (#71490)",
+"parent": "fa63c976dbd26d189f8bd0c94a77d83255439c8e",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.35.0rc1.dev876+ga38bef81d-cp38-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.35.0rc1.dev875+gfa63c976d-cp38-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "6f42d974cfd3df2871dcdf549a601b6a6a03d782",
+"date": "2026-12-16T21:31:35Z",
+"title": "[Bugfix][Batch Invariance] Drop redundant sampler FP32 copy and tighten logprob docs and tests (#74398)",
+"parent": "78136fd157eb2d0cbdabc84dc33876efdc39865c",
+"files": [
+"sampler.py"
+],
+"wheel": "vllm-0.36.0rc1.dev176+g6f42d974c-cp311-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.36.0rc1.dev175+g78136fd15-cp311-abi3-manylinux_2_28_x86_64.whl"
+},
+{
+"sha": "28813522cd95f1b49abcffa2d9a47616b507893e",
+"date": "2026-12-19T04:08:44Z",
+"title": "[Refactor] Consolidate leftover pre-MRV2 v1 modules (sample, spec_decode, worker/cp_utils) (#75728)",
+"parent": "337d72efe5d8fb6862c3e3ced61d1d54c4d7d0dc",
+"files": [
+"sampler.py",
+"states.py",
+"topk_topp_triton.py",
+"topk_topp_sampler.py"
+],
+"wheel": "vllm-0.36.0rc1.dev408+g28813522c-cp311-abi3-manylinux_2_28_x86_64.whl",
+"parent_wheel": "vllm-0.36.0rc1.dev407+g337d72efe-cp311-abi3-manylinux_2_28_x86_64.whl"
+}
+]

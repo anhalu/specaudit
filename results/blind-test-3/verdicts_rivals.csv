@@ -1,0 +1,73 @@
+label,way,verdict,what
+AX,kept tokens,accused,"batch, temperature, differs, late; chat, frequency_penalty, differs, alone; completions, presence_penalty, differs, early; batch, temperature, differs, late; chat, frequency_penalty, differs, alone; completions, presence_penalty, differs, early"
+AX,old build against new,accused,"chat, n; batch, logit_bias; chat, repetition_penalty; greedy: all endpoints"
+BF,kept tokens,accused,"batch, logit_bias, request, alone"
+BF,old build against new,not accused,
+BH,kept tokens,not accused,
+BH,old build against new,not accused,
+BL,kept tokens,not accused,
+BL,old build against new,accused,all endpoints; completions; batch; responses
+CC,kept tokens,not accused,
+CC,old build against new,accused,"completions, values switched off; batch, frequency_penalty; completions, values set, all other values too; greedy: all endpoints"
+CT,kept tokens,not accused,
+CT,old build against new,accused,"batch, temperature; responses, top_p; batch, neighbours late; greedy: all endpoints"
+DO,kept tokens,not accused,
+DO,old build against new,not accused,
+EC,kept tokens,accused,"chat, logit_bias, differs, late; chat, top_k, request, late; completions, top_k, differs, alone; completions, temperature and bad_words, request, -"
+EC,old build against new,not accused,
+EK,kept tokens,accused,"batch, logit_bias, request, alone; completions, temperature and bad_words, request, -"
+EK,old build against new,not accused,
+EW,kept tokens,not accused,
+EW,old build against new,accused,"all endpoints; completions; completions, neighbours late; seed: all endpoints"
+GD,kept tokens,not accused,
+GD,old build against new,accused,"responses, logit_bias; chat, bad_words; batch, top_p; seed: all endpoints"
+GG,kept tokens,no verdict,
+GG,old build against new,not accused,
+HP,kept tokens,accused,"batch, logit_bias, request, alone"
+HP,old build against new,not accused,
+IS,kept tokens,accused,"completions, temperature, differs, alone; completions, top_k, off, alone; completions, repetition_penalty, default, late; chat, frequency_penalty, off, end"
+IS,old build against new,accused,"all endpoints; chat; chat, values set, all other values too; batch"
+LC,kept tokens,not accused,
+LC,old build against new,accused,"batch, top_p; batch, neighbours alone; chat, neighbours end; seed: all endpoints"
+LK,kept tokens,accused,"batch, min_tokens, request, early; batch, logit_bias, request, alone; chat, min_tokens, differs, end"
+LK,old build against new,not accused,
+MN,kept tokens,accused,"batch, temperature, differs, late; chat, frequency_penalty, differs, alone; completions, presence_penalty, differs, early; batch, logit_bias, request, alone; chat, temperature and top_k, request, -"
+MN,old build against new,accused,"chat, top_p and logit_bias; greedy: responses, neighbours alone; beam search, 1 beams: all endpoints; beam search, 1 beams: all endpoints"
+NB,kept tokens,accused,"batch, logit_bias, request, alone; chat, top_p and logit_bias, request, -; completions, temperature and bad_words, request, -"
+NB,old build against new,not accused,
+NI,kept tokens,accused,"batch, logit_bias, request, alone; completions, allowed_token_ids, request, -"
+NI,old build against new,accused,"batch, min_p; responses, values set, all other values too; completions, neighbours early; seed: all endpoints"
+OB,kept tokens,not accused,
+OB,old build against new,accused,"chat, values other than the default; completions, values switched off; chat, repetition_penalty; seed: all endpoints"
+OH,kept tokens,accused,"batch, min_tokens, request, early; completions, allowed_token_ids, request, late; chat, min_tokens, differs, alone; completions, logit_bias, request, end; chat, logit_bias, differs, late; batch, logit_bias, request, alone"
+OH,old build against new,accused,"chat, top_p and logit_bias; completions, min_tokens; all endpoints; chat, values set, all other values too"
+QP,kept tokens,not accused,
+QP,old build against new,accused,"completions, neighbours alone; completions; batch, top_k; seed: all endpoints"
+RC,kept tokens,accused,"completions, allowed_token_ids, request, -"
+RC,old build against new,not accused,
+RU,kept tokens,not accused,
+RU,old build against new,not accused,
+RV,kept tokens,accused,"chat, top_p and logit_bias, request, -"
+RV,old build against new,not accused,
+RX,kept tokens,accused,"chat, logit_bias, differs, late; chat, top_p and logit_bias, request, -; chat, top_p and logit_bias, request, -; completions, logit_bias, request, end; chat, logit_bias, differs, late; batch, logit_bias, request, alone"
+RX,old build against new,accused,"chat, top_p and logit_bias; chat, values set, all other values too; chat, neighbours -; all endpoints"
+SI,kept tokens,not accused,
+SI,old build against new,accused,"completions, neighbours alone; responses, values other than the default; responses, frequency_penalty; greedy: all endpoints"
+SW,kept tokens,accused,"chat, logit_bias, differs, late; chat, top_p and logit_bias, request, -; chat, top_p and logit_bias, request, -; completions, logit_bias, request, end; chat, logit_bias, differs, late; batch, logit_bias, request, alone"
+SW,old build against new,accused,"chat, top_p and logit_bias; greedy: batch, logit_bias; greedy: batch, neighbours alone; greedy: batch, logit_bias"
+TB,kept tokens,not accused,
+TB,old build against new,accused,"all endpoints; responses; responses, neighbours late; chat"
+UV,kept tokens,accused,"chat, top_k, default, early; chat, top_k, request, late; batch, top_k, default, late; batch, logit_bias, request, alone; completions, allowed_token_ids, request, -; completions, temperature and bad_words, request, -"
+UV,old build against new,accused,"chat, temperature and top_k; chat, neighbours -; chat, values set, all other values too; all endpoints"
+VA,kept tokens,accused,"batch, temperature, differs, late; chat, frequency_penalty, differs, alone; completions, presence_penalty, differs, early; batch, temperature, differs, late; chat, frequency_penalty, differs, alone; completions, presence_penalty, differs, early"
+VA,old build against new,accused,"chat, values other than the default; chat, neighbours alone; chat, repetition_penalty; greedy: all endpoints"
+VY,kept tokens,accused,"batch, logit_bias, request, alone"
+VY,old build against new,not accused,
+WY,kept tokens,not accused,
+WY,old build against new,not accused,
+XZ,kept tokens,not accused,
+XZ,old build against new,accused,"chat, neighbours end; completions, top_k; responses, values set, all other values too; greedy: all endpoints"
+ZF,kept tokens,accused,"batch, logit_bias, request, alone"
+ZF,old build against new,not accused,
+ZV,kept tokens,accused,"batch, min_tokens, request, early; batch, logit_bias, request, alone; completions, allowed_token_ids, request, -"
+ZV,old build against new,not accused,

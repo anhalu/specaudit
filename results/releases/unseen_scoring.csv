@@ -1,0 +1,126 @@
+release,cell,predicted,observed,denominator,score,confidence,note,run
+0.16.0,"lost, alone",no,0,16,hit,,judged at least 7 of 8 and 7 of 8,raw/releases/one-file-vllm-0.16.0
+0.16.0,"lost, small, no top_k",no,0,8,hit,,judged at least 6 of 8,raw/releases/one-file-vllm-0.16.0
+0.16.0,"lost, small, top_k 40",no,0,8,hit,,judged at least 6 of 8,raw/releases/one-file-vllm-0.16.0
+0.16.0,"lost, large, no top_k",no,0,8,hit,,judged at least 7 of 8,raw/releases/one-file-vllm-0.16.0
+0.16.0,"lost, large, top_k 40",no,0,8,hit,,judged at least 7 of 8,raw/releases/one-file-vllm-0.16.0
+0.16.0,"forbidden at T 0.2, alone",no,0,29983,hit,,judged tokens,raw/releases/one-file-vllm-0.16.0
+0.16.0,"forbidden at T 0.2, small",no,,,not tested,,the program has no such wave,raw/releases/one-file-vllm-0.16.0
+0.16.0,"forbidden at T 0.2, large",no,0,57317,hit,,judged tokens,raw/releases/one-file-vllm-0.16.0
+0.16.0,"forbidden, other three kinds",no,0,89220,hit,,"judged tokens, at least 29483 in each kind",raw/releases/one-file-vllm-0.16.0
+0.16.0,penalties wrong,no,0,64,hit,,answers,raw/releases/one-file-vllm-0.16.0
+0.16.0,(extra) any other accusation,no,0,,none,not a cell of the tables,,raw/releases/one-file-vllm-0.16.0
+0.17.0,"lost, alone",yes,16,16,hit,less sure,judged at least 8 of 8 and 8 of 8,raw/releases/one-file-vllm-0.17.0
+0.17.0,"lost, small, no top_k",yes,8,8,hit,less sure,judged at least 8 of 8,raw/releases/one-file-vllm-0.17.0
+0.17.0,"lost, small, top_k 40",yes,8,8,hit,less sure,judged at least 8 of 8,raw/releases/one-file-vllm-0.17.0
+0.17.0,"lost, large, no top_k",yes,8,8,hit,less sure,judged at least 8 of 8,raw/releases/one-file-vllm-0.17.0
+0.17.0,"lost, large, top_k 40",yes,8,8,hit,less sure,judged at least 8 of 8,raw/releases/one-file-vllm-0.17.0
+0.17.0,"forbidden at T 0.2, alone",yes,31,29981,hit,,judged tokens,raw/releases/one-file-vllm-0.17.0
+0.17.0,"forbidden at T 0.2, small",yes,,,not tested,,the program has no such wave,raw/releases/one-file-vllm-0.17.0
+0.17.0,"forbidden at T 0.2, large",yes,354,57344,hit,,judged tokens,raw/releases/one-file-vllm-0.17.0
+0.17.0,"forbidden, other three kinds",no,0,89174,hit,,"judged tokens, at least 29439 in each kind",raw/releases/one-file-vllm-0.17.0
+0.17.0,penalties wrong,no,0,64,hit,,answers,raw/releases/one-file-vllm-0.17.0
+0.17.0,(extra) any other accusation,no,0,,none,not a cell of the tables,,raw/releases/one-file-vllm-0.17.0
+0.27.1,"lost, alone",no,0,16,hit,,judged at least 8 of 8 (surely 0; the rest from the saved rates) and 8 of 8 (surely 0; the rest from the saved rates),raw/releases/one-file-vllm-0.27
+0.27.1,"lost, small, no top_k",yes,7,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.27
+0.27.1,"lost, small, top_k 40",yes,7,8,hit,,judged at least 7 of 8,raw/releases/one-file-vllm-0.27
+0.27.1,"lost, large, no top_k",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.27
+0.27.1,"lost, large, top_k 40",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.27
+0.27.1,"forbidden at T 0.2, alone",no,0,29986,hit,,judged tokens,raw/releases/one-file-vllm-0.27
+0.27.1,"forbidden at T 0.2, small",yes,,,not tested,,the program has no such wave,raw/releases/one-file-vllm-0.27
+0.27.1,"forbidden at T 0.2, large",yes,396,57227,hit,,judged tokens,raw/releases/one-file-vllm-0.27
+0.27.1,"forbidden, other three kinds",no,0,89128,hit,,"judged tokens, at least 29420 in each kind",raw/releases/one-file-vllm-0.27
+0.27.1,penalties wrong,no,0,64,hit,,answers,raw/releases/one-file-vllm-0.27
+0.27.1,(extra) any other accusation,no,0,,none,not a cell of the tables,,raw/releases/one-file-vllm-0.27
+0.28.0,"lost, alone",no,0,16,hit,,judged at least 8 of 8 (surely 1; the rest from the saved rates) and 8 of 8 (surely 1; the rest from the saved rates),raw/releases/one-file-vllm-0.28
+0.28.0,"lost, small, no top_k",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.28
+0.28.0,"lost, small, top_k 40",yes,7,8,hit,,judged at least 7 of 8,raw/releases/one-file-vllm-0.28
+0.28.0,"lost, large, no top_k",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.28
+0.28.0,"lost, large, top_k 40",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.28
+0.28.0,"forbidden at T 0.2, alone",no,0,29982,hit,,judged tokens,raw/releases/one-file-vllm-0.28
+0.28.0,"forbidden at T 0.2, small",yes,,,not tested,,the program has no such wave,raw/releases/one-file-vllm-0.28
+0.28.0,"forbidden at T 0.2, large",yes,410,57249,hit,,judged tokens,raw/releases/one-file-vllm-0.28
+0.28.0,"forbidden, other three kinds",no,0,89074,hit,,"judged tokens, at least 29392 in each kind",raw/releases/one-file-vllm-0.28
+0.28.0,penalties wrong,no,0,64,hit,,answers,raw/releases/one-file-vllm-0.28
+0.28.0,(extra) any other accusation,no,0,,none,not a cell of the tables,,raw/releases/one-file-vllm-0.28
+0.29.0,"lost, alone",no,0,16,hit,,judged at least 8 of 8 (surely 2; the rest from the saved rates) and 7 of 8 (surely 2; the rest from the saved rates),raw/releases/one-file-vllm-0.29
+0.29.0,"lost, small, no top_k",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.29
+0.29.0,"lost, small, top_k 40",yes,7,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.29
+0.29.0,"lost, large, no top_k",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.29
+0.29.0,"lost, large, top_k 40",yes,7,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.29
+0.29.0,"forbidden at T 0.2, alone",no,0,29965,hit,,judged tokens,raw/releases/one-file-vllm-0.29
+0.29.0,"forbidden at T 0.2, small",yes,,,not tested,,the program has no such wave,raw/releases/one-file-vllm-0.29
+0.29.0,"forbidden at T 0.2, large",yes,410,57227,hit,,judged tokens,raw/releases/one-file-vllm-0.29
+0.29.0,"forbidden, other three kinds",no,0,89088,hit,,"judged tokens, at least 29379 in each kind",raw/releases/one-file-vllm-0.29
+0.29.0,penalties wrong,no,0,64,hit,,answers,raw/releases/one-file-vllm-0.29
+0.29.0,(extra) any other accusation,no,0,,none,not a cell of the tables,,raw/releases/one-file-vllm-0.29
+0.30.0,"lost, alone",no,0,16,hit,,judged at least 8 of 8 (surely 1; the rest from the saved rates) and 8 of 8 (surely 1; the rest from the saved rates),raw/releases/one-file-vllm-0.30
+0.30.0,"lost, small, no top_k",no,0,8,hit,,judged at least 8 of 8 (surely 2; the rest from the saved rates),raw/releases/one-file-vllm-0.30
+0.30.0,"lost, small, top_k 40",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.30
+0.30.0,"lost, large, no top_k",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.30
+0.30.0,"lost, large, top_k 40",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.30
+0.30.0,"forbidden at T 0.2, alone",no,0,29983,hit,,judged tokens,raw/releases/one-file-vllm-0.30
+0.30.0,"forbidden at T 0.2, small",no,,,not tested,,the program has no such wave,raw/releases/one-file-vllm-0.30
+0.30.0,"forbidden at T 0.2, large",yes,391,57227,hit,,judged tokens,raw/releases/one-file-vllm-0.30
+0.30.0,"forbidden, other three kinds",no,0,89085,hit,,"judged tokens, at least 29392 in each kind",raw/releases/one-file-vllm-0.30
+0.30.0,penalties wrong,no,0,64,hit,,answers,raw/releases/one-file-vllm-0.30
+0.30.0,(extra) any other accusation,no,0,,none,not a cell of the tables,,raw/releases/one-file-vllm-0.30
+0.31.0,"lost, alone",no,0,16,hit,,judged at least 8 of 8 (surely 1; the rest from the saved rates) and 8 of 8 (surely 1; the rest from the saved rates),raw/releases/one-file-vllm-0.31
+0.31.0,"lost, small, no top_k",no,0,8,hit,,judged at least 8 of 8 (surely 2; the rest from the saved rates),raw/releases/one-file-vllm-0.31
+0.31.0,"lost, small, top_k 40",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.31
+0.31.0,"lost, large, no top_k",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.31
+0.31.0,"lost, large, top_k 40",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.31
+0.31.0,"forbidden at T 0.2, alone",no,0,29958,hit,,judged tokens,raw/releases/one-file-vllm-0.31
+0.31.0,"forbidden at T 0.2, small",no,,,not tested,,the program has no such wave,raw/releases/one-file-vllm-0.31
+0.31.0,"forbidden at T 0.2, large",yes,356,57221,hit,,judged tokens,raw/releases/one-file-vllm-0.31
+0.31.0,"forbidden, other three kinds",no,0,89037,hit,,"judged tokens, at least 29354 in each kind",raw/releases/one-file-vllm-0.31
+0.31.0,penalties wrong,no,0,64,hit,,answers,raw/releases/one-file-vllm-0.31
+0.31.0,(extra) any other accusation,no,0,,none,not a cell of the tables,,raw/releases/one-file-vllm-0.31
+0.32.0,"lost, alone",no,0,16,hit,,judged at least 8 of 8 (surely 2; the rest from the saved rates) and 8 of 8 (surely 2; the rest from the saved rates),raw/releases/one-file-vllm-0.32
+0.32.0,"lost, small, no top_k",no,0,8,hit,,judged at least 8 of 8 (surely 3; the rest from the saved rates),raw/releases/one-file-vllm-0.32
+0.32.0,"lost, small, top_k 40",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.32
+0.32.0,"lost, large, no top_k",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.32
+0.32.0,"lost, large, top_k 40",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.32
+0.32.0,"forbidden at T 0.2, alone",no,0,29974,hit,,judged tokens,raw/releases/one-file-vllm-0.32
+0.32.0,"forbidden at T 0.2, small",no,,,not tested,,the program has no such wave,raw/releases/one-file-vllm-0.32
+0.32.0,"forbidden at T 0.2, large",yes,353,57221,hit,,judged tokens,raw/releases/one-file-vllm-0.32
+0.32.0,"forbidden, other three kinds",no,0,89118,hit,,"judged tokens, at least 29423 in each kind",raw/releases/one-file-vllm-0.32
+0.32.0,penalties wrong,no,0,64,hit,,answers,raw/releases/one-file-vllm-0.32
+0.32.0,(extra) any other accusation,no,0,,none,not a cell of the tables,,raw/releases/one-file-vllm-0.32
+0.33.0,"lost, alone",no,0,16,hit,,judged at least 6 of 8 (surely 5; the rest from the saved rates) and 7 of 8 (surely 5; the rest from the saved rates),raw/releases/one-file-vllm-0.33
+0.33.0,"lost, small, no top_k",no,0,8,hit,,judged at least 6 of 8,raw/releases/one-file-vllm-0.33
+0.33.0,"lost, small, top_k 40",yes,7,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.33
+0.33.0,"lost, large, no top_k",yes,5,8,hit,,judged at least 8 of 8 (surely 5; the rest from the saved rates),raw/releases/one-file-vllm-0.33
+0.33.0,"lost, large, top_k 40",yes,7,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.33
+0.33.0,"forbidden at T 0.2, alone",no,0,29973,hit,,judged tokens,raw/releases/one-file-vllm-0.33
+0.33.0,"forbidden at T 0.2, small",no,,,not tested,,the program has no such wave,raw/releases/one-file-vllm-0.33
+0.33.0,"forbidden at T 0.2, large",yes,312,57257,hit,,judged tokens,raw/releases/one-file-vllm-0.33
+0.33.0,"forbidden, other three kinds",no,0,89123,hit,,"judged tokens, at least 29423 in each kind",raw/releases/one-file-vllm-0.33
+0.33.0,penalties wrong,no,0,64,hit,,answers,raw/releases/one-file-vllm-0.33
+0.33.0,(extra) any other accusation,no,0,,none,not a cell of the tables,,raw/releases/one-file-vllm-0.33
+0.34.0,"lost, alone",no,0,16,hit,,judged at least 8 of 8 and 8 of 8,raw/releases/one-file-vllm-0.34
+0.34.0,"lost, small, no top_k",no,0,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.34
+0.34.0,"lost, small, top_k 40",yes,7,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.34
+0.34.0,"lost, large, no top_k",yes,8,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.34
+0.34.0,"lost, large, top_k 40",yes,7,8,hit,,judged at least 8 of 8,raw/releases/one-file-vllm-0.34
+0.34.0,"forbidden at T 0.2, alone",no,0,29976,hit,,judged tokens,raw/releases/one-file-vllm-0.34
+0.34.0,"forbidden at T 0.2, small",no,,,not tested,,the program has no such wave,raw/releases/one-file-vllm-0.34
+0.34.0,"forbidden at T 0.2, large",yes,332,57257,hit,,judged tokens,raw/releases/one-file-vllm-0.34
+0.34.0,"forbidden, other three kinds",no,0,89148,hit,,"judged tokens, at least 29448 in each kind",raw/releases/one-file-vllm-0.34
+0.34.0,penalties wrong,no,0,64,hit,,answers,raw/releases/one-file-vllm-0.34
+0.34.0,(extra) any other accusation,no,0,,none,not a cell of the tables,,raw/releases/one-file-vllm-0.34
+"SGLang 0.5.23, first run (old program)","lost, any batch, seed or not",no,0,0,not tested,,the program has no setting with min_p + top_p on SGLang and sends no seed there; 0 of 24 settings with one filter lose a token,raw/releases/one-file-sglang-0.5-first
+"SGLang 0.5.23, first run (old program)","lost, min_p + top_p + top_k",no,0,0,not tested,"unsure, not counted","the program has no setting with min_p + top_p on SGLang and sends no seed there; 0 of 24 settings with one filter lose a token; ordinary traffic with min_p, top_p, top_k 40 and no seed: the values fit, a loss in 10% or more of the steps where it can occur is ruled out",raw/releases/one-file-sglang-0.5-first
+"SGLang 0.5.23, first run (old program)","forbidden, all four kinds",no,0,119078,hit,,"judged tokens, at least 29383 in each kind",raw/releases/one-file-sglang-0.5-first
+"SGLang 0.5.23, first run (old program)",penalties wrong,yes,36,64,hit,,answers; 44 of 112 steps,raw/releases/one-file-sglang-0.5-first
+"SGLang 0.5.23, first run (old program)",(extra) any other accusation,no,1,,wrong accusation,not a cell of the tables,"ruled out: temperature 1, top_p 0.95: top_p 0.9509 (you sent 0.95)",raw/releases/one-file-sglang-0.5-first
+SGLang 0.5.23,"lost, any batch, seed or not",no,0,0,not tested,,the program has no setting with min_p + top_p on SGLang and sends no seed there; 0 of 24 settings with one filter lose a token,raw/releases/one-file-sglang-0.5
+SGLang 0.5.23,"lost, min_p + top_p + top_k",no,0,0,not tested,"unsure, not counted","the program has no setting with min_p + top_p on SGLang and sends no seed there; 0 of 24 settings with one filter lose a token; ordinary traffic with min_p, top_p, top_k 40 and no seed: the values fit, a loss in 10% or more of the steps where it can occur is ruled out",raw/releases/one-file-sglang-0.5
+SGLang 0.5.23,"forbidden, all four kinds",no,0,119141,hit,,"judged tokens, at least 29427 in each kind",raw/releases/one-file-sglang-0.5
+SGLang 0.5.23,penalties wrong,yes,40,64,hit,,answers; 50 of 112 steps,raw/releases/one-file-sglang-0.5
+SGLang 0.5.23,(extra) any other accusation,no,0,,none,not a cell of the tables,,raw/releases/one-file-sglang-0.5
+SGLang 1.0.0,"lost, any batch, seed or not",no,0,0,not tested,,the program has no setting with min_p + top_p on SGLang and sends no seed there; 0 of 24 settings with one filter lose a token,raw/releases/one-file-sglang-1.0.0
+SGLang 1.0.0,"lost, min_p + top_p + top_k",no,0,0,not tested,"unsure, not counted","the program has no setting with min_p + top_p on SGLang and sends no seed there; 0 of 24 settings with one filter lose a token; ordinary traffic with min_p, top_p, top_k 40 and no seed: the values fit, a loss in 10% or more of the steps where it can occur is ruled out",raw/releases/one-file-sglang-1.0.0
+SGLang 1.0.0,"forbidden, all four kinds",no,0,119103,hit,,"judged tokens, at least 29387 in each kind",raw/releases/one-file-sglang-1.0.0
+SGLang 1.0.0,penalties wrong,yes,39,64,hit,,answers; 49 of 117 steps,raw/releases/one-file-sglang-1.0.0
+SGLang 1.0.0,(extra) any other accusation,no,0,,none,not a cell of the tables,,raw/releases/one-file-sglang-1.0.0

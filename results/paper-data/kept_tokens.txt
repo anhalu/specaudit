@@ -1,0 +1,37 @@
+1. THE SOURCE
+   0.33.0: sha256 6264a52488427482, stand-alone top-p part and final mask d7b7a761bde92459
+   0.34.0: sha256 6264a52488427482, stand-alone top-p part and final mask d7b7a761bde92459
+   the part is the same in both: True | the guard `if not (final_pivot < max_logit)` is in it: True
+
+2. EMULATION: two survivors, top_p 0.95, 160 heights of the row (best score 12 to 31.875 before the temperature)
+   411, equal scores                         KEPT in 160 of 160 (search starts at the smallest survivor, guard skips the mask)
+   411, 0.125 apart                          lost in 160 of 160 (search starts at the smallest survivor, mask applied)
+   213, equal scores                         KEPT in 160 of 160 (search starts at the smallest survivor, guard skips the mask)
+   213, 0.125 apart                          lost in 160 of 160 (search starts at the smallest survivor, mask applied)
+   120, equal scores                         KEPT in 160 of 160 (search starts at the smallest survivor, guard skips the mask)
+   120, 0.125 apart                          lost in 160 of 160 (search starts at the smallest survivor, mask applied)
+   287 on 0.33.0 (T 0.8), ids 9759, 31340    KEPT in 160 of 160 (search starts at the outlier limit, mask applied)
+   287 on 0.34.0 (T 0.7), ids 9759, 31340    KEPT in 160 of 160 (search starts at the outlier limit, mask applied)
+   287 if the best id were 759               lost in 160 of 160 (search starts at the smallest survivor, mask applied)
+   442, a setting that loses the token       lost in 160 of 160 (search starts at the smallest survivor, mask applied)
+
+3. SAVED SETTINGS THAT KEEP THE TOKEN IN LARGE BATCHES (160 requests), from result.json; `due` = expected number of the token if it is never lost
+   0.33.0, min_p + top_p: kept prompt 411, token 1083, T 0.7, min_p 0.6399; prompt 213, token 13, T 0.7, min_p 0.5853; prompt 287, token 31340, T 0.8, min_p 0.3098 | together due 215.6, came 215
+   0.33.0, min_p + top_p + top_k: kept prompt 120, token 13, T 1.0, min_p 0.4724 | together due 80.0, came 84
+   0.34.0, min_p + top_p + top_k: kept prompt 287, token 31340, T 0.7, min_p 0.2292 | together due 52.6, came 53
+   calculated from equal scores (411, 213, 120: half of 160 each) and 0.5 apart (287): 0.33.0 without top_k 215.8, with top_k 80.0; 0.34.0 52.6
+   min_p of a setting is the root of the product of the last allowed and the next weight. With the last allowed token 0.125 below the best: 411: 0.6399, 213: 0.5853, 120: 0.4724; 287 with 0.5: 0.3098
+   lost settings of nine releases, all batch sizes: 252 with a survivor below id 8192, 0 without
+
+4. FIRST-TOKEN ROWS OF THE SAME PROMPTS IN OTHER SAVED RUNS (mixed traffic on 0.35.0 and 0.26.0): (token id, score below the best); the rows of the kept settings themselves are not saved
+   prompt 120 on 0.26.0: 3 x ((11, 0.0), (13, -0.25), (323, -1.375))
+   prompt 120 on 0.35.0: 3 x ((13, 0.0), (11, 0.0), (323, -1.25))
+   prompt 213 on 0.26.0: 8 x ((16262, 0.0), (13, 0.0), (1091, -0.5))
+   prompt 213 on 0.35.0: 2 x ((16262, 0.0), (13, -0.125), (1091, -0.75))
+   prompt 213 on 0.35.0: 6 x ((16262, 0.0), (13, 0.0), (1091, -0.625))
+   prompt 287 on 0.26.0: 4 x ((9759, 0.0), (31340, -0.5), (8147, -1.438))
+   prompt 287 on 0.26.0: 1 x ((9759, 0.0), (31340, -0.5), (8147, -1.313))
+   prompt 287 on 0.35.0: 1 x ((9759, 0.0), (31340, -0.625), (8147, -1.437))
+   prompt 287 on 0.35.0: 6 x ((9759, 0.0), (31340, -0.5), (8147, -1.375))
+   prompt 411 on 0.26.0: 8 x ((5711, 0.0), (1083, 0.0), (30778, -0.375))
+   prompt 411 on 0.35.0: 7 x ((5711, 0.0), (1083, 0.0), (30778, -0.375))

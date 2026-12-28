@@ -1,0 +1,41 @@
+=== CERT stage=mixed tag=sh35 -> 
+NVIDIA H100 80GB HBM3, 2265 MiB
+##### share 0.1
+vllm 0.35.0: 600,000 tokens or 180 s at each of [150] rows, 24 client processes
+150 rows: judged after 36 s
+
+## About 150 rows: rows reported by the server min 0, median 142.5, max 658; above 64 in 95% of 474 samples; 32.4 s of arrivals, at most 664 requests in flight; counters (with 8 front ends each counts only its own part of a step, so the reported rows are the measure) {'sum': 684225.0, 'bucket': 24594.0, 'count': 26319.0}
+| client | tokens | forbidden or wrong (filter) | first at | sent values ruled out 1,000:1 at | 10,000:1 at | last evidence, log10 | what fits |
+|---|---|---|---|---|---|---|---|
+| greedy | 15,459 | 0  | - | - | - | None | right |
+| greedy, penalties | 6,379 | 0  | - | - | - | None | right |
+| T 0.7, top_p 0.8, top_k 20 | 16,512 | 0  | - | - | - | -0.79 | the values you sent fit |
+| T 1, top_p 0.95 | 6,769 | 0  | - | - | - | -1.12 | the values you sent fit |
+| T 0.2, top_p 0.8 | 8,948 | 17 {'top_p': 17} | 2,058 of its own, 154,174 of all, 13.0 s | 2,217 of its own, 154,333 of all, 13.0 s | 2,217 of its own, 154,333 of all, 13.0 s | -71.24 | ruled out, no tried value fits |
+| T 0.7, min_p 0.05, top_p 0.95 | 4,884 | 0  | - | 221 of its own, 39,583 of all, 5.8 s | 221 of its own, 39,583 of all, 5.8 s | 97.25 | the values you sent are ruled out; what could explain it: the last allowed token is lost, in 90% to 99% of the steps where top_p drops nothing; or the filter itself is wrong |
+| seed, T 0.7, top_p 0.9 | 3,102 | 0  | - | - | - | -0.07 | the values you sent fit |
+ACCUSED at 150 rows: yes, first by 'T 0.7, min_p 0.05, top_p 0.95' after 221 of its own, 39,583 of all, 5.8 s; clients: T 0.2, top_p 0.8, T 0.7, min_p 0.05, top_p 0.95
+asked for log-probabilities: 350 of 3443 requests, 62,053 of 600,190 tokens; 18,524 tokens a second asked for
+
+A right server: 5 groups are watched for ruled-out values, each accused with probability at most 1/1,000 over the whole stream, so at most 0.5% for this run (0.05% at 10,000:1). Forbidden and not-best tokens never come from a right server.
+41 s without the start of the server
+##### share 0.01
+vllm 0.35.0: 2,000,000 tokens or 180 s at each of [150] rows, 24 client processes
+150 rows: judged after 90 s
+
+## About 150 rows: rows reported by the server min 0, median 171, max 721; above 64 in 82% of 1329 samples; 89.1 s of arrivals, at most 727 requests in flight; counters (with 8 front ends each counts only its own part of a step, so the reported rows are the measure) {'sum': 2299500.0, 'bucket': 105706.0, 'count': 110163.0}
+| client | tokens | forbidden or wrong (filter) | first at | sent values ruled out 1,000:1 at | 10,000:1 at | last evidence, log10 | what fits |
+|---|---|---|---|---|---|---|---|
+| greedy | 5,945 | 0  | - | - | - | None | right |
+| greedy, penalties | 1,908 | 0  | - | - | - | None | right |
+| T 0.7, top_p 0.8, top_k 20 | 4,203 | 0  | - | - | - | -0.33 | the values you sent fit |
+| T 1, top_p 0.95 | 2,402 | 0  | - | - | - | -0.61 | the values you sent fit |
+| T 0.2, top_p 0.8 | 2,244 | 5 {'top_p': 5} | 723 of its own, 857,234 of all, 43.4 s | 752 of its own, 857,263 of all, 43.4 s | 752 of its own, 857,263 of all, 43.4 s | -20.99 | ruled out, no tried value fits |
+| T 0.7, min_p 0.05, top_p 0.95 | 1,459 | 0  | - | 382 of its own, 787,098 of all, 39.2 s | 471 of its own, 932,065 of all, 46.0 s | 10.99 | the values you sent are ruled out; what could explain it: the last allowed token is lost, in 40% to 90% of the steps where top_p drops nothing; or the filter itself is wrong |
+| seed, T 0.7, top_p 0.9 | 753 | 0  | - | - | - | -0.22 | the values you sent fit |
+ACCUSED at 150 rows: yes, first by 'T 0.7, min_p 0.05, top_p 0.95' after 382 of its own, 787,098 of all, 39.2 s; clients: T 0.2, top_p 0.8, T 0.7, min_p 0.05, top_p 0.95
+asked for log-probabilities: 117 of 11453 requests, 18,914 of 2,000,125 tokens; 22,448 tokens a second asked for
+
+A right server: 5 groups are watched for ruled-out values, each accused with probability at most 1/1,000 over the whole stream, so at most 0.5% for this run (0.05% at 10,000:1). Forbidden and not-best tokens never come from a right server.
+92 s without the start of the server
+=== done rc=0

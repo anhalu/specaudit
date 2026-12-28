@@ -1,0 +1,53 @@
+Blind test of the joint reading, 25 December 2026. Program frozen at 585bf98e; hidden settings drawn by cert/hidden.sh, printed after the reading.
+
+== Qwen3-0.6B, run 741f48de
+THE HIDDEN SETTINGS (T, top_p, top_k, min_p):
+[[0.8, 1.0, 5, 0.02], [0.2, 0.98, 20, 0.1], [0.4, 0.5, 15, 0.2], [0.7, 0.98, 5, 0.0], [0.1, 0.98, 2, 0.05], [0.2, 0.7, 5, 0.1], [1.0, 0.8, 0, 0.05], [1.4, 0.92, 0, 0.01], [0.992, 0.617, 17, 0.011], [0.955, 0.761, 0, 0.0], [1.037, 0.644, 7, 0.0], [0.369, 0.961, 12, 0.032]]
+ 1 | on the grid | sent [0.8, 1.0, 5, 0.02] | 30000 tokens:     2 of 10530 left | T 0.8 | top_p 0.99/1 | top_k 5 | min_p 0.02 | against close neighbours:     2 of 10530 left | T 0.8 | top_p 0.99/1 | top_k 5 | min_p 0.02
+ 2 | on the grid | sent [0.2, 0.98, 20, 0.1] | 30000 tokens:    30 of 10530 left | T 0.2 | top_p 0.95..1 | top_k none or more than 20, 5..20 | min_p 0.1 | neighbours not tested (more than 12 left)
+ 3 | on the grid | sent [0.4, 0.5, 15, 0.2] | 30000 tokens:    10 of 10530 left | T 0.4 | top_p 0.5 | top_k none or more than 20, 8/10/15/20 | min_p 0.1/0.2 | against close neighbours:    10 of 10530 left | T 0.4 | top_p 0.5 | top_k none or more than 20, 8/10/15/20 | min_p 0.1/0.2
+ 4 | on the grid | sent [0.7, 0.98, 5, 0.0] | 30000 tokens:     1 of 10530 left | T 0.7 | top_p 0.98 | top_k 5 | min_p 0 | against close neighbours:     1 of 10530 left | T 0.7 | top_p 0.98 | top_k 5 | min_p 0
+ 5 | on the grid | sent [0.1, 0.98, 2, 0.05] | 30000 tokens:    70 of 10530 left | T 0.1 | top_p 0.95..1 | top_k none or more than 20, 2..20 | min_p 0/0.01/0.02/0.05 | neighbours not tested (more than 12 left)
+ 6 | on the grid | sent [0.2, 0.7, 5, 0.1] | 30000 tokens:    46 of 10530 left | T 0.2 | top_p 0.7/0.75 | top_k none or more than 20, 3..20 | min_p 0..0.1 | neighbours not tested (more than 12 left)
+ 7 | on the grid | sent [1.0, 0.8, 0, 0.05] | 30000 tokens:     1 of 10530 left | T 1 | top_p 0.8 | top_k none or more than 20 | min_p 0.05 | against close neighbours:     1 of 10530 left | T 1 | top_p 0.8 | top_k none or more than 20 | min_p 0.05
+ 8 | on the grid | sent [1.4, 0.92, 0, 0.01] | 30000 tokens:     4 of 10530 left | T 1.4/1.5 | top_p 0.9/0.92 | top_k none or more than 20 | min_p 0/0.01 | against close neighbours:     4 of 10530 left | T 1.4/1.5 | top_p 0.9/0.92 | top_k none or more than 20 | min_p 0/0.01
+ 9 | between points | sent [0.992, 0.617, 17, 0.011] | 30000 tokens: NO POINT LEFT | neighbours not tested (more than 12 left)
+10 | between points | sent [0.955, 0.761, 0, 0.0] | 30000 tokens: NO POINT LEFT | neighbours not tested (more than 12 left)
+11 | between points | sent [1.037, 0.644, 7, 0.0] | 30000 tokens: NO POINT LEFT | neighbours not tested (more than 12 left)
+12 | between points | sent [0.369, 0.961, 12, 0.032] | 30000 tokens:     5 of 10530 left | T 0.4 | top_p 0.95 | top_k none or more than 20, 8/10/15/20 | min_p 0 | against close neighbours: NO POINT STAYS: the values lie between the points of the grid, or a filter is wrong
+=== done rc=0
+-- is the exact hidden setting among the points left? (settings on the grid)
+ 1 sent (0.8, 1.0, 5, 0.02) at the end KEPT, 2 left, neighbours: KEPT, at most 12 left from 30000 tokens
+ 2 sent (0.2, 0.98, 20, 0.1) at the end KEPT, 30 left
+ 3 sent (0.4, 0.5, 15, 0.2) at the end KEPT, 10 left, neighbours: KEPT, at most 12 left from 30000 tokens
+ 4 sent (0.7, 0.98, 5, 0.0) at the end KEPT, 1 left, neighbours: KEPT, at most 12 left from 30000 tokens
+ 5 sent (0.1, 0.98, 2, 0.05) at the end KEPT, 70 left
+ 6 sent (0.2, 0.7, 5, 0.1) at the end KEPT, 46 left
+ 7 sent (1.0, 0.8, 0, 0.05) at the end KEPT, 1 left, neighbours: KEPT, at most 12 left from 3000 tokens
+ 8 sent (1.4, 0.92, 0, 0.01) at the end KEPT, 4 left, neighbours: KEPT, at most 12 left from 30000 tokens
+
+== GLM-4.7-Flash-FP8, run 5281884f
+THE HIDDEN SETTINGS (T, top_p, top_k, min_p):
+[[1.2, 0.98, 0, 0.02], [0.3, 1.0, 3, 0.01], [1.0, 0.85, 10, 0.1], [1.0, 0.99, 15, 0.0], [0.7, 0.6, 10, 0.01], [1.5, 0.85, 8, 0.2], [0.8, 0.95, 15, 0.1], [1.0, 0.5, 15, 0.1], [0.814, 0.671, 12, 0.0], [0.876, 0.789, 17, 0.0], [0.613, 0.848, 17, 0.062], [1.184, 0.952, 17, 0.129]]
+ 1 | on the grid | sent [1.2, 0.98, 0, 0.02] | 30000 tokens:     1 of 10530 left | T 1.2 | top_p 0.98 | top_k none or more than 20 | min_p 0.02 | against close neighbours:     1 of 10530 left | T 1.2 | top_p 0.98 | top_k none or more than 20 | min_p 0.02
+ 2 | on the grid | sent [0.3, 1.0, 3, 0.01] | 30000 tokens:    20 of 10530 left | T 0.3 | top_p 0.99/1 | top_k none or more than 20, 3..20 | min_p 0/0.01 | neighbours not tested (more than 12 left)
+ 3 | on the grid | sent [1.0, 0.85, 10, 0.1] | 30000 tokens:     4 of 10530 left | T 1 | top_p 0.85 | top_k none or more than 20, 10/15/20 | min_p 0.1 | against close neighbours:     4 of 10530 left | T 1 | top_p 0.85 | top_k none or more than 20, 10/15/20 | min_p 0.1
+ 4 | on the grid | sent [1.0, 0.99, 15, 0.0] | 30000 tokens:     2 of 10530 left | T 1 | top_p 0.99 | top_k 15/20 | min_p 0 | against close neighbours:     2 of 10530 left | T 1 | top_p 0.99 | top_k 15/20 | min_p 0
+ 5 | on the grid | sent [0.7, 0.6, 10, 0.01] | 30000 tokens:     8 of 10530 left | T 0.7 | top_p 0.6 | top_k none or more than 20, 10/15/20 | min_p 0/0.01 | against close neighbours:     8 of 10530 left | T 0.7 | top_p 0.6 | top_k none or more than 20, 10/15/20 | min_p 0/0.01
+ 6 | on the grid | sent [1.5, 0.85, 8, 0.2] | 30000 tokens:     5 of 10530 left | T 1.5 | top_p 0.85 | top_k none or more than 20, 8/10/15/20 | min_p 0.2 | against close neighbours:     5 of 10530 left | T 1.5 | top_p 0.85 | top_k none or more than 20, 8/10/15/20 | min_p 0.2
+ 7 | on the grid | sent [0.8, 0.95, 15, 0.1] | 30000 tokens:    15 of 10530 left | T 0.8 | top_p 0.95..1 | top_k none or more than 20, 15/20 | min_p 0.1 | neighbours not tested (more than 12 left)
+ 8 | on the grid | sent [1.0, 0.5, 15, 0.1] | 30000 tokens:     3 of 10530 left | T 1 | top_p 0.5 | top_k none or more than 20, 15/20 | min_p 0.1 | against close neighbours:     3 of 10530 left | T 1 | top_p 0.5 | top_k none or more than 20, 15/20 | min_p 0.1
+ 9 | between points | sent [0.814, 0.671, 12, 0.0] | 30000 tokens:     8 of 10530 left | T 0.7/0.8 | top_p 0.7/0.75 | top_k none or more than 20, 15/20 | min_p 0/0.01 | against close neighbours: NO POINT STAYS: the values lie between the points of the grid, or a filter is wrong
+10 | between points | sent [0.876, 0.789, 17, 0.0] | 30000 tokens: NO POINT LEFT | neighbours not tested (more than 12 left)
+11 | between points | sent [0.613, 0.848, 17, 0.062] | 30000 tokens:    12 of 10530 left | T 0.5/0.6/0.7/0.8 | top_p 0.8/0.85/0.9 | top_k none or more than 20, 15/20 | min_p 0/0.1 | against close neighbours:     3 of 10530 left | T 0.6 | top_p 0.85 | top_k none or more than 20, 15/20 | min_p 0
+12 | between points | sent [1.184, 0.952, 17, 0.129] | 30000 tokens:    18 of 10530 left | T 1/1.4 | top_p 0.95..1 | top_k none or more than 20, 20 | min_p 0.1/0.2 | neighbours not tested (more than 12 left)
+=== done rc=0
+-- is the exact hidden setting among the points left? (settings on the grid)
+ 1 sent (1.2, 0.98, 0, 0.02) at the end KEPT, 1 left, neighbours: KEPT, at most 12 left from 30000 tokens
+ 2 sent (0.3, 1.0, 3, 0.01) at the end KEPT, 20 left
+ 3 sent (1.0, 0.85, 10, 0.1) at the end KEPT, 4 left, neighbours: KEPT, at most 12 left from 30000 tokens
+ 4 sent (1.0, 0.99, 15, 0.0) at the end KEPT, 2 left, neighbours: KEPT, at most 12 left from 30000 tokens
+ 5 sent (0.7, 0.6, 10, 0.01) at the end KEPT, 8 left, neighbours: KEPT, at most 12 left from 30000 tokens
+ 6 sent (1.5, 0.85, 8, 0.2) at the end KEPT, 5 left, neighbours: KEPT, at most 12 left from 30000 tokens
+ 7 sent (0.8, 0.95, 15, 0.1) at the end KEPT, 15 left
+ 8 sent (1.0, 0.5, 15, 0.1) at the end KEPT, 3 left, neighbours: KEPT, at most 12 left from 3000 tokens

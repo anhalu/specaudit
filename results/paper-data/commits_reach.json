@@ -1,0 +1,911 @@
+[
+ {
+  "sha": "16908e132e10f75af93049e865130f8987573f5d",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "yes",
+  "case": "Every sampled token on the native Gumbel path: noise is now -log(-log1p(-u)) instead of -log(-log(u)).",
+  "claim": "fix",
+  "why": "The noise formula for the default FP32 Gumbel draw changes for the same seed and position."
+ },
+ {
+  "sha": "7df3d7dada840c68b85b26b79de7f59f676d58e3",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "The listed files are the old runner's sampler and penalties, and only the source of the pin-memory flag changes; the same commit also pins host copies in the new runner's buffer_utils.py."
+ },
+ {
+  "sha": "183a430c137db3d5cd0b9025b816f26ee87328e7",
+  "reach": "yes",
+  "path": [
+   "scores"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "The bias kernel's min_tokens comparison changes and is evaluated for logit_bias requests, but it only matters when min_tokens is set."
+ },
+ {
+  "sha": "a46f3eb232b8a74bab0aab02b6a070ebf337125f",
+  "reach": "no",
+  "path": [
+   "scores"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "The added barriers sit inside the allowed_token_ids branch, which these requests never enter."
+ },
+ {
+  "sha": "3c43237233a8f753a0ed24d95c0978b09f009d29",
+  "reach": "yes",
+  "path": [
+   "scores",
+   "filter-triton",
+   "draw",
+   "logprobs"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "Row offsets become int64; an int32 overflow needs about 14,000 rows at a 152k vocabulary, far above 256."
+ },
+ {
+  "sha": "b6caeb5a0966103c6df22f019270d66233e1b687",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "The clamp on the uniform draw moves into a helper with the same arithmetic; the real change is in the rejection sampler."
+ },
+ {
+  "sha": "3cecee40f34cec995b4705b7ec928e8ce3327f97",
+  "reach": "yes",
+  "path": [
+   "draw",
+   "state"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "Loads are masked for negative request indices, which occur only in padded speculative-decoding batches."
+ },
+ {
+  "sha": "f5a8d73377d0f0a4e00cba172f9fbd0d50471b07",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "gumbel_sample now calls contiguous() on index and position tensors that are already contiguous on the main path."
+ },
+ {
+  "sha": "32e632dfeb0860d11332754e641035ddd755f89f",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "Only the old runner's thinking-budget handling changes."
+ },
+ {
+  "sha": "41ea2dd44a3a20c46ebeb985de0022c7673fb953",
+  "reach": "yes",
+  "path": [
+   "logprobs"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "The logprob function is renamed and gains a logits mode; the processed_logprobs branch computes the same values, and only prompt log-probabilities change."
+ },
+ {
+  "sha": "425c4eafb064f3804538a93584ec07c196d14cf9",
+  "reach": "yes",
+  "path": [
+   "scores",
+   "filter-triton",
+   "filter-flashinfer"
+  ],
+  "may_change_answers": "yes",
+  "case": "Bias, penalties, temperature and min-p results are now stored in BF16, not FP32, before filtering and drawing.",
+  "claim": "none",
+  "why": "The FP32 copy of the logits is removed, so in-place score changes are rounded to the model dtype."
+ },
+ {
+  "sha": "1134545b6f0064e5fa1459455d18b05d8ffaae1f",
+  "reach": "yes",
+  "path": [
+   "scores",
+   "filter-triton",
+   "filter-flashinfer"
+  ],
+  "may_change_answers": "yes",
+  "case": "Bias, penalties, temperature and min-p results are stored in FP32 again instead of BF16.",
+  "claim": "none",
+  "why": "This reverts 425c4eafb and restores the FP32 copy of the logits."
+ },
+ {
+  "sha": "ac36a7a1e7eb8f03f9ec2b6bf643f1002b205794",
+  "reach": "yes",
+  "path": [
+   "filter-flashinfer",
+   "logprobs"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "The sampler's mode checks use a shared constant with the same two values; the chunking is only in the rejection sampler."
+ },
+ {
+  "sha": "d2ca3002d93314a08bbddf9c6eb6ee78b1343407",
+  "reach": "yes",
+  "path": [
+   "scores",
+   "logprobs"
+  ],
+  "may_change_answers": "only rare cases",
+  "case": "Processed log-probabilities when no request in the batch needs processing: computed from BF16, so last digits or tied top ids.",
+  "claim": "none",
+  "why": "Such batches skip the FP32 copy; the draw still converts to FP32, but topk and the log-softmax now read BF16."
+ },
+ {
+  "sha": "4f1da84eb55db17a20227e22db59dd0082ac18a0",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "Only the ROCm branch of the old runner's sampler class changes."
+ },
+ {
+  "sha": "81bc196913653c9e06b957e39a606002a09db171",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "The draft-logits store moves before temperature in the shared draw kernel; the main path has no cache and applies temperature earlier."
+ },
+ {
+  "sha": "72c0d6765793e4c7242c3586274af3e1a8aca170",
+  "reach": "yes",
+  "path": [
+   "scores"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "A thinking-budget step is added to the pipeline and returns early when no request uses it."
+ },
+ {
+  "sha": "405bc86768d1267f05dd2d4139048eb30a84b6cb",
+  "reach": "yes",
+  "path": [
+   "filter-triton"
+  ],
+  "may_change_answers": "only rare cases",
+  "case": "Top-k/top-p filter sums with 8 warps instead of 4: rounding can move a token at the nucleus boundary.",
+  "claim": "none",
+  "why": "Only the warp count changes, which can change the order of floating-point sums in the filter kernel."
+ },
+ {
+  "sha": "50ba4bc6b2cacd70c4711a1904dd7ad9740a578b",
+  "reach": "yes",
+  "path": [
+   "filter-flashinfer"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "A return_sampling_mask flag is added and is off by default."
+ },
+ {
+  "sha": "615d4cfadeb3d5ea1df248eb59aa128af5dbd441",
+  "reach": "yes",
+  "path": [
+   "filter-triton"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "Creation of the lookup tables is wrapped in a context manager used for CI checks; the values are the same."
+ },
+ {
+  "sha": "6664d397bf091cb9371cba481d4efb8233436fe6",
+  "reach": "yes",
+  "path": [
+   "state"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "The needs-processing test is computed once when a request is added instead of at each step, with the same conditions."
+ },
+ {
+  "sha": "cba06764d7a9da41e6f535d6355c13f725574f07",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "The compile backend changes for a helper that only the CPU sampler of the old runner calls."
+ },
+ {
+  "sha": "d4f4d3f40fc5350a71777fcb0e5eb8a57bda631f",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "An extra stride argument reaches the draw kernel but is used only for the draft-logits cache."
+ },
+ {
+  "sha": "a1c5b1fd9f6ef06a4fa236b7d48350115e5688b9",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "Trace-replay hooks are added behind a flag that is off by default."
+ },
+ {
+  "sha": "2f41c894e320a07a46a360ee72149dd84d6f4bec",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "The changed condition is in the CPU sampler of the old runner."
+ },
+ {
+  "sha": "b389ac29465b33f9e9c534df221ea3c129e9793f",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "The noise and argmax code moves into a shared function with the same arithmetic."
+ },
+ {
+  "sha": "d154d90d6c4bcf26a0c78ac4f3e43621c14333ba",
+  "reach": "yes",
+  "path": [
+   "logprobs"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "The logprob size computation moves into a helper with the same result; sharded sampling is off on one GPU."
+ },
+ {
+  "sha": "fe755c88995ad468882517b6c4bdd60138d46a3a",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "The draw kernel gains an IS_DRAFTING switch, which is false on the main path, so the noise is unchanged."
+ },
+ {
+  "sha": "39e276eaeb9daed06a180f6a8d187bbb8790e97b",
+  "reach": "yes",
+  "path": [
+   "scores",
+   "state"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "The bias kernel gains a restore path that only structured output with min_tokens turns on."
+ },
+ {
+  "sha": "bf95f58d10891293aa6fde4e21f184d12ec0ba34",
+  "reach": "yes",
+  "path": [
+   "filter-triton"
+  ],
+  "may_change_answers": "yes",
+  "case": "Native path: batches below 8 leave the PyTorch sort (ties); top-p-only rows use a new kernel.",
+  "claim": "none",
+  "why": "Small batches move from the sort, which keeps all ties at the k-th value, to Triton, and top-p-only rows get a new five-round search."
+ },
+ {
+  "sha": "560ef78bfe734ea894f8a866e50406574021b9f5",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "The change is inside the return_sampling_mask branch, which is off."
+ },
+ {
+  "sha": "ea40bb9e905f8d552281dd1ec074f91865a0a242",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "The draw step moves into its own method with the same code; watermarking is off."
+ },
+ {
+  "sha": "aed894c190aa3db74c502d521b3bc3935ad85de1",
+  "reach": "yes",
+  "path": [
+   "filter-triton"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "Kernel launches go through a new dispatcher with the same block sizes, warps and split counts; the rest is warm-up."
+ },
+ {
+  "sha": "2671fedfc7ae604761990603fc736c0c4f21de57",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "Only a warm-up registration call is removed."
+ },
+ {
+  "sha": "18553c5c9ff02acb84bd0f8698e90609e1aec2e9",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "yes",
+  "case": "Every sampled token on the native Gumbel path: the random generator changes from Philox to Murmur3.",
+  "claim": "none",
+  "why": "The same seed and position now give different noise."
+ },
+ {
+  "sha": "8c1557a79c539ffe82d004d2a0c8d7b5e71159ce",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "Only docstrings and blank lines change."
+ },
+ {
+  "sha": "651a88c09ac6cbb13c5dd36f2fdbe61a2c68eeef",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "Only a docstring changes."
+ },
+ {
+  "sha": "2e50824766ead3e30f53cba711e8c7ffb2bb6b2b",
+  "reach": "yes",
+  "path": [
+   "filter-flashinfer"
+  ],
+  "may_change_answers": "only rare cases",
+  "case": "Only a GPU/CUDA toolkit pair that FlashInfer cannot compile for: native sampling replaces a parent that fails at startup.",
+  "claim": "fix",
+  "why": "The default check for the fused sampler gains a compile test, which passes on a normal installation."
+ },
+ {
+  "sha": "6af44e2887e3dbfb1c59807d1315af88f232df11",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "Two module constants lose their no-Triton fallback; only drafting and rejection sampling use them, with the same values on a GPU."
+ },
+ {
+  "sha": "5302d1fe40e6969b854e0ab288d34825653767c6",
+  "reach": "yes",
+  "path": [
+   "scores",
+   "state"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "The built-in score steps become a list of processors in the same order; the greedy shortcut is safe because greedy requests already reset top-k, top-p and min-p."
+ },
+ {
+  "sha": "6654bcbfca86a8c17c8a377f6813c7a86e64cd6d",
+  "reach": "yes",
+  "path": [
+   "filter-flashinfer"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "The fused-sampler decision is rewritten to include XPU; on CUDA it gives the same result."
+ },
+ {
+  "sha": "e4340e41c9a32b2247cc2442b35aa91b081c424f",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "Only the XPU branch of the old runner's sampler class changes."
+ },
+ {
+  "sha": "fae5cbfc8b7e957c891ad88881969f3a41de065e",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "same",
+  "why": "An unused random helper is deleted."
+ },
+ {
+  "sha": "44bf011f447b15ae762dbbf4d9dba2752be1ca8b",
+  "reach": "yes",
+  "path": [
+   "filter-flashinfer"
+  ],
+  "may_change_answers": "only rare cases",
+  "case": "Only a GPU or MIG slice with 16 or fewer SMs: the native sampler replaces FlashInfer.",
+  "claim": "none",
+  "why": "The support check gains an SM test and FlashInfer goes to 0.7.0, whose sampling.py, sampling.cuh and sampling.cu are identical to 0.6.18.post1."
+ },
+ {
+  "sha": "1ee7f78e806b5e9b7476c74edf453b58fe108157",
+  "reach": "yes",
+  "path": [
+   "filter-triton"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "Triton stops specializing two integer arguments on alignment; the floating-point work is the same."
+ },
+ {
+  "sha": "583637f126a5f5193952a81ca9e0630ae9fc9986",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "Only the CPU sampler and the old runner's greedy function change."
+ },
+ {
+  "sha": "0f8b398158f01fb3ea0e81b5adc93338fdf3db9c",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "A cache-source argument is added to the draw kernel and is used only with a draft-logits cache."
+ },
+ {
+  "sha": "70be6aae19587a251987c405b5bdf2d540da5991",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "The change is inside the return_sampling_mask branch, which is off."
+ },
+ {
+  "sha": "fd0216d3b598501e28041d84ed0b7dd16453aac6",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "Only a docstring of the CPU sampler changes in the listed file."
+ },
+ {
+  "sha": "ed7ae705a1f366c2008964af562a7543e91d934e",
+  "reach": "yes",
+  "path": [
+   "scores",
+   "state"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "The index list for new penalty requests becomes int64; an overflow needs about 14,000 request rows."
+ },
+ {
+  "sha": "148426693823ec8fa27c353a1f8b5b9f7d402d8c",
+  "reach": "yes",
+  "path": [
+   "filter-triton"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "The cutoff search is skipped when at most k logits are finite; the parent already ignored its result in that case."
+ },
+ {
+  "sha": "9edcc7fa7ec858e13d4dc10ed968b741e2c95d6a",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "The seed is mixed with the step only when a draft-logits cache is present, which the main path never has."
+ },
+ {
+  "sha": "e711723352670e811b0e904300d771471e28930d",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "Only ROCm branches and the old runner's sampler change."
+ },
+ {
+  "sha": "8e25bbca19f0605b347e103dde4bf5355d049e72",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "same",
+  "why": "A helper without remaining callers is deleted."
+ },
+ {
+  "sha": "ce49c47cbb241b59a32ef110079a5261dbd08e49",
+  "reach": "yes",
+  "path": [
+   "filter-triton"
+  ],
+  "may_change_answers": "only rare cases",
+  "case": "Top-p-only rows, native path, batch 5 to 64: equal logits at the nucleus boundary in several 8192-token blocks.",
+  "claim": "fix",
+  "why": "The count of kept ties was reset for each block, so the parent could keep too many tied tokens."
+ },
+ {
+  "sha": "7b6310c109135b1b4aba42ed363697987380fd10",
+  "reach": "yes",
+  "path": [
+   "filter-triton",
+   "state"
+  ],
+  "may_change_answers": "only rare cases",
+  "case": "Top-p-only rows, native path, batch about 9 to 64: more slices, so rounding can move a boundary token.",
+  "claim": "none",
+  "why": "The number of slices per row changes for larger batches, which regroups the floating-point sums."
+ },
+ {
+  "sha": "852989f580820849113d67d13fd8053e279d0444",
+  "reach": "yes",
+  "path": [
+   "filter-triton"
+  ],
+  "may_change_answers": "only rare cases",
+  "case": "Top-p-only rows, native path, batch up to 64: a token at the nucleus boundary, or huge logits.",
+  "claim": "fix",
+  "why": "The mask is now applied in probability space instead of through a rounded logit pivot."
+ },
+ {
+  "sha": "6ab6bff1b6c7170a2d48360a00111abfe1d768fe",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "Only ROCm fallbacks in the old runner's sampler class change."
+ },
+ {
+  "sha": "e6e41634242b7ccd18d57cf0df87f753a2c9d1ab",
+  "reach": "yes",
+  "path": [
+   "scores"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "The penalties block size becomes a module constant with the same value on a GPU."
+ },
+ {
+  "sha": "26cbb47d48e6b1de8ab2b4bc1c839821ffcfd56b",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "Sharding arguments are added to the draw kernel and affect only the draft-logits cache."
+ },
+ {
+  "sha": "c325754771a123330e55928094c8049d7b997db2",
+  "reach": "yes",
+  "path": [
+   "filter-flashinfer"
+  ],
+  "may_change_answers": "only rare cases",
+  "case": "Only when flashinfer-cubin and nvcc or ninja are missing: the native sampler replaces FlashInfer.",
+  "claim": "fix",
+  "why": "The support check now also calls has_flashinfer(), which is true on a complete installation."
+ },
+ {
+  "sha": "8d3f6f7e788a3bcbd73cae851e7717d222eb8bb9",
+  "reach": "yes",
+  "path": [
+   "scores"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "Parentheses are added to a chain of `or` with the same meaning."
+ },
+ {
+  "sha": "66875d3127534183b5ea723964fc7ec388e89722",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "same",
+  "why": "The row lookup of the draft-logits cache changes; the main path has no cache."
+ },
+ {
+  "sha": "e8ec12c5edc3e14598bb122237d2798a3d4f3fa0",
+  "reach": "yes",
+  "path": [
+   "logprobs"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "An optional argument that the main path left at its default is removed."
+ },
+ {
+  "sha": "a512f0e7276d09d35073e91ed34e18f143204d89",
+  "reach": "yes",
+  "path": [
+   "state"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "A second flag is recorded when a request is added; the needs-processing flag keeps the same value."
+ },
+ {
+  "sha": "339017c3ed682fd04e59423b09b1efb171b14f24",
+  "reach": "yes",
+  "path": [
+   "draw"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "A Triton kernel replaces argmax and gather over the blocks and keeps the first maximum and first NaN, as torch.argmax does."
+ },
+ {
+  "sha": "aac1b2a4f36e742c1f55bcb34ca9aaa5e6e02592",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "In the listed files only old-runner code, imports and docstrings go; dense Qwen3 already used the new runner by default."
+ },
+ {
+  "sha": "9b9bd049a73617e996d06cf35e6baf2a29ed03ae",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "Only docstrings change."
+ },
+ {
+  "sha": "5a803779c39d6f71d4534aebf8715d2b423d3eef",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "Only a warm-up condition for CPU changes."
+ },
+ {
+  "sha": "cc5dafc1362cca0e5117fc07b5dcaf905f9abbff",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "The new branch comes after the Triton return and is for CPU only."
+ },
+ {
+  "sha": "bb77062e331c2bc3c09d2de357df2cc94b64f141",
+  "reach": "yes",
+  "path": [
+   "scores",
+   "filter-triton"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "Block sizes and warps move into heuristics with the same GPU values."
+ },
+ {
+  "sha": "9792639fe1c5dd5f98f58e113913d82a7dc631a1",
+  "reach": "yes",
+  "path": [
+   "filter-triton"
+  ],
+  "may_change_answers": "yes",
+  "case": "Native path with top-k or top-p: ties at the cut and tokens at the nucleus boundary follow new exact rules.",
+  "claim": "none",
+  "why": "The whole filter kernel is replaced: exactly k logits, ties by lowest index, then the smallest prefix whose mass reaches p."
+ },
+ {
+  "sha": "e07cf4be9f4f1954597f6ec854f293f73e172d3a",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "In the listed file only a type-ignore comment is removed."
+ },
+ {
+  "sha": "ea1e6f65f2fec8acafa150f4bea697fbee75bb61",
+  "reach": "yes",
+  "path": [
+   "state"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "A draft temperature is stored only when a speculative config sets a scale."
+ },
+ {
+  "sha": "a02fdf5667ebe34a6f1ae3886fee2a7e573cb8b7",
+  "reach": "no",
+  "path": [
+   "none"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "feature",
+  "why": "The change is in the CPU branch after the Triton return."
+ },
+ {
+  "sha": "42a82be1d783f37921c9f0101e0479314fb930df",
+  "reach": "yes",
+  "path": [
+   "scores",
+   "filter-triton",
+   "logprobs"
+  ],
+  "may_change_answers": "only rare cases",
+  "case": "One-row batch whose row stride is padded beyond the vocabulary: kernels specialize differently, so only rounding changes.",
+  "claim": "fix",
+  "why": "The FP32 copy is now always contiguous; for other shapes it already was."
+ },
+ {
+  "sha": "8b85e1f91e2064f83817a810466a449befc03ee9",
+  "reach": "yes",
+  "path": [
+   "logprobs"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "The new conversion runs only with VLLM_BATCH_INVARIANT, which is off by default."
+ },
+ {
+  "sha": "93388318064e391a4a815e9fe376ff4aa389b0e7",
+  "reach": "yes",
+  "path": [
+   "logprobs"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "The early return is reordered and behaves the same without VLLM_BATCH_INVARIANT."
+ },
+ {
+  "sha": "a38bef81d6f4f0bc4f48c3567f6db8e6fab2b7bf",
+  "reach": "yes",
+  "path": [
+   "state"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "none",
+  "why": "The sampled-token count uses the constant 1 instead of a tensor filled with ones."
+ },
+ {
+  "sha": "6f42d974cfd3df2871dcdf549a601b6a6a03d782",
+  "reach": "yes",
+  "path": [
+   "logprobs"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "fix",
+  "why": "The VLLM_BATCH_INVARIANT branch is removed; the default path is unchanged."
+ },
+ {
+  "sha": "28813522cd95f1b49abcffa2d9a47616b507893e",
+  "reach": "yes",
+  "path": [
+   "filter-triton",
+   "filter-flashinfer"
+  ],
+  "may_change_answers": "no",
+  "case": "",
+  "claim": "same",
+  "why": "Files move and the CPU branch is tested first; on CUDA the same Triton and FlashInfer functions run."
+ }
+]

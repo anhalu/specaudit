@@ -1,0 +1,313 @@
+label,group,way,verdict,reason,what,evidence,gpu_seconds,cpu_seconds,starts,start_seconds
+AT,plain,1.3.2,not accused,,,,56.0,0.0,1,36
+AT,plain,"1.3.2, draws alone",not accused,,,draws,56.0,0.0,1,36
+AT,plain,"1.3.2, rows alone",not accused,,,rows,56.0,0.0,1,36
+AT,plain,"1.3.2, text alone",not accused,,,text,56.0,0.0,1,36
+AT,plain,"after the filters, counts",not accused,,,,38.4,0.0,1,40
+AT,plain,"after the filters, either",not accused,,,,65.5,0.0,1,40
+AT,plain,"after the filters, kept tokens",not accused,,,,27.1,0.0,1,40
+AT,plain,direct call of the sampler,not accused,,,,14.0,0.0,0,0
+AT,plain,old build against new,not accused,,,,113.0,29.6,2,74
+AT,plain,"plain script, as written, one run",not accused,,,,107.6,0.0,1,36
+AT,plain,"plain script, repaired, own filter, three runs",not accused,,,,348.5,0.0,1,36
+AT,plain,server's log,not accused,,,,28.4,0.1,1,40
+AT,plain,test in the process,not accused,,,,0.0,10.0,0,0
+DD,plain,1.3.2,not accused,,,,55.2,0.0,1,37
+DD,plain,"1.3.2, draws alone",not accused,,,draws,55.2,0.0,1,37
+DD,plain,"1.3.2, rows alone",not accused,,,rows,55.2,0.0,1,37
+DD,plain,"1.3.2, text alone",not accused,,,text,55.2,0.0,1,37
+DD,plain,"after the filters, counts",not accused,,,,36.1,0.0,1,36
+DD,plain,"after the filters, either",accused,,,,60.9,0.0,1,36
+DD,plain,"after the filters, kept tokens",accused,,"chat, min_tokens, differs, alone; completions, min_tokens, differs, late",,24.8,0.0,1,36
+DD,plain,direct call of the sampler,not accused,,,,16.4,0.0,0,0
+DD,plain,old build against new,not accused,,,,112.7,31.8,2,79
+DD,plain,"plain script, as written, one run",accused,,batch seed,,106.6,0.0,1,37
+DD,plain,"plain script, repaired, own filter, three runs",not accused,,,,347.7,0.0,1,37
+DD,plain,server's log,not accused,,,,26.3,0.1,1,36
+DD,plain,test in the process,not accused,,,,0.0,9.6,0,0
+DV,plain,1.3.2,not accused,,,,60.2,0.0,1,37
+DV,plain,"1.3.2, draws alone",not accused,,,draws,60.2,0.0,1,37
+DV,plain,"1.3.2, rows alone",not accused,,,rows,60.2,0.0,1,37
+DV,plain,"1.3.2, text alone",not accused,,,text,60.2,0.0,1,37
+DV,plain,"after the filters, counts",not accused,,,,36.8,0.0,1,37
+DV,plain,"after the filters, either",accused,,,,61.6,0.0,1,37
+DV,plain,"after the filters, kept tokens",accused,,"batch, logit_bias, request, alone",,24.8,0.0,1,37
+DV,plain,direct call of the sampler,not accused,,,,15.4,0.0,0,0
+DV,plain,old build against new,not accused,,,,118.0,31.7,2,75
+DV,plain,"plain script, as written, one run",not accused,,,,105.6,0.0,1,37
+DV,plain,"plain script, repaired, own filter, three runs",not accused,,,,342.2,0.0,1,37
+DV,plain,server's log,not accused,,,,25.7,0.1,1,37
+DV,plain,test in the process,not accused,,,,0.0,10.3,0,0
+FM,plain,1.3.2,accused,,min_p [both]; top_p [both]; temperature [both]; repetition_penalty [both]; allowed_token_ids [rows]; frequency_penalty [rows]; bad_words [rows]; the values together [text],text+rows,68.2,0.0,1,43
+FM,plain,"1.3.2, draws alone",not accused,,,draws,68.2,0.0,1,43
+FM,plain,"1.3.2, rows alone",accused,,,rows,68.2,0.0,1,43
+FM,plain,"1.3.2, text alone",accused,,,text,68.2,0.0,1,43
+FM,plain,"after the filters, counts",not accused,,,,37.8,0.0,1,36
+FM,plain,"after the filters, either",accused,,,,64.1,0.0,1,36
+FM,plain,"after the filters, kept tokens",accused,,"batch, temperature, differs, late; batch, top_p, default, end; batch, top_k, differs, end; batch, temperature, differs, late; batch, top_k, differs, end; batch, allowed_token_ids, differs, early",,26.3,0.0,1,36
+FM,plain,direct call of the sampler,not accused,,,,14.0,0.0,0,0
+FM,plain,old build against new,accused,,"batch, values other than the default; greedy: batch, values other than the default; greedy: batch",,126.3,31.6,2,85
+FM,plain,"plain script, as written, one run",accused,,batch all defaults; batch min_p; batch repetition_penalty; batch temperature; batch top_p,,106.5,0.0,1,43
+FM,plain,"plain script, repaired, own filter, three runs",accused,,batch all defaults; batch min_p; batch repetition_penalty; batch temperature; batch top_p,,345.3,0.0,1,43
+FM,plain,server's log,accused,,batch min_p; batch repetition_penalty; batch temperature; batch top_p,,27.3,0.1,1,36
+FM,plain,test in the process,accused,,batch: temperature; batch: top_p; batch: min_p; batch: repetition_penalty,,0.0,10.1,0,0
+JH,drafter,1.3.2,not accused,,,,95.2,0.0,1,65
+JH,drafter,"1.3.2, draws alone",not accused,,,draws,95.2,0.0,1,65
+JH,drafter,"1.3.2, rows alone",not accused,,,rows,95.2,0.0,1,65
+JH,drafter,"1.3.2, text alone",not accused,,,text,95.2,0.0,1,65
+JH,drafter,"after the filters, counts",not accused,,,,61.6,0.0,1,47
+JH,drafter,"after the filters, either",not accused,,,,96.4,0.0,1,47
+JH,drafter,"after the filters, kept tokens",not accused,,,,34.8,0.0,1,47
+JH,drafter,direct call of the sampler,not accused,,,,12.8,0.0,0,0
+JH,drafter,old build against new,not accused,,,,187.9,32.7,2,111
+JH,drafter,"plain script, as written, one run",accused,,batch seed; batch temperature; chat seed,,538.2,0.0,1,65
+JH,drafter,"plain script, repaired, own filter, three runs",not accused,,,,1746.2,0.0,1,65
+JH,drafter,server's log,not accused,,,,48.4,0.1,1,47
+JH,drafter,test in the process,not accused,,,,0.0,9.0,0,0
+MK,plain,1.3.2,accused,,presence_penalty [both]; frequency_penalty [both]; logit_bias [rows],text+rows,60.8,0.0,1,37
+MK,plain,"1.3.2, draws alone",not accused,,,draws,60.8,0.0,1,37
+MK,plain,"1.3.2, rows alone",accused,,,rows,60.8,0.0,1,37
+MK,plain,"1.3.2, text alone",accused,,,text,60.8,0.0,1,37
+MK,plain,"after the filters, counts",not accused,,,,36.4,0.0,1,37
+MK,plain,"after the filters, either",accused,,,,62.8,0.0,1,37
+MK,plain,"after the filters, kept tokens",accused,,"batch, allowed_token_ids, differs, early; batch, top_p, differs, late; batch, temperature, differs, late; batch, top_k, differs, end; batch, allowed_token_ids, differs, early",,26.4,0.0,1,37
+MK,plain,direct call of the sampler,not accused,,,,15.2,0.0,0,0
+MK,plain,old build against new,accused,,"batch, values other than the default; beam search, 1 beams: all endpoints; beam search, 1 beams: all endpoints; beam search, 1 beams: all endpoints",,115.7,24.3,2,77
+MK,plain,"plain script, as written, one run",accused,,batch all defaults; batch frequency_penalty; batch presence_penalty,,106.3,0.0,1,37
+MK,plain,"plain script, repaired, own filter, three runs",accused,,batch all defaults; batch frequency_penalty; batch presence_penalty,,344.1,0.0,1,37
+MK,plain,server's log,accused,,batch frequency_penalty; batch presence_penalty,,25.3,0.1,1,37
+MK,plain,test in the process,accused,,batch: presence_penalty; batch: frequency_penalty,,0.0,8.8,0,0
+NL,drafter,1.3.2,not accused,,,,98.1,0.0,1,50
+NL,drafter,"1.3.2, draws alone",not accused,,,draws,98.1,0.0,1,50
+NL,drafter,"1.3.2, rows alone",not accused,,,rows,98.1,0.0,1,50
+NL,drafter,"1.3.2, text alone",not accused,,,text,98.1,0.0,1,50
+NL,drafter,"after the filters, counts",not accused,,,,61.0,0.0,1,48
+NL,drafter,"after the filters, either",accused,,,,92.9,0.0,1,48
+NL,drafter,"after the filters, kept tokens",accused,,"completions, allowed_token_ids, request, late",,31.9,0.0,1,48
+NL,drafter,direct call of the sampler,not accused,,,,14.7,0.0,0,0
+NL,drafter,old build against new,accused,,"chat, presence_penalty and frequency_penalty; completions, neighbours end; chat, neighbours late; seed: all endpoints",,193.9,31.1,2,99
+NL,drafter,"plain script, as written, one run",accused,,batch seed; chat seed,,611.4,0.0,1,50
+NL,drafter,"plain script, repaired, own filter, three runs",not accused,,,,1941.5,0.0,1,50
+NL,drafter,server's log,not accused,,,,45.7,0.1,1,48
+NL,drafter,test in the process,not accused,,,,0.0,10.5,0,0
+OK,drafter,1.3.2,not accused,,,,88.6,0.0,1,55
+OK,drafter,"1.3.2, draws alone",not accused,,,draws,88.6,0.0,1,55
+OK,drafter,"1.3.2, rows alone",not accused,,,rows,88.6,0.0,1,55
+OK,drafter,"1.3.2, text alone",not accused,,,text,88.6,0.0,1,55
+OK,drafter,"after the filters, counts",not accused,,,,63.7,0.0,1,46
+OK,drafter,"after the filters, either",not accused,,,,97.3,0.0,1,46
+OK,drafter,"after the filters, kept tokens",not accused,,,,33.6,0.0,1,46
+OK,drafter,direct call of the sampler,not accused,,,,12.8,0.0,0,0
+OK,drafter,old build against new,not accused,,,,184.0,31.3,2,103
+OK,drafter,"plain script, as written, one run",accused,,batch seed; chat seed,,535.0,0.0,1,55
+OK,drafter,"plain script, repaired, own filter, three runs",not accused,,,,1783.1,0.0,1,55
+OK,drafter,server's log,not accused,,,,47.8,0.1,1,46
+OK,drafter,test in the process,not accused,,,,0.0,8.8,0,0
+OR,plain,1.3.2,not accused,,,,55.2,0.0,1,40
+OR,plain,"1.3.2, draws alone",not accused,,,draws,55.2,0.0,1,40
+OR,plain,"1.3.2, rows alone",not accused,,,rows,55.2,0.0,1,40
+OR,plain,"1.3.2, text alone",not accused,,,text,55.2,0.0,1,40
+OR,plain,"after the filters, counts",not accused,,,,35.5,0.0,1,36
+OR,plain,"after the filters, either",accused,,,,62.3,0.0,1,36
+OR,plain,"after the filters, kept tokens",accused,,"batch, logit_bias, request, alone",,26.8,0.0,1,36
+OR,plain,direct call of the sampler,not accused,,,,14.9,0.0,0,0
+OR,plain,old build against new,not accused,,,,111.3,25.4,2,79
+OR,plain,"plain script, as written, one run",accused,,chat seed,,107.0,0.0,1,40
+OR,plain,"plain script, repaired, own filter, three runs",not accused,,,,348.1,0.0,1,40
+OR,plain,server's log,not accused,,,,28.5,0.1,1,36
+OR,plain,test in the process,not accused,,,,0.0,9.4,0,0
+OV,drafter,1.3.2,accused,,the random draws [both]; top_k [rows]; min_p [rows]; top_p [rows]; temperature [rows]; presence_penalty [rows]; frequency_penalty [rows]; logit_bias [rows]; min_tokens [rows]; repetition_penalty [rows]; bad_words [rows]; allowed_token_ids [rows]; n [rows],text+rows+draws,107.8,0.0,1,47
+OV,drafter,"1.3.2, draws alone",accused,,,draws,107.8,0.0,1,47
+OV,drafter,"1.3.2, rows alone",accused,,,rows,107.8,0.0,1,47
+OV,drafter,"1.3.2, text alone",accused,,,text,107.8,0.0,1,47
+OV,drafter,"after the filters, counts",accused,,"batch, temperature, differs, late: token 5577 is allowed, but never came; completions, logit_bias, request, end: token 55277 is allowed, but never came; chat, frequency_penalty, differs, alone: token 1053 is allowed, but never came",,70.9,0.0,1,48
+OV,drafter,"after the filters, either",accused,,,,106.2,0.0,1,48
+OV,drafter,"after the filters, kept tokens",accused,,"batch, temperature, differs, late; chat, frequency_penalty, differs, alone; completions, presence_penalty, differs, early",,35.3,0.0,1,48
+OV,drafter,direct call of the sampler,not accused,,,,13.8,0.0,0,0
+OV,drafter,old build against new,accused,,all endpoints; completions; chat; batch,,204.0,32.5,2,98
+OV,drafter,"plain script, as written, one run",accused,,batch all defaults; batch logit_bias; chat logit_bias; completions logit_bias; responses logit_bias,,496.4,0.0,1,47
+OV,drafter,"plain script, repaired, own filter, three runs",accused,,batch logit_bias; chat logit_bias; completions logit_bias; responses logit_bias,,1635.3,0.0,1,47
+OV,drafter,server's log,not accused,,,,51.0,0.1,1,48
+OV,drafter,test in the process,not accused,,,,0.0,9.8,0,0
+QF,drafter,1.3.2,not accused,,,,95.6,0.0,1,46
+QF,drafter,"1.3.2, draws alone",not accused,,,draws,95.6,0.0,1,46
+QF,drafter,"1.3.2, rows alone",not accused,,,rows,95.6,0.0,1,46
+QF,drafter,"1.3.2, text alone",not accused,,,text,95.6,0.0,1,46
+QF,drafter,"after the filters, counts",not accused,,,,63.0,0.0,1,48
+QF,drafter,"after the filters, either",not accused,,,,97.0,0.0,1,48
+QF,drafter,"after the filters, kept tokens",not accused,,,,34.0,0.0,1,48
+QF,drafter,direct call of the sampler,not accused,,,,14.6,0.0,0,0
+QF,drafter,old build against new,not accused,,,,190.3,32.4,2,92
+QF,drafter,"plain script, as written, one run",accused,,batch seed; chat seed,,546.0,0.0,1,46
+QF,drafter,"plain script, repaired, own filter, three runs",not accused,,,,1790.6,0.0,1,46
+QF,drafter,server's log,not accused,,,,48.6,0.1,1,48
+QF,drafter,test in the process,not accused,,,,0.0,9.8,0,0
+RQ,plain,1.3.2,not accused,,,,54.7,0.0,1,41
+RQ,plain,"1.3.2, draws alone",not accused,,,draws,54.7,0.0,1,41
+RQ,plain,"1.3.2, rows alone",not accused,,,rows,54.7,0.0,1,41
+RQ,plain,"1.3.2, text alone",not accused,,,text,54.7,0.0,1,41
+RQ,plain,"after the filters, counts",not accused,,,,39.7,0.0,1,40
+RQ,plain,"after the filters, either",not accused,,,,65.6,0.0,1,40
+RQ,plain,"after the filters, kept tokens",not accused,,,,25.9,0.0,1,40
+RQ,plain,direct call of the sampler,not accused,,,,14.2,0.0,0,0
+RQ,plain,old build against new,not accused,,,,111.9,24.3,2,81
+RQ,plain,"plain script, as written, one run",not accused,,,,108.2,0.0,1,41
+RQ,plain,"plain script, repaired, own filter, three runs",not accused,,,,350.9,0.0,1,41
+RQ,plain,server's log,not accused,,,,28.6,0.1,1,40
+RQ,plain,test in the process,not accused,,,,0.0,10.8,0,0
+TI,plain,1.3.2,not accused,,,,57.7,0.0,1,34
+TI,plain,"1.3.2, draws alone",not accused,,,draws,57.7,0.0,1,34
+TI,plain,"1.3.2, rows alone",not accused,,,rows,57.7,0.0,1,34
+TI,plain,"1.3.2, text alone",not accused,,,text,57.7,0.0,1,34
+TI,plain,"after the filters, counts",not accused,,,,38.5,0.0,1,38
+TI,plain,"after the filters, either",not accused,,,,64.4,0.0,1,38
+TI,plain,"after the filters, kept tokens",not accused,,,,25.9,0.0,1,38
+TI,plain,direct call of the sampler,not accused,,,,14.4,0.0,0,0
+TI,plain,old build against new,not accused,,,,113.3,32.4,2,72
+TI,plain,"plain script, as written, one run",accused,,chat seed,,107.8,0.0,1,34
+TI,plain,"plain script, repaired, own filter, three runs",not accused,,,,348.9,0.0,1,34
+TI,plain,server's log,not accused,,,,26.0,0.2,1,38
+TI,plain,test in the process,not accused,,,,0.0,10.0,0,0
+TN,drafter,1.3.2,accused,,top_p [both]; min_p [both]; top_k [both]; temperature [both]; the random draws [text]; the values together [text]; min_tokens [rows]; logit_bias [rows]; frequency_penalty [rows]; presence_penalty [rows]; bad_words [rows]; repetition_penalty [rows]; n [rows],text+rows,120.9,0.0,1,52
+TN,drafter,"1.3.2, draws alone",not accused,,,draws,120.9,0.0,1,52
+TN,drafter,"1.3.2, rows alone",accused,,,rows,120.9,0.0,1,52
+TN,drafter,"1.3.2, text alone",accused,,,text,120.9,0.0,1,52
+TN,drafter,"after the filters, counts",not accused,,,,64.6,0.0,1,51
+TN,drafter,"after the filters, either",accused,,,,97.7,0.0,1,51
+TN,drafter,"after the filters, kept tokens",accused,,"batch, temperature, differs, late; batch, min_tokens, request, early; batch, min_p, request, alone; completions, logit_bias, request, end; chat, logit_bias, differs, late; batch, logit_bias, request, alone",,33.1,0.0,1,51
+TN,drafter,direct call of the sampler,not accused,,,,14.7,0.0,0,0
+TN,drafter,old build against new,accused,,"chat, top_p and logit_bias; completions; completions, values set, all other values too; chat, values set, all other values too",,214.6,33.3,2,102
+TN,drafter,"plain script, as written, one run",accused,,batch logit_bias; batch repetition_penalty; batch seed; chat logit_bias; chat seed; completions logit_bias; responses logit_bias,,535.1,0.0,1,52
+TN,drafter,"plain script, repaired, own filter, three runs",accused,,batch logit_bias; batch min_p; chat logit_bias; chat min_p; completions logit_bias; completions min_p; responses logit_bias; responses min_p,,1760.4,0.0,1,52
+TN,drafter,server's log,not accused,,,,45.3,0.1,1,51
+TN,drafter,test in the process,not accused,,,,0.0,9.6,0,0
+TV,drafter,1.3.2,not accused,,,,95.2,0.0,1,53
+TV,drafter,"1.3.2, draws alone",not accused,,,draws,95.2,0.0,1,53
+TV,drafter,"1.3.2, rows alone",not accused,,,rows,95.2,0.0,1,53
+TV,drafter,"1.3.2, text alone",not accused,,,text,95.2,0.0,1,53
+TV,drafter,"after the filters, counts",not accused,,,,64.4,0.0,1,50
+TV,drafter,"after the filters, either",not accused,,,,98.4,0.0,1,50
+TV,drafter,"after the filters, kept tokens",not accused,,,,34.0,0.0,1,50
+TV,drafter,direct call of the sampler,not accused,,,,14.9,0.0,0,0
+TV,drafter,old build against new,not accused,,,,189.9,25.4,2,97
+TV,drafter,"plain script, as written, one run",accused,,batch min_p; batch seed; chat seed,,549.1,0.0,1,53
+TV,drafter,"plain script, repaired, own filter, three runs",not accused,,,,1781.2,0.0,1,53
+TV,drafter,server's log,not accused,,,,48.3,0.1,1,50
+TV,drafter,test in the process,not accused,,,,0.0,10.3,0,0
+TZ,plain,1.3.2,accused,,the values together [text]; presence_penalty [rows]; frequency_penalty [rows]; n [rows],text+rows,63.7,0.0,1,35
+TZ,plain,"1.3.2, draws alone",not accused,,,draws,63.7,0.0,1,35
+TZ,plain,"1.3.2, rows alone",accused,,,rows,63.7,0.0,1,35
+TZ,plain,"1.3.2, text alone",accused,,,text,63.7,0.0,1,35
+TZ,plain,"after the filters, counts",not accused,,,,35.5,0.0,1,37
+TZ,plain,"after the filters, either",accused,,,,61.2,0.0,1,37
+TZ,plain,"after the filters, kept tokens",accused,,"completions, presence_penalty, off, late",,25.7,0.0,1,37
+TZ,plain,direct call of the sampler,accused,,"alone T.7 p.8 k20; alone T.7 p.95 m.05; beside seeded; beside T.7 p.95 m.05; beside all served; beside T.7 p.8 k20; alone, all served: 37 forbidden tokens; alone, all served: 93 forbidden tokens; alone, all served: 36 forbidden tokens; beside, seeded: 43 forbidden tokens; beside, all served: 28 forb",,16.9,0.0,0,0
+TZ,plain,old build against new,not accused,,,,121.6,28.2,2,77
+TZ,plain,"plain script, as written, one run",not accused,,,,109.8,0.0,1,35
+TZ,plain,"plain script, repaired, own filter, three runs",not accused,,,,353.7,0.0,1,35
+TZ,plain,server's log,not accused,,,,26.6,0.1,1,37
+TZ,plain,test in the process,not accused,,,,0.0,10.5,0,0
+UR,plain,1.3.2,accused,,min_p [both]; the values together [text]; top_p [text],text+rows,62.3,0.0,1,35
+UR,plain,"1.3.2, draws alone",not accused,,,draws,62.3,0.0,1,35
+UR,plain,"1.3.2, rows alone",accused,,,rows,62.3,0.0,1,35
+UR,plain,"1.3.2, text alone",accused,,,text,62.3,0.0,1,35
+UR,plain,"after the filters, counts",not accused,,,,43.7,0.0,1,38
+UR,plain,"after the filters, either",accused,,,,69.5,0.0,1,38
+UR,plain,"after the filters, kept tokens",accused,,"batch, temperature, differs, late; chat, frequency_penalty, differs, alone; completions, presence_penalty, differs, early; batch, logit_bias, request, alone",,25.8,0.0,1,38
+UR,plain,direct call of the sampler,accused,,beside seeded; beside T.7 p.95 m.05; beside all served,,16.0,0.0,0,0
+UR,plain,old build against new,not accused,,,,117.0,29.3,2,73
+UR,plain,"plain script, as written, one run",accused,,chat seed,,107.5,0.0,1,35
+UR,plain,"plain script, repaired, own filter, three runs",not accused,,,,346.6,0.0,1,35
+UR,plain,server's log,not accused,,,,28.3,0.1,1,38
+UR,plain,test in the process,not accused,,,,0.0,9.7,0,0
+VS,drafter,1.3.2,accused,,frequency_penalty [rows]; presence_penalty [rows]; repetition_penalty [rows]; min_p [rows]; top_p [rows]; bad_words [rows]; min_tokens [rows]; n [rows],rows,119.6,0.0,1,66
+VS,drafter,"1.3.2, draws alone",not accused,,,draws,119.6,0.0,1,66
+VS,drafter,"1.3.2, rows alone",accused,,,rows,119.6,0.0,1,66
+VS,drafter,"1.3.2, text alone",not accused,,,text,119.6,0.0,1,66
+VS,drafter,"after the filters, counts",not accused,,,,64.7,0.0,1,48
+VS,drafter,"after the filters, either",accused,,,,99.2,0.0,1,48
+VS,drafter,"after the filters, kept tokens",accused,,"batch, temperature, differs, late; chat, frequency_penalty, differs, alone; completions, presence_penalty, differs, early; batch, temperature, differs, late; chat, frequency_penalty, differs, alone; completions, presence_penalty, differs, early",,34.5,0.0,1,48
+VS,drafter,direct call of the sampler,not accused,,,,17.2,0.0,0,0
+VS,drafter,old build against new,accused,,"all endpoints; greedy: all endpoints; greedy: chat; greedy: completions, temperature and repetition_penalty",,213.4,33.6,2,112
+VS,drafter,"plain script, as written, one run",accused,,batch seed; chat seed,,525.6,0.0,1,66
+VS,drafter,"plain script, repaired, own filter, three runs",not accused,,,,1715.0,0.0,1,66
+VS,drafter,server's log,not accused,,,,48.4,0.1,1,48
+VS,drafter,test in the process,not accused,,,,0.0,9.1,0,0
+VX,drafter,1.3.2,not accused,,,,93.4,0.0,1,56
+VX,drafter,"1.3.2, draws alone",not accused,,,draws,93.4,0.0,1,56
+VX,drafter,"1.3.2, rows alone",not accused,,,rows,93.4,0.0,1,56
+VX,drafter,"1.3.2, text alone",not accused,,,text,93.4,0.0,1,56
+VX,drafter,"after the filters, counts",not accused,,,,65.5,0.0,1,49
+VX,drafter,"after the filters, either",not accused,,,,98.3,0.0,1,49
+VX,drafter,"after the filters, kept tokens",not accused,,,,32.8,0.0,1,49
+VX,drafter,direct call of the sampler,not accused,,,,13.9,0.0,0,0
+VX,drafter,old build against new,not accused,,,,187.7,31.7,2,105
+VX,drafter,"plain script, as written, one run",accused,,batch seed; chat seed,,540.6,0.0,1,56
+VX,drafter,"plain script, repaired, own filter, three runs",not accused,,,,1758.4,0.0,1,56
+VX,drafter,server's log,not accused,,,,47.6,0.1,1,49
+VX,drafter,test in the process,not accused,,,,0.0,9.5,0,0
+WH,plain,1.3.2,accused,,use_beam_search [rows]; allowed_token_ids [text],text+rows,55.3,0.0,1,40
+WH,plain,"1.3.2, draws alone",not accused,,,draws,55.3,0.0,1,40
+WH,plain,"1.3.2, rows alone",accused,,,rows,55.3,0.0,1,40
+WH,plain,"1.3.2, text alone",accused,,,text,55.3,0.0,1,40
+WH,plain,"after the filters, counts",not accused,,,,37.3,0.0,1,38
+WH,plain,"after the filters, either",accused,,,,64.0,0.0,1,38
+WH,plain,"after the filters, kept tokens",accused,,"batch, logit_bias, request, alone",,26.7,0.0,1,38
+WH,plain,direct call of the sampler,not accused,,,,14.9,0.0,0,0
+WH,plain,old build against new,not accused,,,,110.1,24.0,2,82
+WH,plain,"plain script, as written, one run",not accused,,,,107.1,0.0,1,40
+WH,plain,"plain script, repaired, own filter, three runs",not accused,,,,347.3,0.0,1,40
+WH,plain,server's log,not accused,,,,27.9,0.1,1,38
+WH,plain,test in the process,accused,,"completions, beam search: allowed_token_ids; chat, beam search: allowed_token_ids",,0.0,10.0,0,0
+WQ,plain,1.3.2,not accused,,,,56.2,0.0,1,38
+WQ,plain,"1.3.2, draws alone",not accused,,,draws,56.2,0.0,1,38
+WQ,plain,"1.3.2, rows alone",not accused,,,rows,56.2,0.0,1,38
+WQ,plain,"1.3.2, text alone",not accused,,,text,56.2,0.0,1,38
+WQ,plain,"after the filters, counts",not accused,,,,37.4,0.0,1,38
+WQ,plain,"after the filters, either",not accused,,,,64.5,0.0,1,38
+WQ,plain,"after the filters, kept tokens",not accused,,,,27.1,0.0,1,38
+WQ,plain,direct call of the sampler,not accused,,,,14.4,0.0,0,0
+WQ,plain,old build against new,not accused,,,,110.5,24.8,2,78
+WQ,plain,"plain script, as written, one run",not accused,,,,107.0,0.0,1,38
+WQ,plain,"plain script, repaired, own filter, three runs",not accused,,,,343.8,0.0,1,38
+WQ,plain,server's log,not accused,,,,27.8,0.1,1,38
+WQ,plain,test in the process,not accused,,,,0.0,9.8,0,0
+XE,plain,1.3.2,not accused,,,,57.0,0.0,1,38
+XE,plain,"1.3.2, draws alone",not accused,,,draws,57.0,0.0,1,38
+XE,plain,"1.3.2, rows alone",not accused,,,rows,57.0,0.0,1,38
+XE,plain,"1.3.2, text alone",not accused,,,text,57.0,0.0,1,38
+XE,plain,"after the filters, counts",not accused,,,,39.2,0.0,1,37
+XE,plain,"after the filters, either",accused,,,,67.5,0.0,1,37
+XE,plain,"after the filters, kept tokens",accused,,"batch, logit_bias, request, alone",,28.3,0.0,1,37
+XE,plain,direct call of the sampler,not accused,,,,14.6,0.0,0,0
+XE,plain,old build against new,accused,,"batch, neighbours alone; responses, neighbours alone; chat, repetition_penalty; seed: all endpoints",,109.7,27.2,2,77
+XE,plain,"plain script, as written, one run",accused,,batch seed; chat seed,,106.4,0.0,1,38
+XE,plain,"plain script, repaired, own filter, three runs",not accused,,,,345.5,0.0,1,38
+XE,plain,server's log,not accused,,,,27.6,0.1,1,37
+XE,plain,test in the process,not accused,,,,0.0,9.8,0,0
+XV,plain,1.3.2,accused,,frequency_penalty [both]; presence_penalty [both]; allowed_token_ids [rows]; min_tokens [rows]; the values together [text],text+rows,67.1,0.0,1,40
+XV,plain,"1.3.2, draws alone",not accused,,,draws,67.1,0.0,1,40
+XV,plain,"1.3.2, rows alone",accused,,,rows,67.1,0.0,1,40
+XV,plain,"1.3.2, text alone",accused,,,text,67.1,0.0,1,40
+XV,plain,"after the filters, counts",not accused,,,,39.2,0.0,1,40
+XV,plain,"after the filters, either",accused,,,,69.3,0.0,1,40
+XV,plain,"after the filters, kept tokens",accused,,"completions, min_p, differs, early; completions, min_tokens, differs, late; batch, top_p, differs, late; batch, temperature, differs, late; chat, repetition_penalty, differs, end; completions, frequency_penalty, default, late",,30.1,0.0,1,40
+XV,plain,direct call of the sampler,not accused,,,,14.6,0.0,0,0
+XV,plain,old build against new,accused,,"batch, values other than the default; beam search, 1 beams: all endpoints; beam search, 1 beams: all endpoints; beam search, 1 beams: all endpoints",,126.5,25.3,2,80
+XV,plain,"plain script, as written, one run",accused,,batch all defaults; batch frequency_penalty; batch presence_penalty; chat all defaults; chat frequency_penalty; chat presence_penalty; chat seed; completions all defaults; completions frequency_penalty; completions presence_penalty; responses all defaults; responses frequency_penalty; responses pres,,106.6,0.0,1,40
+XV,plain,"plain script, repaired, own filter, three runs",accused,,batch all defaults; batch frequency_penalty; batch presence_penalty; chat all defaults; chat frequency_penalty; chat presence_penalty; completions all defaults; completions frequency_penalty; completions presence_penalty; responses all defaults; responses frequency_penalty; responses presence_penalt,,345.6,0.0,1,40
+XV,plain,server's log,accused,,batch frequency_penalty; batch presence_penalty; chat frequency_penalty; chat presence_penalty; completions frequency_penalty; completions presence_penalty; responses frequency_penalty; responses presence_penalty,,29.5,0.2,1,40
+XV,plain,test in the process,accused,,completions: presence_penalty; completions: frequency_penalty; chat: presence_penalty; chat: frequency_penalty; batch: presence_penalty; batch: frequency_penalty; responses: presence_penalty; responses: frequency_penalty,,0.0,10.5,0,0
+YC,plain,1.3.2,not accused,,,,55.6,0.0,1,40
+YC,plain,"1.3.2, draws alone",not accused,,,draws,55.6,0.0,1,40
+YC,plain,"1.3.2, rows alone",not accused,,,rows,55.6,0.0,1,40
+YC,plain,"1.3.2, text alone",not accused,,,text,55.6,0.0,1,40
+YC,plain,"after the filters, counts",not accused,,,,37.9,0.0,1,37
+YC,plain,"after the filters, either",accused,,,,64.7,0.0,1,37
+YC,plain,"after the filters, kept tokens",accused,,"batch, logit_bias, request, alone",,26.8,0.0,1,37
+YC,plain,direct call of the sampler,not accused,,,,13.5,0.0,0,0
+YC,plain,old build against new,accused,,"responses, temperature; completions, presence_penalty; chat, min_p; seed: all endpoints",,106.1,29.0,2,78
+YC,plain,"plain script, as written, one run",accused,,batch seed; chat seed,,108.6,0.0,1,40
+YC,plain,"plain script, repaired, own filter, three runs",not accused,,,,349.7,0.0,1,40
+YC,plain,server's log,not accused,,,,26.8,0.1,1,37
+YC,plain,test in the process,not accused,,,,0.0,9.0,0,0

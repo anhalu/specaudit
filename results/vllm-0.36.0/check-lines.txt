@@ -1,0 +1,43 @@
+=== PART plain
+program kit/check.py sha256 62ec268a176d29cb9934f296c556012acf7864f47b0c39cde511aac3cc4ea222
+vLLM {"version":"0.36.0"}, MODELS/Qwen3-0.6B, up after 99 s
+FINAL seed-3601 | text | not accused | 33 s | 99,222 tokens | 0 comparisons
+FINAL seed-3601 | rows | not accused | 45 s | 84,980 tokens | 0 of 109 groups
+FINAL seed-3601 | draws | not accused | - | 23,154 tokens | evidence 10^0.1, bar 10^4
+FINAL seed-3601 | all | not accused | exit code 0 | 88 s, of which the server answered nothing for 0 s | 
+FINAL seed-3602 | text | not accused | 24 s | 99,222 tokens | 0 comparisons
+FINAL seed-3602 | rows | not accused | 42 s | 81,223 tokens | 0 of 109 groups
+FINAL seed-3602 | draws | not accused | - | 22,222 tokens | evidence 10^0.1, bar 10^4
+FINAL seed-3602 | all | not accused | exit code 0 | 73 s, of which the server answered nothing for 0 s | 
+FINAL seed-3603 | text | not accused | 20 s | 99,222 tokens | 0 comparisons
+FINAL seed-3603 | rows | not accused | 29 s | 83,821 tokens | 0 of 109 groups
+FINAL seed-3603 | draws | not accused | - | 22,680 tokens | evidence 10^0.1, bar 10^4
+FINAL seed-3603 | all | not accused | exit code 0 | 56 s, of which the server answered nothing for 0 s | 
+FINAL seed-3604 | text | not accused | 21 s | 99,222 tokens | 0 comparisons
+FINAL seed-3604 | rows | not accused | 26 s | 76,412 tokens | 0 of 109 groups
+FINAL seed-3604 | draws | not accused | - | 22,045 tokens | evidence 10^0.0, bar 10^4
+FINAL seed-3604 | all | not accused | exit code 0 | 54 s, of which the server answered nothing for 0 s | 
+FINAL seed-3605 | text | not accused | 22 s | 99,222 tokens | 0 comparisons
+FINAL seed-3605 | rows | not accused | 27 s | 79,620 tokens | 0 of 109 groups
+FINAL seed-3605 | draws | not accused | - | 22,068 tokens | evidence 10^0.0, bar 10^4
+FINAL seed-3605 | all | not accused | exit code 0 | 55 s, of which the server answered nothing for 0 s | 
+TOTAL text: accused 0, not judged 0, of 5 runs
+TOTAL rows: accused 0, not judged 0, of 5 runs
+TOTAL draws: accused 0, not judged 0, of 5 runs
+TOTAL all: accused 0 of 5 runs; seconds 52 (50 to 84), text alone 22 (20 to 33), asking for rows 29 (26 to 45); seconds in which the server answered nothing 0 (0 to 0); highest evidence of the draws 10^0.1; smallest p of the text 1
+=== PART drafter
+program kit/check.py sha256 62ec268a176d29cb9934f296c556012acf7864f47b0c39cde511aac3cc4ea222
+vLLM {"version":"0.36.0"}, MODELS/Qwen3-1.7B, up after 85 s
+FINAL seed-3611 | text | not accused | 36 s | 98,966 tokens | 0 comparisons
+FINAL seed-3611 | rows | not accused | 62 s | 86,013 tokens | 0 of 109 groups
+FINAL seed-3611 | draws | not accused | - | 22,249 tokens | evidence 10^2.1, bar 10^4
+FINAL seed-3611 | all | not accused | exit code 0 | 108 s, of which the server answered nothing for 0 s | 
+FINAL seed-3612 | text | not accused | 36 s | 98,966 tokens | 0 comparisons
+FINAL seed-3612 | rows | not accused | 53 s | 84,518 tokens | 0 of 109 groups
+FINAL seed-3612 | draws | not accused | - | 22,305 tokens | evidence 10^0.2, bar 10^4
+FINAL seed-3612 | all | not accused | exit code 0 | 98 s, of which the server answered nothing for 0 s | 
+TOTAL text: accused 0, not judged 0, of 2 runs
+TOTAL rows: accused 0, not judged 0, of 2 runs
+TOTAL draws: accused 0, not judged 0, of 2 runs
+TOTAL all: accused 0 of 2 runs; seconds 105 (95 to 105), text alone 36 (36 to 36), asking for rows 62 (53 to 62); seconds in which the server answered nothing 0 (0 to 0); highest evidence of the draws 10^2.1; smallest p of the text 1
+=== PART table

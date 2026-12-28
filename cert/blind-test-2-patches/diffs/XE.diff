@@ -1,0 +1,12 @@
+--- a/vllm/v1/worker/gpu/sample/gumbel.py
++++ b/vllm/v1/worker/gpu/sample/gumbel.py
+@@ -206,7 +206,8 @@
+             # Draw the large-noise tail (which decides the argmax winner) from
+             # u -> 0, where fp32 has fine resolution. Avoid backend-specific
+             # log1p while preserving precision in the winning tail.
+-            gumbel_noise = -tl.log(-_log1p_neg_stable(u))
++            u = tl.minimum(tl.maximum(u, 1e-7), 0.99999994)
++            gumbel_noise = -tl.log(-tl.log(u))
+         logits = tl.where(mask, logits + gumbel_noise, float("-inf"))
+ 
+     return tl.max(logits, axis=0, return_indices=True)

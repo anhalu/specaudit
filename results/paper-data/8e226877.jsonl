@@ -1,0 +1,1 @@
+{"what": "check", "engine": "vllm", "version": "0.25.1", "verdict": "wrong", "wrong": {"seeded": 0, "scores": 0, "full batch": 17, "small batch": 6, "history": 0, "heavy, default path": 0, "heavy, beside greedy": 4}, "noise": "flip", "compute": 11, "engine_seconds": 72, "requests": 14.3}

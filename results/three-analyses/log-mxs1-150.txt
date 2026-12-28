@@ -1,0 +1,21 @@
+
+NOTHING WRONG: saved answers of sglang; 7 kinds of requests, 1,706 answers, 300,020 tokens judged in 10 s; nothing was sent
+
+Nothing wrong: the tokens fit the values that every judged request should get.
+
+```
+endpoint  asked                                             applied                                         forbidden  evidence  answers  tokens  seconds
+generate  T 0.7, top_p 0.8, top_k 20                        top_p 0.7998 to 0.8008, top_k 18 to 20          0          10^-0.8   429      77,211  28
+generate  T 0                                               the best token, always                          0          -         420      73,400  28
+generate  T 0.2, top_p 0.8                                  top_p 0.8 to 0.808                              0          10^-0.2   257      44,578  28
+generate  T 0.7, top_p 0.95, min_p 0.05                     top_p 0.9493 to 0.9566, min_p 0.0485 to 0.0525  0          10^-0.6   175      30,281  27
+generate  T 1, top_p 0.95                                   top_p 0.9497 to 0.9514                          0          10^-0.9   167      29,663  27
+generate  T 0, presence_penalty 0.9, frequency_penalty 0.3  the best token, always                          0          -         165      28,223  28
+generate  T 0.7, top_p 0.9                                  top_p 0.8997 to 0.9036                          0          10^-0.9   93       16,664  27
+```
+
+This run could not judge:
+- the penalties of SGLang: its rows come after them
+- whether the log-probabilities themselves are right
+
+T: temperature. Applied: the values that the tokens still allow, among those tried. Forbidden: tokens that cannot come. Evidence against the values sent; accused from 10^3. A right server gets WRONG here with a chance of at most 0.55%, 1.1 in 1,000 for each sampled kind.
